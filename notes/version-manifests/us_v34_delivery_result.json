@@ -1,0 +1,15 @@
+{
+  "tag": "US",
+  "version": 34,
+  "wired_only": true,
+  "app_files": 18,
+  "vbf_files": 21,
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_纯有线仪表修复_US_V34\\31667039US.vbf",
+  "vbf_size": 386167,
+  "vbf_sha256": "db490a0141638bfd137ef8b2ddcac363d05a7e4ab1f08a57c5adf5938817ba4c",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_纯有线仪表修复_US_V34\\CarPlay_ULTRA_US_V34.zip",
+  "zip_size": 369895,
+  "zip_sha256": "da3697412f34d1f5b818efb5e9a991d635f641102124fb0a2d9388d659d83cc8",
+  "view_sha256": "c3f8382b34ce55dd80bf170cb89380638107d54498b0d8e232969ca5f74ab7a4",
+  "rx_sha256": "b09d15f9213c87b1ec3baae6e8ae24bb0f51e9f64a33b4afc147fa56693cc2b2"
+}

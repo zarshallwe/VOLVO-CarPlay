@@ -1,0 +1,68 @@
+{
+  "tag": "VA",
+  "version": 42,
+  "sw_version": "VA",
+  "part": "31667039",
+  "buildver": "v1.0.4-VA-V42-UPSTREAM",
+  "modified_vs_uz": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/receiver.cpp",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    134,
+    153
+  ],
+  "main_maxFPS": 50,
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_maxFPS": 30,
+  "cluster_safe_area": [
+    168,
+    34,
+    304,
+    380
+  ],
+  "cluster_url": "maps:/car/instrumentcluster?showETA=yes&maneuverLayout=topAligned&showSpeedLimit=no",
+  "cluster_prime_url": "maps:/car/instrumentcluster?showETA=yes&maneuverLayout=rightAligned&showSpeedLimit=no",
+  "finder_timing": {
+    "Second_ms": 10000,
+    "Third_ms": 35000,
+    "part2_duration_ms": 25000
+  },
+  "upstream_base": "klusekP 998f5f5e finder.h verbatim (only Second/Third 40/65s -> 10/35s) + luka-dev altscreen_hook.c verbatim URLs/order/displayPanels/initialVideoStreams/showsInstruments/right-prime->center chain (no uiContext)",
+  "audio_untouched": true,
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayVA.exe": "f1cb62c35ce441d4c382f3348c5cef1c547fd48da297ff252e6b059ec5c771a6",
+    "CarPlayVARx.exe": "b2ee9890a058d783648bf4b369fcbf0d3ee23d31f6bf768b6b8a4ad0fb141691"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_VA_V42修复包\\31667039VA.vbf",
+  "vbf_size": 376695,
+  "vbf_sha256": "a4ccd32ccc298e2e8675852f9249473e9777d931f90d1006665bdabdec1edd08",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_VA_V42修复包\\CarPlay_ULTRA_VA_V42.zip",
+  "zip_size": 372739,
+  "zip_sha256": "536306e4973712755fd408534b5c58fec805542902a38fe276e23a0b00722872",
+  "readme_sha256": "3cdedd7f2217ce7b2b18820e63f77fd8097ba90b9ab4846b413a06aaf562818d",
+  "offline_verified": true,
+  "real_car_verified": false
+}

@@ -1,0 +1,91 @@
+{
+  "vbf_path": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_work_023\\build\\usb\\Lysview_v0.6.2-uh.vbf",
+  "vbf_size": 203092,
+  "vbf_sha256": "dc1b477e6db357231992304c9e92a0bf370b4323c907f25d129cc3a367e67d85",
+  "vbf_mtime": "2026-12-28 23:37:53.905",
+  "unpacked_app_relpath": "HDD3\\Qt\\0x000000B9\\app",
+  "app_file_count": 18,
+  "total_unpacked_file_count": 21,
+  "app_files": [
+    "LysviewBootUG.exe",
+    "LysviewUG.exe",
+    "ManifestFile.ini",
+    "app_pane.png",
+    "data\\boot.off",
+    "icon.png",
+    "licenses\\GPL-2.0.txt",
+    "licenses\\NOTICE.txt",
+    "licenses\\openihu.txt",
+    "mini.png",
+    "qml\\Key.qml",
+    "qml\\Theme.js",
+    "qml\\Tile.qml",
+    "qml\\brand_logo.png",
+    "qml\\main.qml",
+    "qml\\phone.png",
+    "qml\\phone_dark.png",
+    "tile_icon.png"
+  ],
+  "manifest_kv": {
+    "FormatVersion": "4",
+    "PackageID": "0x000000B9",
+    "PartNumber": "\"49000185AA\"",
+    "ApplicationName": "\"Lysview\"",
+    "ViewProcessName": "\"LysviewUG.exe\"",
+    "QtVersionRequirement": "511",
+    "ApplicationCategory": "3",
+    "AudioOutputPriority": "0",
+    "ApplicationVersion": "24",
+    "UseApplicationMemory": "65536",
+    "IconPath": "\"app_pane.png\"",
+    "IconPathOTA": "\"icon.png\"",
+    "IconPathMinimized": "\"mini.png\"",
+    "EnableMaximizedTile": "1",
+    "LegacyName": "\"Lysview\"",
+    "ServiceProcessName1": "\"LysviewBootUG.exe\"",
+    "ApplicationNameTTS": "\"Lysview\"",
+    "BuildVersion": "\"v0.6.2-uh\"",
+    "IhuGenerations": "\"ALL\"",
+    "AppStatus": "\"Debug\"",
+    "AppIcon": "\"tile_icon.png\"",
+    "ProjectApplicationName": "\"LysviewUG\"",
+    "ProjectName": "\"LysviewUG\""
+  },
+  "vbf_info_stdout": "sw_part_number           \"31667039\"\nsw_version               \"UH\"\nsw_part_type             EXE\ndata_format_identifier   0x10\necu_address              0x1201\ndescriptor               M=02 V=050806110F00 W=001 Z=00045D79\nmodule                   A=00000000 B=CDDB_17_13_300 C=65427F0D L=000435EF N=00000013 P=HDD3\\deploytemp\\ S=46\n     20480  ..\\Qt\\0x000000B9\\app\\LysviewBootUG.exe\n    147456  ..\\Qt\\0x000000B9\\app\\LysviewUG.exe\n      9440  ..\\Qt\\0x000000B9\\app\\ManifestFile.ini\n      5061  ..\\Qt\\0x000000B9\\app\\app_pane.png\n      5061  ..\\Qt\\0x000000B9\\app\\icon.png\n      6104  ..\\Qt\\0x000000B9\\app\\mini.png\n     14014  ..\\Qt\\0x000000B9\\app\\tile_icon.png\n        33  ..\\Qt\\0x000000B9\\app\\data\\boot.off\n     18092  ..\\Qt\\0x000000B9\\app\\licenses\\GPL-2.0.txt\n      5211  ..\\Qt\\0x000000B9\\app\\licenses\\NOTICE.txt\n      1086  ..\\Qt\\0x000000B9\\app\\licenses\\openihu.txt\n       595  ..\\Qt\\0x000000B9\\app\\qml\\Key.qml\n       772  ..\\Qt\\0x000000B9\\app\\qml\\Theme.js\n      1965  ..\\Qt\\0x000000B9\\app\\qml\\Tile.qml\n     21492  ..\\Qt\\0x000000B9\\app\\qml\\brand_logo.png\n     16898  ..\\Qt\\0x000000B9\\app\\qml\\main.qml\n       984  ..\\Qt\\0x000000B9\\app\\qml\\phone.png\n      1167  ..\\Qt\\0x000000B9\\app\\qml\\phone_dark.png\n        40  ..\\Qt\\0x000000B9\\data\\placeholder.txt\nmodule                   A=00000000 B=CDDB_17_13_300 C=CF21FA22 L=0000278A N=00000002 P=SD\\deploytemp\\ S=46\n      5061  ..\\Qt\\APPICON\\0x000000B9001.png\n      5061  ..\\Qt\\OTAICON\\0x000000B9001.png\nchecksums, offsets and sizes all agree\n",
+  "boot_off_repr": "b'UG validation: manual start only\\n'",
+  "exe_machine_hex": "0x1c2",
+  "exe_opt_magic": "0x10b",
+  "exe_sha256": "e23593311e233a86a2e02e088fd4d231519eff730ff1ce2263df4f4451c86ad6",
+  "exe_strings_111": {
+    "alt_uuid": {
+      "ascii": true,
+      "utf16le": false
+    },
+    "map_url": {
+      "ascii": true,
+      "utf16le": false
+    },
+    "forceKeyFrame": {
+      "ascii": true,
+      "utf16le": false
+    },
+    "showUI": {
+      "ascii": true,
+      "utf16le": false
+    },
+    "stopUI": {
+      "ascii": true,
+      "utf16le": false
+    }
+  },
+  "forbidden_scan_hits": [],
+  "source_mtimes": {
+    "alt111.c": "2026-12-28T23:02:06.945431",
+    "alt111.h": "2026-12-28T23:01:52.312357",
+    "alt111_host.c": "2026-12-28T23:06:17.175413",
+    "alt111_host.h": "2026-12-28T22:22:22.011999",
+    "dimplane.c": "2026-12-28T22:47:29.458124"
+  },
+  "e2e_json_path": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\e2e_s1_s9_clean.json",
+  "e2e_json_mtime": "2026-12-28T23:10:53.977643"
+}

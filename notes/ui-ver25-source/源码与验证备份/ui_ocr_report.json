@@ -1,0 +1,846 @@
+{
+  "start-full.png": [
+    {
+      "bottom_right_x": 255,
+      "bottom_right_y": 122,
+      "confidence": 0.999871,
+      "content": "SensusCarPlay",
+      "top_left_x": 41,
+      "top_left_y": 86
+    },
+    {
+      "bottom_right_x": 461,
+      "bottom_right_y": 448,
+      "confidence": 0.99947,
+      "content": "开始连接",
+      "top_left_x": 305,
+      "top_left_y": 410
+    },
+    {
+      "bottom_right_x": 655,
+      "bottom_right_y": 628,
+      "confidence": 0.93199,
+      "content": "拔掉iPhone线，点一开始连接」，按提示插线",
+      "top_left_x": 90,
+      "top_left_y": 606
+    },
+    {
+      "bottom_right_x": 442,
+      "bottom_right_y": 883,
+      "confidence": 0.982828,
+      "content": "1.0.4-U1-V25",
+      "top_left_x": 323,
+      "top_left_y": 863
+    }
+  ],
+  "plug-full.png": [
+    {
+      "bottom_right_x": 255,
+      "bottom_right_y": 122,
+      "confidence": 0.999871,
+      "content": "SensusCarPlay",
+      "top_left_x": 41,
+      "top_left_y": 86
+    },
+    {
+      "bottom_right_x": 423,
+      "bottom_right_y": 452,
+      "confidence": 0.999807,
+      "content": "停止",
+      "top_left_x": 342,
+      "top_left_y": 407
+    },
+    {
+      "bottom_right_x": 667,
+      "bottom_right_y": 627,
+      "confidence": 0.991813,
+      "content": "接收器已就绪：请现在解锁iPhone并插入数据线",
+      "top_left_x": 78,
+      "top_left_y": 607
+    },
+    {
+      "bottom_right_x": 484,
+      "bottom_right_y": 664,
+      "confidence": 0.869274,
+      "content": "手机上点「充许]",
+      "top_left_x": 265,
+      "top_left_y": 642
+    },
+    {
+      "bottom_right_x": 442,
+      "bottom_right_y": 883,
+      "confidence": 0.982845,
+      "content": "1.0.4-U1-V25",
+      "top_left_x": 323,
+      "top_left_y": 863
+    }
+  ],
+  "settings.png": [
+    {
+      "bottom_right_x": 104,
+      "bottom_right_y": 122,
+      "confidence": 0.999689,
+      "content": "设置",
+      "top_left_x": 35,
+      "top_left_y": 83
+    },
+    {
+      "bottom_right_x": 726,
+      "bottom_right_y": 122,
+      "confidence": 0.94524,
+      "content": "×",
+      "top_left_x": 688,
+      "top_left_y": 79
+    },
+    {
+      "bottom_right_x": 234,
+      "bottom_right_y": 183,
+      "confidence": 0.999795,
+      "content": "设置",
+      "top_left_x": 182,
+      "top_left_y": 157
+    },
+    {
+      "bottom_right_x": 586,
+      "bottom_right_y": 183,
+      "confidence": 0.999584,
+      "content": "测试",
+      "top_left_x": 532,
+      "top_left_y": 155
+    },
+    {
+      "bottom_right_x": 349,
+      "bottom_right_y": 284,
+      "confidence": 0.998284,
+      "content": "随车自动启动（已禁用",
+      "top_left_x": 64,
+      "top_left_y": 258
+    },
+    {
+      "bottom_right_x": 702,
+      "bottom_right_y": 337,
+      "confidence": 0.997008,
+      "content": "此功能尚未完成，已固定关闭（开启会导致打不开）。请每次手",
+      "top_left_x": 64,
+      "top_left_y": 315
+    },
+    {
+      "bottom_right_x": 390,
+      "bottom_right_y": 366,
+      "confidence": 0.932648,
+      "content": "动打开本应用，点开始连接】。",
+      "top_left_x": 64,
+      "top_left_y": 347
+    },
+    {
+      "bottom_right_x": 288,
+      "bottom_right_y": 831,
+      "confidence": 0.986856,
+      "content": "SensusCarPlay1.0.4-U1-V25",
+      "top_left_x": 40,
+      "top_left_y": 815
+    },
+    {
+      "bottom_right_x": 719,
+      "bottom_right_y": 859,
+      "confidence": 0.98295,
+      "content": "BasedonLIVIbyLasseHeitgres（https://github.com/f-io/LIVI）.GPL-3.0，no",
+      "top_left_x": 37,
+      "top_left_y": 838
+    },
+    {
+      "bottom_right_x": 117,
+      "bottom_right_y": 882,
+      "confidence": 0.998938,
+      "content": "warranty",
+      "top_left_x": 39,
+      "top_left_y": 868
+    }
+  ],
+  "start-test.png": [
+    {
+      "bottom_right_x": 103,
+      "bottom_right_y": 124,
+      "confidence": 0.999743,
+      "content": "设置",
+      "top_left_x": 36,
+      "top_left_y": 82
+    },
+    {
+      "bottom_right_x": 724,
+      "bottom_right_y": 124,
+      "confidence": 0.702536,
+      "content": "×",
+      "top_left_x": 691,
+      "top_left_y": 77
+    },
+    {
+      "bottom_right_x": 234,
+      "bottom_right_y": 183,
+      "confidence": 0.84609,
+      "content": "设置",
+      "top_left_x": 182,
+      "top_left_y": 157
+    },
+    {
+      "bottom_right_x": 587,
+      "bottom_right_y": 185,
+      "confidence": 0.999467,
+      "content": "测试",
+      "top_left_x": 533,
+      "top_left_y": 155
+    },
+    {
+      "bottom_right_x": 520,
+      "bottom_right_y": 242,
+      "confidence": 0.97865,
+      "content": "拔掉iPhone线，点「开始连接」，按提示插线",
+      "top_left_x": 40,
+      "top_left_y": 219
+    },
+    {
+      "bottom_right_x": 158,
+      "bottom_right_y": 354,
+      "confidence": 0.999229,
+      "content": "车机防火墙",
+      "top_left_x": 38,
+      "top_left_y": 328
+    },
+    {
+      "bottom_right_x": 731,
+      "bottom_right_y": 356,
+      "confidence": 0.999015,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 328
+    },
+    {
+      "bottom_right_x": 182,
+      "bottom_right_y": 396,
+      "confidence": 0.999616,
+      "content": "接收服务广播",
+      "top_left_x": 39,
+      "top_left_y": 373
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 398,
+      "confidence": 0.99877,
+      "content": "等待中",
+      "top_left_x": 658,
+      "top_left_y": 373
+    },
+    {
+      "bottom_right_x": 172,
+      "bottom_right_y": 443,
+      "confidence": 0.998374,
+      "content": "iPhone响应",
+      "top_left_x": 38,
+      "top_left_y": 414
+    },
+    {
+      "bottom_right_x": 728,
+      "bottom_right_y": 442,
+      "confidence": 0.999036,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 417
+    },
+    {
+      "bottom_right_x": 157,
+      "bottom_right_y": 485,
+      "confidence": 0.999633,
+      "content": "连接到我们",
+      "top_left_x": 38,
+      "top_left_y": 459
+    },
+    {
+      "bottom_right_x": 730,
+      "bottom_right_y": 488,
+      "confidence": 0.99902,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 460
+    },
+    {
+      "bottom_right_x": 132,
+      "bottom_right_y": 527,
+      "confidence": 0.99932,
+      "content": "配对验证",
+      "top_left_x": 37,
+      "top_left_y": 505
+    },
+    {
+      "bottom_right_x": 730,
+      "bottom_right_y": 532,
+      "confidence": 0.99902,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 504
+    },
+    {
+      "bottom_right_x": 178,
+      "bottom_right_y": 573,
+      "confidence": 0.999223,
+      "content": "苹果授权签名",
+      "top_left_x": 39,
+      "top_left_y": 549
+    },
+    {
+      "bottom_right_x": 728,
+      "bottom_right_y": 573,
+      "confidence": 0.998839,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 548
+    },
+    {
+      "bottom_right_x": 87,
+      "bottom_right_y": 620,
+      "confidence": 0.999647,
+      "content": "声音",
+      "top_left_x": 36,
+      "top_left_y": 588
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 618,
+      "confidence": 0.998899,
+      "content": "等待中",
+      "top_left_x": 658,
+      "top_left_y": 593
+    },
+    {
+      "bottom_right_x": 134,
+      "bottom_right_y": 663,
+      "confidence": 0.997676,
+      "content": "中控画面",
+      "top_left_x": 38,
+      "top_left_y": 636
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 662,
+      "confidence": 0.998899,
+      "content": "等待中",
+      "top_left_x": 658,
+      "top_left_y": 637
+    },
+    {
+      "bottom_right_x": 133,
+      "bottom_right_y": 707,
+      "confidence": 0.999721,
+      "content": "仪表地图",
+      "top_left_x": 38,
+      "top_left_y": 680
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 709,
+      "confidence": 0.999033,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 679
+    },
+    {
+      "bottom_right_x": 592,
+      "bottom_right_y": 791,
+      "confidence": 0.997416,
+      "content": "提取屏幕程序到U盘（调试专用，一般不用点",
+      "top_left_x": 161,
+      "top_left_y": 772
+    },
+    {
+      "bottom_right_x": 161,
+      "bottom_right_y": 865,
+      "confidence": 0.999554,
+      "content": "开始连接",
+      "top_left_x": 78,
+      "top_left_y": 844
+    },
+    {
+      "bottom_right_x": 513,
+      "bottom_right_y": 865,
+      "confidence": 0.998154,
+      "content": "清除数据",
+      "top_left_x": 430,
+      "top_left_y": 845
+    },
+    {
+      "bottom_right_x": 365,
+      "bottom_right_y": 864,
+      "confidence": 0.995362,
+      "content": "保存报告到U盘",
+      "top_left_x": 228,
+      "top_left_y": 847
+    },
+    {
+      "bottom_right_x": 689,
+      "bottom_right_y": 864,
+      "confidence": 0.993065,
+      "content": "无线测试",
+      "top_left_x": 606,
+      "top_left_y": 845
+    }
+  ],
+  "bad-test.png": [
+    {
+      "bottom_right_x": 104,
+      "bottom_right_y": 122,
+      "confidence": 0.999682,
+      "content": "设置",
+      "top_left_x": 35,
+      "top_left_y": 83
+    },
+    {
+      "bottom_right_x": 724,
+      "bottom_right_y": 124,
+      "confidence": 0.758854,
+      "content": "×",
+      "top_left_x": 691,
+      "top_left_y": 77
+    },
+    {
+      "bottom_right_x": 234,
+      "bottom_right_y": 183,
+      "confidence": 0.852802,
+      "content": "设置",
+      "top_left_x": 182,
+      "top_left_y": 157
+    },
+    {
+      "bottom_right_x": 586,
+      "bottom_right_y": 185,
+      "confidence": 0.999409,
+      "content": "测试",
+      "top_left_x": 534,
+      "top_left_y": 155
+    },
+    {
+      "bottom_right_x": 357,
+      "bottom_right_y": 240,
+      "confidence": 0.997888,
+      "content": "Phone已接入但未完成连接。",
+      "top_left_x": 42,
+      "top_left_y": 220
+    },
+    {
+      "bottom_right_x": 593,
+      "bottom_right_y": 244,
+      "confidence": 0.965663,
+      "content": "可在「测试」页存报告",
+      "top_left_x": 355,
+      "top_left_y": 218
+    },
+    {
+      "bottom_right_x": 157,
+      "bottom_right_y": 354,
+      "confidence": 0.999378,
+      "content": "车机防火墙",
+      "top_left_x": 38,
+      "top_left_y": 328
+    },
+    {
+      "bottom_right_x": 732,
+      "bottom_right_y": 355,
+      "confidence": 0.998846,
+      "content": "错误5",
+      "top_left_x": 659,
+      "top_left_y": 328
+    },
+    {
+      "bottom_right_x": 182,
+      "bottom_right_y": 396,
+      "confidence": 0.999616,
+      "content": "接收服务广播",
+      "top_left_x": 39,
+      "top_left_y": 373
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 396,
+      "confidence": 0.999236,
+      "content": "错误100",
+      "top_left_x": 633,
+      "top_left_y": 374
+    },
+    {
+      "bottom_right_x": 172,
+      "bottom_right_y": 443,
+      "confidence": 0.998374,
+      "content": "iPhone响应",
+      "top_left_x": 38,
+      "top_left_y": 414
+    },
+    {
+      "bottom_right_x": 730,
+      "bottom_right_y": 442,
+      "confidence": 0.968412,
+      "content": "拒绝：404",
+      "top_left_x": 626,
+      "top_left_y": 417
+    },
+    {
+      "bottom_right_x": 157,
+      "bottom_right_y": 485,
+      "confidence": 0.999633,
+      "content": "连接到我们",
+      "top_left_x": 38,
+      "top_left_y": 459
+    },
+    {
+      "bottom_right_x": 730,
+      "bottom_right_y": 486,
+      "confidence": 0.999555,
+      "content": "已建立",
+      "top_left_x": 658,
+      "top_left_y": 458
+    },
+    {
+      "bottom_right_x": 132,
+      "bottom_right_y": 527,
+      "confidence": 0.9993,
+      "content": "配对验证",
+      "top_left_x": 37,
+      "top_left_y": 505
+    },
+    {
+      "bottom_right_x": 731,
+      "bottom_right_y": 531,
+      "confidence": 0.994481,
+      "content": "被拒绝",
+      "top_left_x": 657,
+      "top_left_y": 503
+    },
+    {
+      "bottom_right_x": 178,
+      "bottom_right_y": 573,
+      "confidence": 0.999223,
+      "content": "苹果授权签名",
+      "top_left_x": 39,
+      "top_left_y": 549
+    },
+    {
+      "bottom_right_x": 728,
+      "bottom_right_y": 575,
+      "confidence": 0.998793,
+      "content": "芯片未签名",
+      "top_left_x": 610,
+      "top_left_y": 548
+    },
+    {
+      "bottom_right_x": 87,
+      "bottom_right_y": 620,
+      "confidence": 0.999648,
+      "content": "声音",
+      "top_left_x": 36,
+      "top_left_y": 588
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 618,
+      "confidence": 0.999803,
+      "content": "未到达",
+      "top_left_x": 658,
+      "top_left_y": 593
+    },
+    {
+      "bottom_right_x": 134,
+      "bottom_right_y": 663,
+      "confidence": 0.997723,
+      "content": "中控画面",
+      "top_left_x": 38,
+      "top_left_y": 636
+    },
+    {
+      "bottom_right_x": 728,
+      "bottom_right_y": 660,
+      "confidence": 0.999327,
+      "content": "错误130",
+      "top_left_x": 633,
+      "top_left_y": 636
+    },
+    {
+      "bottom_right_x": 133,
+      "bottom_right_y": 707,
+      "confidence": 0.99972,
+      "content": "仪表地图",
+      "top_left_x": 38,
+      "top_left_y": 680
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 704,
+      "confidence": 0.999168,
+      "content": "解码错误130",
+      "top_left_x": 586,
+      "top_left_y": 682
+    },
+    {
+      "bottom_right_x": 592,
+      "bottom_right_y": 791,
+      "confidence": 0.997416,
+      "content": "提取屏幕程序到U盘（调试专用，一般不用点",
+      "top_left_x": 161,
+      "top_left_y": 772
+    },
+    {
+      "bottom_right_x": 161,
+      "bottom_right_y": 865,
+      "confidence": 0.999348,
+      "content": "重新连接",
+      "top_left_x": 79,
+      "top_left_y": 844
+    },
+    {
+      "bottom_right_x": 345,
+      "bottom_right_y": 866,
+      "confidence": 0.998595,
+      "content": "未找到U盘",
+      "top_left_x": 245,
+      "top_left_y": 843
+    },
+    {
+      "bottom_right_x": 513,
+      "bottom_right_y": 865,
+      "confidence": 0.99792,
+      "content": "清除数据",
+      "top_left_x": 430,
+      "top_left_y": 845
+    },
+    {
+      "bottom_right_x": 689,
+      "bottom_right_y": 864,
+      "confidence": 0.992887,
+      "content": "无线测试",
+      "top_left_x": 606,
+      "top_left_y": 845
+    }
+  ],
+  "start-sure.png": [
+    {
+      "bottom_right_x": 103,
+      "bottom_right_y": 124,
+      "confidence": 0.999743,
+      "content": "设置",
+      "top_left_x": 36,
+      "top_left_y": 82
+    },
+    {
+      "bottom_right_x": 724,
+      "bottom_right_y": 124,
+      "confidence": 0.702536,
+      "content": "×",
+      "top_left_x": 691,
+      "top_left_y": 77
+    },
+    {
+      "bottom_right_x": 234,
+      "bottom_right_y": 183,
+      "confidence": 0.84609,
+      "content": "设置",
+      "top_left_x": 182,
+      "top_left_y": 157
+    },
+    {
+      "bottom_right_x": 587,
+      "bottom_right_y": 185,
+      "confidence": 0.999467,
+      "content": "测试",
+      "top_left_x": 533,
+      "top_left_y": 155
+    },
+    {
+      "bottom_right_x": 520,
+      "bottom_right_y": 242,
+      "confidence": 0.97865,
+      "content": "拔掉iPhone线，点「开始连接」，按提示插线",
+      "top_left_x": 40,
+      "top_left_y": 219
+    },
+    {
+      "bottom_right_x": 158,
+      "bottom_right_y": 354,
+      "confidence": 0.999219,
+      "content": "车机防火墙",
+      "top_left_x": 38,
+      "top_left_y": 328
+    },
+    {
+      "bottom_right_x": 731,
+      "bottom_right_y": 356,
+      "confidence": 0.999015,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 328
+    },
+    {
+      "bottom_right_x": 182,
+      "bottom_right_y": 396,
+      "confidence": 0.999616,
+      "content": "接收服务广播",
+      "top_left_x": 39,
+      "top_left_y": 373
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 398,
+      "confidence": 0.99877,
+      "content": "等待中",
+      "top_left_x": 658,
+      "top_left_y": 373
+    },
+    {
+      "bottom_right_x": 172,
+      "bottom_right_y": 443,
+      "confidence": 0.998376,
+      "content": "iPhone响应",
+      "top_left_x": 38,
+      "top_left_y": 414
+    },
+    {
+      "bottom_right_x": 728,
+      "bottom_right_y": 442,
+      "confidence": 0.999036,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 417
+    },
+    {
+      "bottom_right_x": 157,
+      "bottom_right_y": 485,
+      "confidence": 0.999635,
+      "content": "连接到我们",
+      "top_left_x": 38,
+      "top_left_y": 459
+    },
+    {
+      "bottom_right_x": 730,
+      "bottom_right_y": 488,
+      "confidence": 0.99902,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 460
+    },
+    {
+      "bottom_right_x": 132,
+      "bottom_right_y": 527,
+      "confidence": 0.999367,
+      "content": "配对验证",
+      "top_left_x": 37,
+      "top_left_y": 505
+    },
+    {
+      "bottom_right_x": 730,
+      "bottom_right_y": 532,
+      "confidence": 0.99902,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 504
+    },
+    {
+      "bottom_right_x": 178,
+      "bottom_right_y": 573,
+      "confidence": 0.999225,
+      "content": "苹果授权签名",
+      "top_left_x": 39,
+      "top_left_y": 549
+    },
+    {
+      "bottom_right_x": 728,
+      "bottom_right_y": 573,
+      "confidence": 0.998839,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 548
+    },
+    {
+      "bottom_right_x": 87,
+      "bottom_right_y": 620,
+      "confidence": 0.999647,
+      "content": "声音",
+      "top_left_x": 36,
+      "top_left_y": 588
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 618,
+      "confidence": 0.998899,
+      "content": "等待中",
+      "top_left_x": 658,
+      "top_left_y": 593
+    },
+    {
+      "bottom_right_x": 134,
+      "bottom_right_y": 663,
+      "confidence": 0.997676,
+      "content": "中控画面",
+      "top_left_x": 38,
+      "top_left_y": 636
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 662,
+      "confidence": 0.998899,
+      "content": "等待中",
+      "top_left_x": 658,
+      "top_left_y": 637
+    },
+    {
+      "bottom_right_x": 133,
+      "bottom_right_y": 707,
+      "confidence": 0.999721,
+      "content": "仪表地图",
+      "top_left_x": 38,
+      "top_left_y": 680
+    },
+    {
+      "bottom_right_x": 729,
+      "bottom_right_y": 709,
+      "confidence": 0.999033,
+      "content": "等待中",
+      "top_left_x": 657,
+      "top_left_y": 679
+    },
+    {
+      "bottom_right_x": 592,
+      "bottom_right_y": 791,
+      "confidence": 0.997416,
+      "content": "提取屏幕程序到U盘（调试专用，一般不用点",
+      "top_left_x": 161,
+      "top_left_y": 772
+    },
+    {
+      "bottom_right_x": 161,
+      "bottom_right_y": 865,
+      "confidence": 0.999554,
+      "content": "开始连接",
+      "top_left_x": 78,
+      "top_left_y": 844
+    },
+    {
+      "bottom_right_x": 533,
+      "bottom_right_y": 865,
+      "confidence": 0.995139,
+      "content": "再点确认删除",
+      "top_left_x": 410,
+      "top_left_y": 845
+    },
+    {
+      "bottom_right_x": 365,
+      "bottom_right_y": 864,
+      "confidence": 0.995362,
+      "content": "保存报告到U盘",
+      "top_left_x": 228,
+      "top_left_y": 847
+    },
+    {
+      "bottom_right_x": 689,
+      "bottom_right_y": 865,
+      "confidence": 0.991657,
+      "content": "无线测试",
+      "top_left_x": 607,
+      "top_left_y": 845
+    }
+  ]
+}

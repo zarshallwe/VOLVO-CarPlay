@@ -1,0 +1,6 @@
+
+Name       Source                                                          
+----       ------                                                          
+python.exe <LOCAL_USER>\AppData\Local\Microsoft\WindowsApps\python.exe
+
+

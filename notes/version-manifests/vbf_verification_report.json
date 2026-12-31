@@ -1,0 +1,89 @@
+{
+  "UJ": {
+    "path": "<LOCAL_USER>\\Desktop\\SensusCarPlay_UJ_UK\\31667039UJ.vbf",
+    "sha256": "8d9df2f6d948719a38fe4e38145e044f6462fe461db1ff514d1be4ca7a8dc5f1",
+    "size": 403418,
+    "appver": "26",
+    "buildver": "v1.0.4-UJ-V26",
+    "manifest_diff": [
+      [
+        "ApplicationVersion      = 25",
+        "ApplicationVersion      = 26"
+      ],
+      [
+        "BuildVersion = \"v1.0.4-UI-V25\"",
+        "BuildVersion = \"v1.0.4-UJ-V26\""
+      ]
+    ],
+    "unpacked_file_count": 21,
+    "unpacked_sha256": {
+      "HDD3/Qt/0x000000B9/app/app_pane.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5",
+      "HDD3/Qt/0x000000B9/app/icon.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5",
+      "HDD3/Qt/0x000000B9/app/LICENSE-bearssl.txt": "771bf18c8633ea69ec9b07d2e604c4b99b7bef41b0f5ce6385d24df4448f61ca",
+      "HDD3/Qt/0x000000B9/app/LICENSE-host.txt": "6b2bf94455162f59389b43fc11c8036baab776e006c9949aeb36e8e2b4c1bc22",
+      "HDD3/Qt/0x000000B9/app/LICENSE-sdk.txt": "2708963870d08dfaff87db27b957295970ce1ea69065dc924b1e1929355815bb",
+      "HDD3/Qt/0x000000B9/app/LICENSE.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "HDD3/Qt/0x000000B9/app/ManifestFile.ini": "0e47113265f06a3b6aa42001e7970d58191d0cb7a6a5bff85155c5699a7439e8",
+      "HDD3/Qt/0x000000B9/app/mini.png": "d72646639d21adf621313e2519c4a78a1d25cf58acd3f060c81387c95da0ba56",
+      "HDD3/Qt/0x000000B9/app/NOTICE.txt": "b828fec0680987be0ea76616b71344189a454f8f8955900ad5a9653163837dbf",
+      "HDD3/Qt/0x000000B9/app/SensusCarPlay.exe": "694be4c86574d2f2f66d467fde9a288ab0b318195da0a7eacc241b1c87e3b005",
+      "HDD3/Qt/0x000000B9/app/SensusCarPlayBluetooth.exe": "d06592159cdd63f9e90e3541db5468fa94ff2a768c3fd87feebbb1408a7bdc2e",
+      "HDD3/Qt/0x000000B9/app/SensusCarPlayReceiver.exe": "4541907277f504a464c5a1934c7105090a80f16dbc5d8a3210ecc91dd238cc4e",
+      "HDD3/Qt/0x000000B9/app/store.json": "ef97f52728cc1c5dbe118c7f8933034c6b67c1d7a3e31e7490098e92b03279ed",
+      "HDD3/Qt/0x000000B9/app/tile.png": "3a0e567a2a9a2cd9d56156887eae488e82fba0e7806125678fb59c0fdb60a707",
+      "HDD3/Qt/0x000000B9/app/tile_icon.png": "3a0e567a2a9a2cd9d56156887eae488e82fba0e7806125678fb59c0fdb60a707",
+      "HDD3/Qt/0x000000B9/app/qml/brand.ini": "5ab259e83b93c93232e2625c3c651afcdac6d35ddb88dc6fcc0a313ebbb368c3",
+      "HDD3/Qt/0x000000B9/app/qml/brand_logo.png": "f2e8ca339592151292ffb7e55956f879d026fda5129e80eaa2fe3c389344640c",
+      "HDD3/Qt/0x000000B9/app/qml/main.qml": "ca6e140defa11f68b85c8be5808fb54aff90025aaedb8a29fe91bee01d266854",
+      "HDD3/Qt/0x000000B9/data/placeholder.txt": "0d551eeb439c6d1cc656f3a5e24e39bfa00f14e6db283dbb038ecf67cf6ff22b",
+      "SD/Qt/APPICON/0x000000B9001.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5",
+      "SD/Qt/OTAICON/0x000000B9001.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5"
+    },
+    "info": "sw_part_number           \"31667039\"\nsw_version               \"UJ\"\nsw_part_type             EXE\ndata_format_identifier   0x10\necu_address              0x1201\ndescriptor               M=02 V=050806110F00 W=001 Z=000924D1\nmodule                   A=00000000 B=CDDB_17_13_300 C=C67CB006 L=00090553 N=00000013 P=HDD3\\deploytemp\\ S=46\n      1080  ..\\Qt\\0x000000B9\\app\\LICENSE-bearssl.txt\n      1067  ..\\Qt\\0x000000B9\\app\\LICENSE-host.txt\n      1086  ..\\Qt\\0x000000B9\\app\\LICENSE-sdk.txt\n     35149  ..\\Qt\\0x000000B9\\app\\LICENSE.txt\n     10118  ..\\Qt\\0x000000B9\\app\\ManifestFile.ini\n       732  ..\\Qt\\0x000000B9\\app\\NOTICE.txt\n     81920  ..\\Qt\\0x000000B9\\app\\SensusCarPlay.exe\n     45056  ..\\Qt\\0x000000B9\\app\\SensusCarPlayBluetooth.exe\n    344064  ..\\Qt\\0x000000B9\\app\\SensusCarPlayReceiver.exe\n      4031  ..\\Qt\\0x000000B9\\app\\app_pane.png\n      4031  ..\\Qt\\0x000000B9\\app\\icon.png\n      3641  ..\\Qt\\0x000000B9\\app\\mini.png\n       191  ..\\Qt\\0x000000B9\\app\\store.json\n      8772  ..\\Qt\\0x000000B9\\app\\tile.png\n      8772  ..\\Qt\\0x000000B9\\app\\tile_icon.png\n         2  ..\\Qt\\0x000000B9\\app\\qml\\brand.ini\n     21492  ..\\Qt\\0x000000B9\\app\\qml\\brand_logo.png\n     19943  ..\\Qt\\0x000000B9\\app\\qml\\main.qml\n        40  ..\\Qt\\0x000000B9\\data\\placeholder.txt\nmodule                   A=00000000 B=CDDB_17_13_300 C=41F672A3 L=00001F7E N=00000002 P=SD\\deploytemp\\ S=46\n      4031  ..\\Qt\\APPICON\\0x000000B9001.png\n      4031  ..\\Qt\\OTAICON\\0x000000B9001.png\nchecksums, offsets and sizes all agree",
+    "pack_stdout": "wrote SensusCa_vv1.0.4-UJ-V26.vbf: part 31667039UJ, 21 files, 403418 bytes"
+  },
+  "UK": {
+    "path": "<LOCAL_USER>\\Desktop\\SensusCarPlay_UJ_UK\\31667039UK.vbf",
+    "sha256": "a69ddbcf5b3f2076ae9305f06de269602c69cebc6b4bc1b1f5f0be00bb2ec444",
+    "size": 394201,
+    "appver": "27",
+    "buildver": "v1.0.4-UK-V27",
+    "manifest_diff": [
+      [
+        "ApplicationVersion      = 25",
+        "ApplicationVersion      = 27"
+      ],
+      [
+        "BuildVersion = \"v1.0.4-UI-V25\"",
+        "BuildVersion = \"v1.0.4-UK-V27\""
+      ]
+    ],
+    "unpacked_file_count": 21,
+    "unpacked_sha256": {
+      "HDD3/Qt/0x000000B9/app/app_pane.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5",
+      "HDD3/Qt/0x000000B9/app/icon.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5",
+      "HDD3/Qt/0x000000B9/app/LICENSE-bearssl.txt": "771bf18c8633ea69ec9b07d2e604c4b99b7bef41b0f5ce6385d24df4448f61ca",
+      "HDD3/Qt/0x000000B9/app/LICENSE-host.txt": "6b2bf94455162f59389b43fc11c8036baab776e006c9949aeb36e8e2b4c1bc22",
+      "HDD3/Qt/0x000000B9/app/LICENSE-sdk.txt": "2708963870d08dfaff87db27b957295970ce1ea69065dc924b1e1929355815bb",
+      "HDD3/Qt/0x000000B9/app/LICENSE.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "HDD3/Qt/0x000000B9/app/ManifestFile.ini": "d0f32783bc952acc9a3bef3aa14e87477404eeb39ad5721b74bdaa00960e33aa",
+      "HDD3/Qt/0x000000B9/app/mini.png": "d72646639d21adf621313e2519c4a78a1d25cf58acd3f060c81387c95da0ba56",
+      "HDD3/Qt/0x000000B9/app/NOTICE.txt": "b828fec0680987be0ea76616b71344189a454f8f8955900ad5a9653163837dbf",
+      "HDD3/Qt/0x000000B9/app/SensusCarPlay.exe": "694be4c86574d2f2f66d467fde9a288ab0b318195da0a7eacc241b1c87e3b005",
+      "HDD3/Qt/0x000000B9/app/SensusCarPlayBluetooth.exe": "d06592159cdd63f9e90e3541db5468fa94ff2a768c3fd87feebbb1408a7bdc2e",
+      "HDD3/Qt/0x000000B9/app/SensusCarPlayReceiver.exe": "4541907277f504a464c5a1934c7105090a80f16dbc5d8a3210ecc91dd238cc4e",
+      "HDD3/Qt/0x000000B9/app/store.json": "ef97f52728cc1c5dbe118c7f8933034c6b67c1d7a3e31e7490098e92b03279ed",
+      "HDD3/Qt/0x000000B9/app/tile.png": "3a0e567a2a9a2cd9d56156887eae488e82fba0e7806125678fb59c0fdb60a707",
+      "HDD3/Qt/0x000000B9/app/tile_icon.png": "3a0e567a2a9a2cd9d56156887eae488e82fba0e7806125678fb59c0fdb60a707",
+      "HDD3/Qt/0x000000B9/app/qml/brand.ini": "e7d529decf2effa45e405e83edd0d9b4b82f6ad2a1b95d59feb3874e61c0a619",
+      "HDD3/Qt/0x000000B9/app/qml/brand_logo.png": "c6760341cc92743f6fae3f1e846e2881004c1fef8fbf92df08344572231d361c",
+      "HDD3/Qt/0x000000B9/app/qml/main.qml": "ca6e140defa11f68b85c8be5808fb54aff90025aaedb8a29fe91bee01d266854",
+      "HDD3/Qt/0x000000B9/data/placeholder.txt": "0d551eeb439c6d1cc656f3a5e24e39bfa00f14e6db283dbb038ecf67cf6ff22b",
+      "SD/Qt/APPICON/0x000000B9001.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5",
+      "SD/Qt/OTAICON/0x000000B9001.png": "29eb450b433c4fb562688ec77516b81f547377924ea74647dcfea752958776a5"
+    },
+    "info": "sw_part_number           \"31667039\"\nsw_version               \"UK\"\nsw_part_type             EXE\ndata_format_identifier   0x10\necu_address              0x1201\ndescriptor               M=02 V=050806110F00 W=001 Z=000901F8\nmodule                   A=00000000 B=CDDB_17_13_300 C=4F8E5622 L=0008E27A N=00000013 P=HDD3\\deploytemp\\ S=46\n      1080  ..\\Qt\\0x000000B9\\app\\LICENSE-bearssl.txt\n      1067  ..\\Qt\\0x000000B9\\app\\LICENSE-host.txt\n      1086  ..\\Qt\\0x000000B9\\app\\LICENSE-sdk.txt\n     35149  ..\\Qt\\0x000000B9\\app\\LICENSE.txt\n     10118  ..\\Qt\\0x000000B9\\app\\ManifestFile.ini\n       732  ..\\Qt\\0x000000B9\\app\\NOTICE.txt\n     81920  ..\\Qt\\0x000000B9\\app\\SensusCarPlay.exe\n     45056  ..\\Qt\\0x000000B9\\app\\SensusCarPlayBluetooth.exe\n    344064  ..\\Qt\\0x000000B9\\app\\SensusCarPlayReceiver.exe\n      4031  ..\\Qt\\0x000000B9\\app\\app_pane.png\n      4031  ..\\Qt\\0x000000B9\\app\\icon.png\n      3641  ..\\Qt\\0x000000B9\\app\\mini.png\n       191  ..\\Qt\\0x000000B9\\app\\store.json\n      8772  ..\\Qt\\0x000000B9\\app\\tile.png\n      8772  ..\\Qt\\0x000000B9\\app\\tile_icon.png\n         2  ..\\Qt\\0x000000B9\\app\\qml\\brand.ini\n     12571  ..\\Qt\\0x000000B9\\app\\qml\\brand_logo.png\n     19943  ..\\Qt\\0x000000B9\\app\\qml\\main.qml\n        40  ..\\Qt\\0x000000B9\\data\\placeholder.txt\nmodule                   A=00000000 B=CDDB_17_13_300 C=41F672A3 L=00001F7E N=00000002 P=SD\\deploytemp\\ S=46\n      4031  ..\\Qt\\APPICON\\0x000000B9001.png\n      4031  ..\\Qt\\OTAICON\\0x000000B9001.png\nchecksums, offsets and sizes all agree",
+    "pack_stdout": "wrote SensusCa_vv1.0.4-UK-V27.vbf: part 31667039UK, 21 files, 394201 bytes"
+  },
+  "prod_canon_sha256": "d469e4b1ec1b3df609f4d4db0696a2577d5c8e13eb81b87a54f358d4dd8c8f73"
+}

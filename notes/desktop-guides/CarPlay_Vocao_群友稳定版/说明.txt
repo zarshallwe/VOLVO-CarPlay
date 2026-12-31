@@ -1,0 +1,6 @@
+carplay vocao（群友稳定版）.vbf
+大小：443692 B
+SHA256：44f14a007299a612b315b2ca0306a68ce7ed6dc32dae6b327ad68077dad92b2c
+仅群友版软件显示名由 carplay ultra 改为 carplay vocao（Manifest 中 38 处 ApplicationName），其余代码、图标、vocao 徽标、签名、右上角 V29（群友稳定版）小字与上一版群友包 100% 相同。
+复用未装车的 UM（ApplicationVersion=29），覆盖车上 UI（25）或 UK/UJ 未装旧包均可。
+上一版 carplay ultra（群友稳定版）.vbf 作废请不要再发群；自用版 carplay ultra（自用版）.vbf 完全未变，继续用刚发那个即可。

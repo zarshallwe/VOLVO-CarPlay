@@ -1,0 +1,20 @@
+{
+  "tag": "WE",
+  "version": 72,
+  "base": "VK/V52 native DiPO",
+  "changed_core_files": [
+    "inside.c",
+    "map.c"
+  ],
+  "native_handshake_carplay_c_sha256": "7efaaa3bcd5fb5fd805b9458d03f85b4b1905cf6f2eab7733a2eeb7efe6bdcdc",
+  "exe_sha256": "6fc2915fa6628373d335d4a35b13c4d8498f42cea72288f3c3978509af1628f6",
+  "exe_size": 880640,
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_WE_V72_V52原生111保活\\31667039WE.vbf",
+  "vbf_size": 705886,
+  "vbf_sha256": "3a67228c3025a85e3bd42577de41206ebce3f860ba0e6d508196dce3f7b27c0b",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_WE_V72_V52原生111保活\\CarPlay_Ultra_WE_V72.zip",
+  "zip_size": 687455,
+  "zip_sha256": "71b321838456ba0cb4139cf71916e72c814269fe5b0ad04fcab2eba760ac84b9",
+  "offline_verified": true,
+  "real_car_verified": false
+}

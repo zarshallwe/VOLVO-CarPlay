@@ -1,0 +1,20 @@
+{
+  "version": "VY/V66",
+  "change": "Version-only advance from VX/V65; all functional core and App assets byte-identical to VX",
+  "installer_identity": "sw_part_number=31667039, sw_version=VY, ApplicationVersion=66, BuildVersion=v1.0.4-VY-V66",
+  "tests": [
+    "vhmap",
+    "vhflow",
+    "mapback",
+    "mapwrong",
+    "mapdeaf",
+    "keyfix",
+    "keyfix_new"
+  ],
+  "vbf": "<LOCAL_USER>\\Desktop\\CarPlay_VY_V66_安装版本修正\\31667039VY.vbf",
+  "vbf_size": 706771,
+  "vbf_sha256": "8a7a1612853291f6c79a8ed45560f23ba7ab62a3e42a47fc371e059d35d7d1c4",
+  "zip": "<LOCAL_USER>\\Desktop\\CarPlay_VY_V66_安装版本修正\\CarPlay_Ultra_VY_V66_31667039VY.zip",
+  "zip_size": 686727,
+  "zip_sha256": "b2b4271a7bbdde217f1274804e351bfabf701be349a173305b771d626edc4654"
+}

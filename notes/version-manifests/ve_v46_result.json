@@ -1,0 +1,66 @@
+{
+  "tag": "VE",
+  "version": 46,
+  "sw_version": "VE",
+  "part": "31667039",
+  "buildver": "v1.0.4-VE-V46",
+  "scope": "UY lifecycle main.cpp + option 2 non-blocking CarPlayVELogoKick + VD Rx non-comment-identical features",
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    134,
+    153
+  ],
+  "main_maxFPS": 50,
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_maxFPS": 30,
+  "cluster_safe_area": [
+    88,
+    42,
+    464,
+    370
+  ],
+  "cluster_properties": [
+    "Instrument Cluster",
+    "showsInstruments"
+  ],
+  "cluster_display_location_expected": 0,
+  "cluster_url": "maps:/car/instrumentcluster?showCompass=no&showETA=yes&showSpeedLimit=user",
+  "brand_name": "CarPlay Ultra",
+  "brand_ini": "SL",
+  "qml_version": "V46",
+  "self_use_only": true,
+  "group_version_included": false,
+  "audio_untouched": true,
+  "audio_matches_uz": true,
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "view_vd_junk_symbols_present": false,
+  "export_h_literals_in_rx_exe": false,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayVE.exe": "9df558e1037aaee5dd3424391487cd0c147daa600de952c08531a3a9118a4776",
+    "CarPlayVERx.exe": "a57d81b4c1e09c04735291c8fa15e82d60f13d0791ad6a8a259a9ad237212f91"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_VE_V46修复包\\31667039VE.vbf",
+  "vbf_size": 384921,
+  "vbf_sha256": "4c00a1210e1cc572ec32019daf9e245e85493e82bd24aaa1f54cb782ac11d2bd",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_VE_V46修复包\\CarPlay_ULTRA_VE_V46.zip",
+  "zip_size": 373206,
+  "zip_sha256": "c407da410f9b315a6a82772348221746f908ea8541ec2e8bc4fe7759d3f28e16",
+  "readme_sha256": "014263660003f0e848c750533b36fc680c3cf376028e058da06ae3ca68c704db",
+  "linux_asan_ubsan_integration_passed": true,
+  "offline_verified": true,
+  "real_car_verified": false
+}

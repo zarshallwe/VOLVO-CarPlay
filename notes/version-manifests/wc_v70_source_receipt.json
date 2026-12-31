@@ -1,0 +1,30 @@
+{
+  "version": "WC/V70",
+  "base": "true VK/V52; every core file byte-identical",
+  "withdrawn": "WA/WB 5-second media recheck, DiPO-restart rewrite and backoff",
+  "retained": "original VK one-time guarded media patch, native dark card, automatic map appearance, VK Home and UI",
+  "core_differences_from_VK": [],
+  "app_changed": [
+    "app.conf",
+    "qml/main.qml"
+  ],
+  "tests": {
+    "vhmap": "PASS",
+    "vhflow": "PASS",
+    "mapback": "PASS",
+    "mapwrong": "PASS",
+    "mapdeaf": "PASS",
+    "keyfix": "PASS",
+    "keyfix_new": "PASS"
+  },
+  "vbf": "<LOCAL_USER>\\Doubao\\chats\\2026-12-30\\new-chat-38\\CarPlayUltra_WC_App\\build\\usb\\CarPlayU_v1.0.4-WC-V70.vbf",
+  "vbf_size": 705894,
+  "vbf_sha256": "e5230eb1c68796df7d892c252e2d1e99f455992053ff4655f4f06b4bb5c32c4e",
+  "hashes": {
+    "carplay.c": "7efaaa3bcd5fb5fd805b9458d03f85b4b1905cf6f2eab7733a2eeb7efe6bdcdc",
+    "map.c": "bad68fb9bf628302a5c058db776bb59c0c51018d0f377128357a5e78203289ea",
+    "inside.c": "ab712a337c274da565920c66be182428254299beef4c20e5883e5e577ab3b438",
+    "inside.h": "2a2943b8146d24661fd7b148bbb2677e5f39eff246b0c6ea0a02480e3117e0df"
+  },
+  "resume_after_interruption": true
+}

@@ -1,0 +1,17 @@
+{
+  "tag": "UR",
+  "version": 33,
+  "wired_only": true,
+  "bluetooth_metadata": false,
+  "remaining_distance": false,
+  "follow_state_machine": "PASS",
+  "real_frame_gates": "PASS",
+  "center_visual_gates": "PASS",
+  "desktop_vbf_recheck": "PASS",
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_纯有线仪表修复_UR_V33\\31667039UR.vbf",
+  "vbf_size": 386170,
+  "vbf_sha256": "b3db43c684a8bf90d8441629456d7dc5031bc181aae7ca1f19d94ca34129cb03",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_纯有线仪表修复_UR_V33\\CarPlay_ULTRA_UR_V33.zip",
+  "zip_size": 369916,
+  "zip_sha256": "e87a85aae2196ec1c2c5c88dfb4caf0226f16468e595c5eb87f1d6a7322e8eec"
+}

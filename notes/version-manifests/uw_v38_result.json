@@ -1,0 +1,74 @@
+{
+  "tag": "UW",
+  "version": 38,
+  "sw_version": "UW",
+  "part": "31667039",
+  "buildver": "v1.0.4-UW-V38-FIX",
+  "changed_vs_uv": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/receiver.cpp",
+    "src/session.h",
+    "tests/phone.py",
+    "tests/plane.cpp",
+    "tests/receiver.cpp"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    138,
+    158
+  ],
+  "cluster_canvas": [
+    768,
+    576
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_safe_area": [
+    202,
+    10,
+    364,
+    496
+  ],
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "noncode_files_14_identical_to_clean_v35": true,
+  "exe_sha256": {
+    "CarPlayUW.exe": "b69c60630c280583b61453d01069ef4690270651f74f97f2a2ca015eae5784c7",
+    "CarPlayUWRx.exe": "593ea59b56cae8c2ca6496fccf71912c4f0d74fc5fe38e003b2d84572342e10d"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_UW_V38修复包\\31667039UW.vbf",
+  "vbf_size": 409665,
+  "vbf_sha256": "41f7ec65c361a508548567ff4f65066e65b498dc012adf8e18574fec5b990146",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_UW_V38修复包\\CarPlay_ULTRA_UW_V38.zip",
+  "zip_size": 393270,
+  "zip_sha256": "13c1246c9735dbe8e775efed6443b44b8f7cd23094984d3be4396f32462b8872",
+  "linux_asan_ubsan_tests": {
+    "plane_incl_768x576_blue_red_pass": true,
+    "cpflow_41_checks_pass": true,
+    "receiver_modes": [
+      "programs",
+      "yes",
+      "no",
+      "silent",
+      "air"
+    ],
+    "receiver_all_pass": true,
+    "phone_ipv6_end_to_end_pass": true,
+    "phone_ipv4_four_end_to_end_pass": true
+  },
+  "offline_verified": true,
+  "real_car_verified": false
+}

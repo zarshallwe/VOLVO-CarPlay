@@ -1,0 +1,19 @@
+{
+  "version": "VX/V65",
+  "base": "VW/V64 = VK/V52 + U10 displayPanels/initialVideoStreams + direct showUI",
+  "production_changes": {
+    "core/map.c": "User-approved VM/V54 ETA y=6,h=405 + safeArea x=128,w=384 for centred native clamp(safeW,165,300)=300 px; U10 URL unchanged",
+    "core/carplay.c": "Only VV media_keys comment/function; DiPO restart re-check/re-apply, exact address/word/build guards unchanged"
+  },
+  "eta_boundary": "Native showETA=yes only. Arrival time and remaining distance are phone/Amap content; no independent car-side fields or self-drawn card.",
+  "unchanged_core_files_byte_equal_vw": true,
+  "unchanged_app_files_byte_equal_vw": true,
+  "source_hashes": {
+    "core/inside.h": "bf0c6d716a1803b0f572dca06463ddc84c7667edaf9fef08c553b89997dbfe5f",
+    "core/inside.c": "08cb0930e209af7e9cbb34b56d418de42ba642034f0a3446cd153af1f4bad7ae",
+    "core/map.c": "cfcc2b61a18450768b2148ea9644828624ce6f4aa77e4c18b82c4901dda62246",
+    "core/carplay.c": "6c5b58b7a4f04c962117e6fd51dc74d6abc73f830f4049aacd4dfdb8a683efa7"
+  },
+  "test_vx_sha256": "7f1a17bacd95b10010caff4428a7ad375d36e88893c702b85dafdbd4b1f5bef6",
+  "preview": "User approved 300 px ETA width mockup on 2026-12-31; mock distance is not real-car evidence"
+}

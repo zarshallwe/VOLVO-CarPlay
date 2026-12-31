@@ -1,0 +1,20 @@
+{
+  "version": "VW/V64",
+  "base": "VK/V52",
+  "change": "U10 displayPanels/initialVideoStreams + direct showUI only",
+  "tests": [
+    "vhmap",
+    "vhflow",
+    "mapback",
+    "mapwrong",
+    "mapdeaf",
+    "keyfix",
+    "keyfix_new"
+  ],
+  "vbf": "<LOCAL_USER>\\Desktop\\CarPlay_VW_V64_VK基线_U10仪表身份\\31667039VW.vbf",
+  "vbf_size": 706614,
+  "vbf_sha256": "7c0d0b4b4f0dc67b84acc2a6f5f584f6c81245dfd5ead88f64b1899434a879c2",
+  "zip": "<LOCAL_USER>\\Desktop\\CarPlay_VW_V64_VK基线_U10仪表身份\\CarPlay_Ultra_VW_V64_31667039VW.zip",
+  "zip_size": 686735,
+  "zip_sha256": "56ab589ff25341c01b93766ed087082673ec82543b72dea147d79b0dbaab1a63"
+}

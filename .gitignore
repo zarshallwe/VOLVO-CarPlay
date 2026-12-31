@@ -1,0 +1,11 @@
+build/
+.venv/
+__pycache__/
+*.vbf
+*.o
+*.obj
+*.pdb
+app/build/
+DiPO.exe
+DipoClient.dll
+MinGit*/

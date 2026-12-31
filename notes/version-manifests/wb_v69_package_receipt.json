@@ -1,0 +1,28 @@
+{
+  "version": "WB/V69",
+  "identity_roll_from": "WA/V68",
+  "functional_base": "VK/V52",
+  "core_differences_from_WA": [],
+  "app_changed": [
+    "app.conf",
+    "qml/main.qml"
+  ],
+  "vbf": "<LOCAL_USER>\\Desktop\\CarPlay_WB_V69_VK深色卡_方向盘按键修复\\31667039WB.vbf",
+  "vbf_size": 705955,
+  "vbf_sha256": "171630bcfe2286af6615460563fb53261cdeda3929bd1c2bb37b947f533c1a07",
+  "zip": "<LOCAL_USER>\\Desktop\\CarPlay_WB_V69_VK深色卡_方向盘按键修复\\CarPlay_Ultra_WB_V69_31667039WB.zip",
+  "zip_size": 685814,
+  "zip_sha256": "c68075d84c906b572669300bbfaab7417de6c1ec738ebd7ab5c55635f0cb4cb6",
+  "unpacked_files": 20,
+  "application_names": 38,
+  "arm_regression": [
+    "vhmap",
+    "vhflow",
+    "mapback",
+    "mapwrong",
+    "mapdeaf",
+    "keyfix",
+    "keyfix_new"
+  ],
+  "real_car": "not tested"
+}

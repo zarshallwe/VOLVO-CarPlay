@@ -1,0 +1,20 @@
+{
+  "version": "VY/V66",
+  "reason": "VX was rejected by the vehicle version gate; advance to the next letter without changing functionality",
+  "core_byte_equal_vx": true,
+  "app_except_version_byte_equal_vx": true,
+  "versions": [
+    "sw_version=VY (verified again after VBF build)",
+    "ApplicationVersion=66",
+    "1.0.4-VY-V66",
+    "CarPlayVY.exe",
+    "VY-V66"
+  ],
+  "core_hashes": {
+    "core/inside.h": "bf0c6d716a1803b0f572dca06463ddc84c7667edaf9fef08c553b89997dbfe5f",
+    "core/inside.c": "08cb0930e209af7e9cbb34b56d418de42ba642034f0a3446cd153af1f4bad7ae",
+    "core/map.c": "cfcc2b61a18450768b2148ea9644828624ce6f4aa77e4c18b82c4901dda62246",
+    "core/carplay.c": "6c5b58b7a4f04c962117e6fd51dc74d6abc73f830f4049aacd4dfdb8a683efa7"
+  },
+  "test_vy_sha256": "a9eef19bf030b9bca11c28b141e20f6bbcb70aed5c7d6b6ba367a6435700f6fb"
+}

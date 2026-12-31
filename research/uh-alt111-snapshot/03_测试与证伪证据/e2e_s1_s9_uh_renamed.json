@@ -1,0 +1,54 @@
+{
+  "scenarios": [
+    {
+      "name": "s01_clean_inject_info_setup_and_push",
+      "wall_s": 0.918,
+      "passed": true
+    },
+    {
+      "name": "s02_persistence_across_pages_and_yield_rules",
+      "wall_s": 4.899,
+      "passed": true
+    },
+    {
+      "name": "s03_aes128ctr_mode_and_full_session_close_hooks",
+      "wall_s": 0.903,
+      "passed": true
+    },
+    {
+      "name": "s04_tcp_partial_disconnect_reconnect_and_fragment_storm",
+      "wall_s": 2.997,
+      "passed": true
+    },
+    {
+      "name": "s05_heartbeat_loss_and_decoder_backpressure_and_watchdog",
+      "wall_s": 0.638,
+      "passed": true
+    },
+    {
+      "name": "s06_switch_off_native_passthrough_and_adopt_reenable",
+      "wall_s": 4.362,
+      "passed": true
+    },
+    {
+      "name": "s07_dipo_pid_restart_clean_new_memory",
+      "wall_s": 3.43,
+      "passed": true
+    },
+    {
+      "name": "s08_transactional_rollback_foreign_protection_and_resource_faults",
+      "wall_s": 1.887,
+      "passed": true
+    },
+    {
+      "name": "s09_custom_url_and_off_passthrough_comparison",
+      "wall_s": 0.3,
+      "passed": true
+    }
+  ],
+  "stress": {
+    "S1_push_ms_sim": 140
+  },
+  "wall_clock_total_s": 20.33,
+  "all_passed": true
+}

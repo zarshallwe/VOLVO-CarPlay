@@ -1,0 +1,69 @@
+{
+  "tag": "VC",
+  "version": 44,
+  "sw_version": "VC",
+  "part": "31667039",
+  "buildver": "v1.0.4-VC-V44-SYNC-COMPACT",
+  "modified_vs_vb": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/dim.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/receiver.cpp",
+    "src/session.h"
+  ],
+  "added_vs_vb": [
+    "src/dim_compact.h"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    134,
+    153
+  ],
+  "main_maxFPS": 50,
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_maxFPS": 30,
+  "cluster_safe_area": [
+    168,
+    34,
+    304,
+    380
+  ],
+  "cluster_properties": [
+    "Instrument Cluster"
+  ],
+  "cluster_display_location_expected": 1,
+  "cluster_url": "maps:/car/instrumentcluster?showETA=yes&showSpeedLimit=no&showCompass=no",
+  "audio_untouched": true,
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayVC.exe": "431622a9531d76ecdbcde15548056608d5a19a94716b17fd21634f079b93517e",
+    "CarPlayVCRx.exe": "419e7dbaaca0d66ec88b3bf762fee5f59b2852e7ffe8d3b56e57e92ed7d5aeea"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_VC_V44修复包\\31667039VC.vbf",
+  "vbf_size": 382691,
+  "vbf_sha256": "cefd2f2d321772e4800f810ee51a11bbed98ad8e998c01cd4829e2225619dfa9",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_VC_V44修复包\\CarPlay_ULTRA_VC_V44.zip",
+  "zip_size": 369949,
+  "zip_sha256": "54fddd5531aab3bcdae4f422f3facbeb764f4eda3b5af1636d243fa5e86ed01a",
+  "readme_sha256": "994dbc9d5443f2e78ccad54b6501f1e47b550750cc503862846cb0cdc7c0bcfb",
+  "offline_verified": true,
+  "real_car_verified": false
+}

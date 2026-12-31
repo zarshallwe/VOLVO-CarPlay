@@ -1,0 +1,64 @@
+{
+  "tag": "UY",
+  "version": 40,
+  "sw_version": "UY",
+  "part": "31667039",
+  "buildver": "v1.0.4-UY-V40-UPSTREAM",
+  "added_vs_ux": [],
+  "removed_vs_ux": [
+    "src/mapwake.h"
+  ],
+  "modified_vs_ux": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/decoder.h",
+    "src/dim.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/receiver.cpp",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    129,
+    148
+  ],
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_safe_area_call": [
+    "area(88,42,464,370)"
+  ],
+  "cluster_url": "maps:/car/instrumentcluster?showCompass=no&showETA=yes&showSpeedLimit=user",
+  "upstream_base": "klusekP SensusCarPlay commit 873b434d97f7d1029bb061bcd6e9daf0b2cb0034",
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "unit_checks_passed": 1563,
+  "ubsan_pass": true,
+  "exe_sha256": {
+    "CarPlayUY.exe": "94a1c93608bcbdb90793d57e6e6837ebb14b5aaa16e77ddde0707f06aed0a772",
+    "CarPlayUYRx.exe": "5102d123b9b5bc1706a462337d15406e6baeec0ecb835074be95dd575465d964"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_UY_V40稳定包\\31667039UY.vbf",
+  "vbf_size": 373726,
+  "vbf_sha256": "e0a5acda10d7202b999146defefad5d4068846526a21ddc695fd666a4d6f99fb",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_UY_V40稳定包\\CarPlay_ULTRA_UY_V40.zip",
+  "zip_size": 359727,
+  "zip_sha256": "d86cf3654355ac409440f5beb3065abafaef75238e94216d619434c28584a7fc",
+  "offline_verified": true,
+  "real_car_verified": false
+}

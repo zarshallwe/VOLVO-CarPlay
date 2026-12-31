@@ -1,0 +1,31 @@
+{
+  "version": "WA/V68",
+  "base": "true VK/V52 (32 hash entries verified)",
+  "core_changed": [
+    "carplay.c"
+  ],
+  "core_change": "media_keys 5 s recheck + DiPO restart rewrite + retry backoff only",
+  "map_dark_card": "VK map.c/inside.c/inside.h byte-identical; no new appearance protocol",
+  "app_changed": [
+    "app.conf",
+    "qml/main.qml"
+  ],
+  "tests": {
+    "vhmap": "PASS",
+    "vhflow": "PASS",
+    "mapback": "PASS",
+    "mapwrong": "PASS",
+    "mapdeaf": "PASS",
+    "keyfix": "PASS",
+    "keyfix_new": "PASS"
+  },
+  "vbf": "<LOCAL_USER>\\Doubao\\chats\\2026-12-30\\new-chat-38\\CarPlayUltra_WA_App\\build\\usb\\CarPlayU_v1.0.4-WA-V68.vbf",
+  "vbf_size": 705957,
+  "vbf_sha256": "8f01aef43b7e2e26e5be09a242845c754c38ce1e630f12054fb83eff5291589e",
+  "hashes": {
+    "carplay.c": "6c5b58b7a4f04c962117e6fd51dc74d6abc73f830f4049aacd4dfdb8a683efa7",
+    "map.c": "bad68fb9bf628302a5c058db776bb59c0c51018d0f377128357a5e78203289ea",
+    "inside.c": "ab712a337c274da565920c66be182428254299beef4c20e5883e5e577ab3b438",
+    "inside.h": "2a2943b8146d24661fd7b148bbb2677e5f39eff246b0c6ea0a02480e3117e0df"
+  }
+}

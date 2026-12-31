@@ -1,0 +1,10 @@
+  imports COREDLL.dll         38
+  imports Qt5Core.dll         28
+  imports Qt5Gui.dll          12
+  imports Qt5Quick.dll         7
+  ok LysviewUG.exe (144 kB)
+  imports COREDLL.dll         23
+  imports Qt5Core.dll          2
+  ok LysviewBootUG.exe (20 kB)
+package folder <LOCAL_USER>\AppData\Local\Temp\lys_work_023\build\pkg (269 kB)
+wrote Lysview_v0.6.2-uh.vbf: part 31667039UH, 21 files, 203092 bytes

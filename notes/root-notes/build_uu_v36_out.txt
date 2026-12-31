@@ -1,0 +1,11 @@
+  imports COREDLL.dll         25
+  imports Qt5Core.dll         24
+  imports Qt5Gui.dll           9
+  imports Qt5Quick.dll         6
+  ok CarPlayUU.exe (100 kB)
+  imports COREDLL.dll         26
+  ok CarPlayUURx.exe (352 kB)
+  imports COREDLL.dll         24
+  ok CarPlayUUBt.exe (44 kB)
+manifest: carplay ultra, 0x000000E9, version 1.0.4-beta (36)
+package: <LOCAL_USER>\AppData\Local\Temp\sensus_final\work_UU_V36_forensic\out\package

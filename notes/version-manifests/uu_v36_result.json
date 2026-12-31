@@ -1,0 +1,71 @@
+{
+  "tag": "UU",
+  "version": 36,
+  "sw_version": "UU",
+  "part": "31667039",
+  "positioning": "full forensic dump + cluster black-card/smaller text/native suggestUI follow candidate (built on UQ/V32 lineage)",
+  "changed_vs_v35": [
+    "app.conf",
+    "qml/main.qml",
+    "src/cluster_cards.h",
+    "src/cluster_follow.h",
+    "src/deepdump.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/session.h"
+  ],
+  "changed_vs_v32": [
+    "app.conf",
+    "qml/main.qml",
+    "src/cluster_cards.h",
+    "src/cluster_follow.h",
+    "src/decoder.h",
+    "src/deepdump.h",
+    "src/dim.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    896,
+    1024
+  ],
+  "main_physical_mm": [
+    175,
+    200
+  ],
+  "cluster_canvas": [
+    896,
+    672
+  ],
+  "cluster_output": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    144,
+    108
+  ],
+  "cluster_safe_area": [
+    236,
+    12,
+    424,
+    578
+  ],
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayUU.exe": "ec3f0c939515794ea545deeff688c3fed2840e7ca4d6a431f83c819aff18be18",
+    "CarPlayUURx.exe": "a1e904cef0af33cc8451c4665ad51270b3bb3f0f5efc68ffc00e841396332b93"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_UU_V36取证与仪表\\31667039UU.vbf",
+  "vbf_size": 396429,
+  "vbf_sha256": "6ca9cc56b8e77840961af95bd9fa51f6a42858b821c4ef9c49c036a802df3ff7",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_UU_V36取证与仪表\\CarPlay_ULTRA_UU_V36.zip",
+  "zip_size": 379691,
+  "zip_sha256": "bfbd642064a4c2159adbfe1a4002038594ea35532d0006f412263ea75e22bd76",
+  "offline_verified": true,
+  "real_car_verified": false
+}

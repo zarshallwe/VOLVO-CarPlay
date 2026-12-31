@@ -1,0 +1,37 @@
+[
+  {
+    "file": "src/main.cpp",
+    "identical": true
+  },
+  {
+    "file": "src/receiver.cpp",
+    "identical": true
+  },
+  {
+    "file": "qml/main.qml",
+    "identical": false,
+    "diff_lines": 15,
+    "a_sha": "43d93d23bd682206ebe54df186a54da77f85e8c6275f8d4249e426953c090a2e",
+    "b_sha": "3fce52f9456eeb13604c96d1413f15a6f765899143b18136bd6eb3ec72347122"
+  },
+  {
+    "file": "src/dim_pure_wired.h",
+    "a_exists": false,
+    "b_exists": false
+  },
+  {
+    "file": "src/dim_navigation.h",
+    "a_exists": false,
+    "b_exists": false
+  },
+  {
+    "file": "src/dipo_client.h",
+    "a_exists": false,
+    "b_exists": false
+  },
+  {
+    "file": "src/dipo_client.cpp",
+    "a_exists": false,
+    "b_exists": false
+  }
+]

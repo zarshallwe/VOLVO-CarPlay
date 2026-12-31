@@ -1,0 +1,36 @@
+
+CASE: SensusCarPlay exact GET /ctrl-int/1/connect HTTP/1.1 (no CSeq), normal session
+  last_status=('HTTP/1.1', 404) all_statuses=[('HTTP/1.1', 200), ('HTTP/1.1', 404)]
+  handlers_invoked=[] resp_send_calls=1
+  headers=[('Content-Length', '0'), ('Server', 'AirTunes/%s')]
+
+CASE: GET /ctrl-int/1/connect RTSP/1.0 with CSeq, normal session
+  last_status=('RTSP/1.0', 404) all_statuses=[('RTSP/1.0', 200), ('RTSP/1.0', 404)]
+  handlers_invoked=[] resp_send_calls=1
+  headers=[('Content-Length', '0'), ('Server', 'AirTunes/%s')]
+
+CASE: POST /ctrl-int/1/connect RTSP/1.0 with CSeq, normal session
+  last_status=('RTSP/1.0', 404) all_statuses=[('RTSP/1.0', 200), ('RTSP/1.0', 404)]
+  handlers_invoked=[] resp_send_calls=1
+  headers=[('Content-Length', '0'), ('Server', 'AirTunes/%s')]
+
+CASE: GET /ctrl-int/1/connect HTTP/1.1 in unverified PIN pairing mode
+  last_status=('HTTP/1.1', 403) all_statuses=[('HTTP/1.1', 403)]
+  handlers_invoked=['H /pair-setup precheck (0x5d4c)'] resp_send_calls=1
+  headers=[('Content-Length', '0'), ('Server', 'AirTunes/%s')]
+  logs=[('### Unverified RTSP request denied: %.*s %.*s\n', (3, 1879090016, 19, 1879090048))]
+
+CASE: [CONTROL] OPTIONS * RTSP/1.0
+  last_status=('RTSP/1.0', 200) all_statuses=[('RTSP/1.0', 200)]
+  handlers_invoked=[] resp_send_calls=1
+  headers=[('Public', 'ANNOUNCE, SETUP, RECORD, PAUSE, FLUSH, TEARDOWN, OPTIONS, GET_PARAMETER, SET_PARAMETER, POST, GET, PUT'), ('Server', 'AirTunes/%s')]
+
+CASE: [CONTROL] GET /info RTSP/1.0
+  last_status=('RTSP/1.0', 200) all_statuses=[('RTSP/1.0', 200)]
+  handlers_invoked=['H /info (0x7730)'] resp_send_calls=1
+  headers=[('Server', 'AirTunes/%s')]
+
+CASE: [CONTROL] POST /command RTSP/1.0
+  last_status=('RTSP/1.0', 200) all_statuses=[('RTSP/1.0', 200)]
+  handlers_invoked=['H /command (0x6514)'] resp_send_calls=1
+  headers=[('Server', 'AirTunes/%s')]

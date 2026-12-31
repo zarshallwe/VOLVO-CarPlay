@@ -1,0 +1,56 @@
+  imports COREDLL.dll         22
+  imports Qt5Core.dll         24
+  imports Qt5Gui.dll           9
+  imports Qt5Quick.dll         6
+  ok CarPlayVC.exe (80 kB)
+  imports COREDLL.dll         26
+  ok CarPlayVCRx.exe (352 kB)
+  imports COREDLL.dll         24
+  ok CarPlayVCBt.exe (44 kB)
+manifest: carplay ultra, 0x000000E9, version 1.0.4-VC-V44 (44)
+package: <LOCAL_USER>\AppData\Local\Temp\sensus_final\work_VC_V44_final\out\package
+
+--- STDERR ---
+zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]
+zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]
+In file included from src/receiver.cpp:9:
+In file included from src/session.h:12:
+src/shared.h:73:13: warning: unused function 'touch' [-Wunused-function]
+   73 | static void touch(unsigned v) {
+      |             ^~~~~
+In file included from src/receiver.cpp:16:
+src/boot.h:7:13: warning: unused function 'clean' [-Wunused-function]
+    7 | static void clean(const wchar_t *base) {
+      |             ^~~~~
+In file included from src/receiver.cpp:18:
+src/quiet.h:23:12: warning: unused function 'night' [-Wunused-function]
+   23 | static int night() {
+      |            ^~~~~
+In file included from src/receiver.cpp:25:
+src/places.h:56:13: warning: unused function 'knocks' [-Wunused-function]
+   56 | static void knocks(U port,U &begun,U &up) {
+      |             ^~~~~~
+4 warnings generated.
+zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]
+In file included from src/bluetooth.cpp:6:
+In file included from src/shared.h:4:
+src/status.h:30:13: warning: unused function 'readFile' [-Wunused-function]
+   30 | static bool readFile(const wchar_t *base,const wchar_t *file,void *to,unsigned size) {
+      |             ^~~~~~~~
+src/status.h:40:13: warning: unused function 'writeFile' [-Wunused-function]
+   40 | static void writeFile(const wchar_t *base,const wchar_t *file,const void *from,unsigned size) {
+      |             ^~~~~~~~~
+In file included from src/bluetooth.cpp:6:
+src/shared.h:47:13: warning: unused function 'clear' [-Wunused-function]
+   47 | static void clear() {
+      |             ^~~~~
+src/shared.h:55:13: warning: unused function 'put' [-Wunused-function]
+   55 | static bool put(const void *data,unsigned n) {
+      |             ^~~
+src/shared.h:68:13: warning: unused function 'press' [-Wunused-function]
+   68 | static void press(unsigned v) {
+      |             ^~~~~
+src/shared.h:73:13: warning: unused function 'touch' [-Wunused-function]
+   73 | static void touch(unsigned v) {
+      |             ^~~~~
+6 warnings generated.

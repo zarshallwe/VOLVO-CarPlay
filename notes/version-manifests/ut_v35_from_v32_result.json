@@ -1,0 +1,38 @@
+{
+  "tag": "UT",
+  "version": 35,
+  "base": "UQ/V32",
+  "changed_files": [
+    "app.conf",
+    "qml/main.qml",
+    "src/decoder.h",
+    "src/dim.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    896,
+    1024
+  ],
+  "main_physical_mm": [
+    175,
+    200
+  ],
+  "cluster_canvas": [
+    768,
+    576
+  ],
+  "cluster_output": [
+    640,
+    480
+  ],
+  "wired_only": true,
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_V32重做_UT_V35\\31667039UT.vbf",
+  "vbf_size": 380086,
+  "vbf_sha256": "cef2698309450e33a0c744f9a812921a060ec1a82a713e9135dfa66ab6c4fac5",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_V32重做_UT_V35\\CarPlay_ULTRA_UT_V35.zip",
+  "zip_size": 363458,
+  "zip_sha256": "72bb09112d44ea083713ce3cfc4ac6526c0e7033e75793bf42f3ebfd23c9af26",
+  "real_car_verified": false
+}

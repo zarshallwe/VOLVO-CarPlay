@@ -1,0 +1,21 @@
+{
+  "version": "VX/V65",
+  "base": "VW/V64 = VK/V52 + U10 identity/direct showUI",
+  "changes": "Approved VM/V54 ETA y/height + safeArea (128,6,384,405) for centred 300 px native cap + VV/V63 media-key re-check/re-apply only",
+  "eta_boundary": "showETA=yes is native; arrival time and remaining distance are phone/Amap output, not separately forced by the car app",
+  "tests": [
+    "vhmap",
+    "vhflow",
+    "mapback",
+    "mapwrong",
+    "mapdeaf",
+    "keyfix",
+    "keyfix_new"
+  ],
+  "vbf": "<LOCAL_USER>\\Desktop\\CarPlay_VX_V65_VK_U10身份_VM ETA_VV按键\\31667039VX.vbf",
+  "vbf_size": 706770,
+  "vbf_sha256": "f03d92291946d2a9d138c026a53ab633f1ebbe823a48accf6f7c3a69a2afb0e3",
+  "zip": "<LOCAL_USER>\\Desktop\\CarPlay_VX_V65_VK_U10身份_VM ETA_VV按键\\CarPlay_Ultra_VX_V65_31667039VX.zip",
+  "zip_size": 686728,
+  "zip_sha256": "647bfed61cb946734f7129a2cbe8f39652d842d7bf8e3be6b8b16ad58082a832"
+}

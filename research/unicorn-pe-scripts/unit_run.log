@@ -1,0 +1,613 @@
+---- show
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     UE auto full CarPlay after confirmed fullscreen, without a tap
+ok     UE creates no view/boot/diagnostic log
+ok     only CarPlay status is requested while full
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     steady full view never bounces native menu
+ok     and still knows what the menu itself said
+ok     native player gets none of the large pictures
+ok     every picture reaches our decoder whole and in order
+ok     30 a second on the screen, in whole blocks
+ok     touches use our full-screen area
+ok     a short tap
+ok     a swipe arrives whole
+ok     an untold press does nothing
+ok     UE leaving full stops our stream and decoder instead of holding DiPO
+ok     native 748x480 settings and touches are restored
+ok     explicit HMI return to full reacquires a fresh stream
+ok     home stays released for 7 s and USB remains untouched
+ok     DiPO queue is not left blocked
+ok     player is let go on unplug
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- small
+ok     LysviewUG.exe starts
+ok     preconnected native session is upgraded only after confirmed fullscreen
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     fresh full-screen stream renegotiates from current large settings
+ok     full-screen touch remains correctly mapped after renegotiation
+ok     native restart uses restored 748x480 frames, not large green-screen frames
+ok     unplug releases CID and keeps native settings
+ok     next full-screen connection negotiates large during session 2
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- menu
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the reversing camera: left alone
+ok     the reversing camera ends with a fresh recovered picture
+ok     a call: left alone
+ok     a call ends with a fresh recovered picture
+ok     a message over the picture: left alone
+ok     a message over the picture ends with a fresh recovered picture
+ok     reverse camera again: left alone
+ok     active CarPlay after reverse is reclaimed without native page switch
+ok     native owner taking the screen back is honoured, never fought again
+ok     only an explicit user entry asks for CarPlay again
+ok     native CarPlay in a non-full Lysview state is left alone
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- jam
+ok     LysviewUG.exe starts
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     a player that does not read does not hold up our picture
+ok     ring recovery leaves DiPO queue usable
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- silent
+ok     LysviewUG.exe starts
+ok     silent DiPO keeps live=asking, never a fake decoded picture
+ok     screen owner is restored and queue freed after timeout
+ok     silent retries are bounded and wanted remains armed
+ok     no SAID_OTHER bounce while the initial request is unanswered
+ok     recovery after DiPO answers needs no user tap
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- nothing
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     phone sends nothing: no fake live=2 and no decoder start
+ok     empty-stream retries are spaced, never a tight loop
+ok     phone starting to send recovers stream and picture automatically
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- gone
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     DiPO.exe ending releases our decoder
+ok     DiPO restart is discovered and full CarPlay recovers
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- stale
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     unit's own CarPlay page announced (status=3): not immediately fought with SAID_OTHER
+ok     user asks CarPlay back from stale menu note: picture recovers (live=2), menu never sent SAID_OTHER
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- other
+ok     LysviewUG.exe starts
+ok     another DiPO.exe is not touched
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- closed
+ok     LysviewUG.exe starts
+ok     no way in
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- refused
+ok     LysviewUG.exe starts
+ok     nothing can be written: said, and nothing more is tried
+ok     not by Show CarPlay either
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- back
+ok     LysviewUG.exe starts
+ok     the app ended meanwhile, and the iPhone has the full size
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the menu does not switch to the unit's own CarPlay
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- busy
+ok     LysviewUG.exe starts
+ok     slow DiPO leaves live=asking and keeps retrying
+ok     unanswered initial request never says SAID_OTHER
+ok     after DiPO unblocks, picture recovers without a tap
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- leave
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     program exit restores next iPhone to native size
+ok     and the GUI thread really ends
+ok     no stale full-try marker is created
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- own
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     native CarPlay owns small stream with zero large-frame theft
+ok     native handoff keeps 748x480 and Lysview no longer owns the stream
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- faster
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     native player racing our guard never fails on a large frame
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- clock
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     taps arrive at any time, though the unit's touch times begin anew every 65.5 seconds
+ok     and after the home screen
+ok     and after the iPhone was unplugged
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- swipes
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     a swipe that the page is not told of arrives whole, and once
+ok     a tap that the page is not told of does not: it may be the unit's own
+ok     nor a swipe that comes in from outside the picture
+ok     and those are not passed on later
+ok     then a tap as ever
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- broken
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the stream ends by itself: the page says that it asks again
+ok     and the picture is back soon (self-heal, stream wanted kept)
+ok     and touches still reach the phone after self-heal
+ok     the iPhone's connection ends too: once it is back, so is the picture, without a tap
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- early
+ok     LysviewUG.exe starts
+ok     tile/startup does not rewrite DiPO size before confirmed fullscreen
+ok     confirmed fullscreen asks and obtains a live picture
+ok     confirmed fullscreen then negotiates large size and shows picture
+ok     UE view creates no legacy full-try marker
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_copy
+ok     LysviewUG.exe starts
+ok     component extraction finishes
+ok     run 1: exact expected flat binaries, no duplicates, Qt/system/log/txt decoys excluded
+ok     run 1: screen reports 4 copied, 0 failed
+ok     only the requested component folder appears on USB
+ok     second extraction restores bytes on disk
+ok     run 2 (overwrite existing): exact expected flat binaries, no duplicates, Qt/system/log/txt decoys excluded
+ok     run 2 (overwrite existing): screen reports 4 copied, 0 failed
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_reject
+ok     LysviewUG.exe starts
+ok     connected iPhone rejects component extraction
+ok     connected iPhone causes zero USB writes
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_disk_only
+ok     LysviewUG.exe starts
+ok     disk-only fallback finishes on UH2
+ok     disk-only fallback copied all 4 CarPlay binaries byte-identical without module snapshots
+ok     USB stick on UH2 untouched outside destination folder and UH1 never created
+ok     re-run restores all bytes on disk after partial/corrupt file
+ok     re-run overwrites stale/corrupt destination cleanly (CopyFileW fail_if_exists=FALSE)
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_uh10
+ok     LysviewUG.exe starts
+ok     UH10 stick extraction finishes
+ok     UH10 two-digit USB root receives exact binaries
+ok     decoy UHU never touched and UH1 never fabricated
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_usbhd
+ok     LysviewUG.exe starts
+ok     USBHD fallback stick extraction finishes
+ok     USBHD root receives exact binaries
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_readonly_skip
+ok     LysviewUG.exe starts
+ok     skips unwritable UH10 and writes to writable UH50
+ok     UH10 left untouched, UH50 has binaries
+ok     all sticks read-only finishes with failure notice
+ok     no component folder created on any read-only stick
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- component_no_usb_diag
+ok     LysviewUG.exe starts
+ok     no-USB message names U disk and shows visible root folders for photo diagnosis
+ok     zero files/folders written anywhere when USB stick absent (internal dirs untouched)
+ok     UHU decoy untouched
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- switch_storm
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     storm 0: asynchronous output callbacks pending before Home
+ok     storm 0: Home tears down old decoder with callbacks pending
+ok     storm 0: new decoder generation starts before old callbacks arrive
+ok     storm 0: late old-generation callbacks never touch new decoder
+ok     storm 1: asynchronous output callbacks pending before Home
+ok     storm 1: Home tears down old decoder with callbacks pending
+ok     storm 1: new decoder generation starts before old callbacks arrive
+ok     storm 1: late old-generation callbacks never touch new decoder
+ok     storm 2: asynchronous output callbacks pending before Home
+ok     storm 2: Home tears down old decoder with callbacks pending
+ok     storm 2: new decoder generation starts before old callbacks arrive
+ok     storm 2: late old-generation callbacks never touch new decoder
+ok     storm 3: asynchronous output callbacks pending before Home
+ok     storm 3: Home tears down old decoder with callbacks pending
+ok     storm 3: new decoder generation starts before old callbacks arrive
+ok     storm 3: late old-generation callbacks never touch new decoder
+ok     storm 4: asynchronous output callbacks pending before Home
+ok     storm 4: Home tears down old decoder with callbacks pending
+ok     storm 4: new decoder generation starts before old callbacks arrive
+ok     storm 4: late old-generation callbacks never touch new decoder
+ok     storm 5: asynchronous output callbacks pending before Home
+ok     storm 5: Home tears down old decoder with callbacks pending
+ok     storm 5: new decoder generation starts before old callbacks arrive
+ok     storm 5: late old-generation callbacks never touch new decoder
+ok     storm 6: asynchronous output callbacks pending before Home
+ok     storm 6: Home tears down old decoder with callbacks pending
+ok     storm 6: new decoder generation starts before old callbacks arrive
+ok     storm 6: late old-generation callbacks never touch new decoder
+ok     storm 7: asynchronous output callbacks pending before Home
+ok     storm 7: Home tears down old decoder with callbacks pending
+ok     storm 7: new decoder generation starts before old callbacks arrive
+ok     storm 7: late old-generation callbacks never touch new decoder
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_switch_storm
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     storm 0: asynchronous output callbacks pending before Home
+ok     storm 0: Home tears down old decoder with callbacks pending
+ok     storm 0: new decoder generation starts before old callbacks arrive
+ok     storm 0: late old-generation callbacks never touch new decoder
+ok     storm 0: DIM survives late-callback handoff
+ok     storm 1: asynchronous output callbacks pending before Home
+ok     storm 1: Home tears down old decoder with callbacks pending
+ok     storm 1: new decoder generation starts before old callbacks arrive
+ok     storm 1: late old-generation callbacks never touch new decoder
+ok     storm 1: DIM survives late-callback handoff
+ok     storm 2: asynchronous output callbacks pending before Home
+ok     storm 2: Home tears down old decoder with callbacks pending
+ok     storm 2: new decoder generation starts before old callbacks arrive
+ok     storm 2: late old-generation callbacks never touch new decoder
+ok     storm 2: DIM survives late-callback handoff
+ok     storm 3: asynchronous output callbacks pending before Home
+ok     storm 3: Home tears down old decoder with callbacks pending
+ok     storm 3: new decoder generation starts before old callbacks arrive
+ok     storm 3: late old-generation callbacks never touch new decoder
+ok     storm 3: DIM survives late-callback handoff
+ok     storm 4: asynchronous output callbacks pending before Home
+ok     storm 4: Home tears down old decoder with callbacks pending
+ok     storm 4: new decoder generation starts before old callbacks arrive
+ok     storm 4: late old-generation callbacks never touch new decoder
+ok     storm 4: DIM survives late-callback handoff
+ok     storm 5: asynchronous output callbacks pending before Home
+ok     storm 5: Home tears down old decoder with callbacks pending
+ok     storm 5: new decoder generation starts before old callbacks arrive
+ok     storm 5: late old-generation callbacks never touch new decoder
+ok     storm 5: DIM survives late-callback handoff
+ok     storm 6: asynchronous output callbacks pending before Home
+ok     storm 6: Home tears down old decoder with callbacks pending
+ok     storm 6: new decoder generation starts before old callbacks arrive
+ok     storm 6: late old-generation callbacks never touch new decoder
+ok     storm 6: DIM survives late-callback handoff
+ok     storm 7: asynchronous output callbacks pending before Home
+ok     storm 7: Home tears down old decoder with callbacks pending
+ok     storm 7: new decoder generation starts before old callbacks arrive
+ok     storm 7: late old-generation callbacks never touch new decoder
+ok     storm 7: DIM survives late-callback handoff
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_big
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     the original window values are noted on disk before being changed
+ok     1) no music, no nav -> default auto-cruise big screen (4:3 full-bleed, no black bars)
+ok     daytime beige map check: old brightness-only heuristic really would misfire as NAV on this input
+ok     daytime beige map is NOT misdetected as navigation (stays CRUISE)
+ok     2) music playing + no nav -> MEDIA state (media_y0 crop, plane stays ours)
+ok     3) music playing + navigation starts -> NAV outranks music (never shows song page while navigating)
+ok     4) navigation ends while music continues -> jumps to MEDIA (music page)
+ok     4b) NAV -> MEDIA transition never flashes an intermediate CRUISE frame
+ok     5) music stopped + no nav -> returns to default auto-cruise big screen
+ok     window lock still enforced in CRUISE
+ok     dim-big.off releases window lock and restores original window immediately
+ok     with dim-big.off pixels fall back bit-exact to 0.2.1 small frame
+ok     enabled=0 hot reload keeps 0.2.1 behaviour without touching window
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_no_probe
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     no-probe: UE opens DIM big map without any identity log
+ok     no-probe: ZERO probe output files on HDD3 data despite dim-probe.on present
+ok     no-probe: ZERO files/folders written to USB stick despite dim-probe.on on root
+ok     no-probe: no probeText property or calibration banner text ever pushed to QML
+ok     no-probe: no runtime log and display window registers untouched
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_legacy
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     no dim-big enable: 0.2.1 black-bordered small picture and no window register writes
+ok     0.2.1 keeps its addresses pointed at our buffers
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_yield
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     yield mode: starts in big CRUISE when no music/no nav
+ok     yield mode: music without nav releases plane 2 back to the car (own buffers, original window)
+ok     yield mode: late CarPlay video frames never steal plane 2 back during MUSIC
+ok     yield mode: navigation during music re-opens plane 2 into NAV big screen (no flicker-freeze)
+ok     yield mode: after nav ends and music stopped, returns to CRUISE big screen
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_gesture
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     no-gesture: initial full CarPlay and DIM
+ok     no-gesture: fingers and command(14) never pause or exit
+ok     no-gesture: no page-group or extra fullscreen request
+ok     no-gesture: no runtime gesture marker
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_gesture_off
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     legacy gesture.off and three fingers are inert
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_reverse
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     rev: initial full CarPlay and DIM
+ok     rev: CID yields immediately
+ok     rev: no fresh map returns DIM safely to native
+ok     rev: camera is never fought
+ok     rev: phone stays connected
+ok     rev: CarPlay recovers quickly
+ok     rev: fresh map restores DIM
+ok     rev: three repeated cycles recover with fresh stream and DIM
+ok     rev: DiPO queue remains usable
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_coexist
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     coexist: initial no-music no-nav -> map on plane 2 (ours)
+ok     coexist: window registers untouched when win_lock=0
+ok     coexist: music + no nav -> policy enters MEDIA (dimMode=2)
+ok     coexist: plane stays OURS and keeps map picture (not switched to music cover, not yielded)
+ok     coexist: nav + music -> NAV crop (nav priority intact)
+ok     coexist: nav ends with music still on -> map stays big on plane 2
+ok     coexist: music stops -> cruise map stays on plane 2
+ok     coexist UE: three fingers never pause CID or alter DIM
+ok     coexist UE: explicit home releases stream; native DIM takes over
+ok     coexist UE: explicit full return restores fresh CarPlay and DIM
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_safe_rect
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     safe_rect: picture exact inside (88,34,464,370) and pure black outside
+ok     safe_rect: margins outside safe rect are exact opaque black 0xFF000000
+ok     safe_rect: dim-big.cfg hot reload applies new safe rect automatically
+ok     safe_rect: dim-big.off instant fallback to exact 0.2.1 layout
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_dash
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     cold start on CarPlay Dashboard: DIM plane NOT drawn by us (no narrow card+Dock box)
+ok     cold start hold leaves window registers untouched
+ok     first real map/navigation frame recovers plane 2 and draws NAV crop without restart
+ok     cruise map settles and caches last good map
+ok     transient Dashboard while driving holds exact last good map bytes (zero card-page pixels drawn)
+ok     media_mode=0 explicit music cover page still shown when chosen (not over-blocked)
+ok     dash_filter=0 escape hatch disables filter cleanly
+ok     dim-big.off instant kill-switch to exact legacy layout still works
+ok     dash filter & recovery wrote ZERO window registers end-to-end
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_uc_live_fallback
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     fallback UD: default preset 0 (32/32/561) cruise map on plane 2, dimMode=0, readout props 32, zero window reg writes
+ok     fallback UD: music playing keeps map big on DIM (media_mode=2 coexist, dimMode=2, map crop)
+ok     fallback UD: navigation outranks music into NAV big (dimMode=1) while music continues
+ok     fallback UD: nav ended and music stopped -> returns to auto-cruise map big (dimMode=0)
+ok     fallback UE: back to car releases stream and returns DIM to native
+ok     fallback UD: 'enter full CarPlay' (12,1) restores full CarPlay and DIM big map
+ok     fallback UD: iPhone unplugged -> plane 2 returned to car quickly and NEVER re-stolen in 2 s
+ok     fallback UD: iPhone reconnected -> CarPlay and DIM big map resume automatically without a tap
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_uc_crop_preset
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     preset: starts in custom cfg_rev=2 48/48 geometry (custom non-preset cropPreset=-1) with custom win_lock active
+ok     preset: button preset 1 -> balanced 80/80 live + saved to disk with win= preserved
+ok     preset: button preset 2 -> map-view 116/96 live + saved
+ok     preset UD: button preset 0 -> back to UD full turn-banner 32/32 live + saved
+ok     preset: out-of-range preset is rejected without changing crop or config
+ok     preset UD: legacy dim-big.cfg (no cfg_rev) hot-reloaded and migrated to 32/32 so top turn card is not cut
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_uc_map_view_btn
+ok     LysviewUG.exe starts
+ok     the size is set
+ok     the page is showing or asking for CarPlay
+ok     the picture comes, in its place
+ok     the 12.3-inch DIM plane is taken for CarPlay
+ok     both display addresses point at one buffer of ours
+ok     mapbtn: initially view=0 reported to UI
+ok     mapbtn A: press sends setter(value=2) once and asks UI to wait for readback
+ok     mapbtn A: double-click while pending is ignored (still 1 setter call)
+ok     mapbtn A: after ~1 s readback confirms view=2 and shows 已开启成功 message
+ok     mapbtn A: already view=2 -> button is a no-op on hardware setting and explains it
+ok     mapbtn B: rejected write reports manual fallback immediately, never claims success
+ok     mapbtn B: 5 s cooldown blocks rapid repeat (no extra setter call, hint mentions 5 s)
+ok     mapbtn B: dimView stays 0 and DIM big map keeps working normally
+ok     mapbtn C: missing setter symbol handled gracefully with manual-path hint, zero writes
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_uc_autoboot_mark
+ok     LysviewUG.exe starts
+ok     bootmark: view holds LysviewUG_Alive
+ok     bootmark: view neither creates nor deletes legacy marker
+ok     bootmark: no boot log
+ok     bootbtn: autoBoot defaults on
+ok     bootbtn: off writes only boot.off
+ok     bootbtn: on removes boot.off
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_ud_exit_home_keep
+ok     LysviewUG.exe starts
+ok     home: initial full CarPlay and DIM
+ok     home: all old three-finger channels inert
+ok     home: leave releases stream and native touch box
+ok     home: layout 3 has zero DiPO writes and no forced fullscreen
+ok     home: layout 5 remains released
+ok     home: hidden layout 2 stays released
+ok     home: hidden layout 6 stays released
+ok     home: explicit full return gets fresh stream and DIM
+ok     home: leaving during pending entry cancels retries
+ok     home: USB untouched
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched
+---- dim_ud_pgv_fallback
+ok     LysviewUG.exe starts
+ok     pgv_fallback: missing export reported
+ok     pgv_fallback: initial full CarPlay and DIM
+ok     pgv_fallback: leave fully releases without pgv
+ok     pgv_fallback: old export command creates nothing
+ok     pgv_fallback: USB untouched
+ok     no write behind a block of memory
+ok     no runtime log or diagnostic export is produced
+ok     pure CarPlay: Web.exe never started, no web shared memory and no QVICIF/WebKit firewall or web framework touched

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Builds, and checks that the program does no more work than noted in tests/speed.json. About half a minute.
+# To use it: git config core.hooksPath .githooks        Once without it: git push --no-verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+py=python3; [ -x .venv/bin/python ] && py=.venv/bin/python
+if ! $py -c "import unicorn, ziglang, PIL" 2>/dev/null; then
+  echo "pre-push: the speed check is left out, it needs: pip install ziglang pillow \"unicorn>=2\"" >&2; exit 0
+fi
+out=$($py build.py 2>&1 && $py tests/test_speed.py 2>&1) || { echo "$out" | grep -v '^ok' >&2; echo "pre-push: not pushed" >&2; exit 1; }
+echo "pre-push: no more work than before" >&2

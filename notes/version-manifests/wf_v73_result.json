@@ -1,0 +1,34 @@
+{
+  "tag": "WF",
+  "version": 73,
+  "base": "VU/V62 native DiPO plus existing WE cold/hold and WD fixed-black cards",
+  "changed_core_files": [
+    "dim_compact.h",
+    "dim_pipeline.cpp",
+    "dim_pipeline.h",
+    "display.c",
+    "inside.c",
+    "map.c",
+    "nv12_fit.h"
+  ],
+  "native_handshake_carplay_c_sha256": "75a0cbffad23946ae658106e180e8367a0b7e7beaade1aa4a84898f30e83be9d",
+  "exe_sha256": "bc667f3991d54f83cf38e2ad3d9e3ba549c73d98bac490ac70245693c2aa3e77",
+  "exe_size": 888832,
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_WF_V73_V62整合保活黑卡\\31667039WF.vbf",
+  "vbf_size": 712434,
+  "vbf_sha256": "fb01c2c029a8d064450c5354e581a4ddaae16cf94f21494e60bb5627692d12c8",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_WF_V73_V62整合保活黑卡\\CarPlay_Ultra_WF_V73.zip",
+  "zip_size": 694343,
+  "zip_sha256": "a085af4bc776903ce1d0fab6321f2d72cf92d1aab6fd5972af9a7d5481b97e09",
+  "offline_verified": [
+    "wecold",
+    "wecold 960x720 ARM aside fixed-black pixels",
+    "wecold night fixed-black pixels",
+    "wecold plain-map negative pixels",
+    "wehold",
+    "keyfix",
+    "host exact scaler and 4 negative fixtures",
+    "VBF raw/desktop/ZIP unpack byte comparison"
+  ],
+  "real_car_verified": false
+}

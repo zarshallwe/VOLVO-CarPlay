@@ -1,0 +1,49 @@
+[
+  {
+    "file": "app.conf",
+    "a_sha": "64d257c27de1becc5478ad8ac07efb614b0183865e388b18fc913bcef0b144de",
+    "b_sha": "85456bf9c76436ba01f43a6202ae3a60dbb0a12a1cbf17be73435a5bf3815ee4",
+    "diff_lines": 11
+  },
+  {
+    "file": "build.py",
+    "a_sha": "fda4580cf1ab2c184348328f06c6565523b53586c85ff3d28d1b549e614cea16",
+    "b_sha": "99cfe173a8744e5c94af0ea10a380c063e56974de0f3a65531fd552d5f371325",
+    "diff_lines": 11
+  },
+  {
+    "file": "qml\\main.qml",
+    "a_sha": "43d93d23bd682206ebe54df186a54da77f85e8c6275f8d4249e426953c090a2e",
+    "b_sha": "3fce52f9456eeb13604c96d1413f15a6f765899143b18136bd6eb3ec72347122",
+    "diff_lines": 11
+  },
+  {
+    "file": "src\\decoder.h",
+    "a_sha": "6e8d1c2fe9d6a82998dc04952d0a33cf56a91b5455f8b9bddc0ccdf265789376",
+    "b_sha": "2bf1ce8bdc2d132d074505ac6beb8e1df7d874900b5bd31544da5090d33081af",
+    "diff_lines": 24
+  },
+  {
+    "file": "src\\dim.h",
+    "a_sha": "dc47a1d2d676923ecea7b4abb5a0d3a2a86880636f18b9871e014d778b34609b",
+    "b_sha": "d01866e5a08d538bc1e49ff50358a0e1f1d81c29d0b69a422858d2202a59f0f6",
+    "diff_lines": 29
+  },
+  {
+    "file": "src\\dim_edge.h",
+    "a_sha": "9285d2fad7cc920b8477b71c74bc2098d88d4f8ad5666f3e37196c4bf5372e5a",
+    "b_sha": "17e310b7a84a4465f387d118c90f576901773b21fc2db1a9f565ae186f0b50a5",
+    "diff_lines": 477
+  },
+  {
+    "file": "src\\map_link.h",
+    "a_exists": false,
+    "b_exists": true
+  },
+  {
+    "file": "src\\session.h",
+    "a_sha": "bf5d0a72718f65948a09207108c3bce56b5ef2fc7fef23b583ea53868a6d542d",
+    "b_sha": "7206360b3abdf67287074cf9390df54e8c150ba62de2f98907c287fed5e63e18",
+    "diff_lines": 134
+  }
+]

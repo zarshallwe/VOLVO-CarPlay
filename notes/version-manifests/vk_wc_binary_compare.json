@@ -1,0 +1,9 @@
+{
+  "original_vbf": "<LOCAL_USER>\\Doubao\\chats\\2026-12-30\\new-chat-38\\CarPlayUltra_VK_App\\build\\usb\\CarPlayU_v1.0.4-VK-V52.vbf",
+  "original_exe_sha256": "b8615c4d526e21e0a924f759ebe1626fc7162c1fa519995c6a551d2cd6276542",
+  "wc_exe_sha256": "04f8dea42e6bc7ee5acd44a6369c58bb28b0874ee8d6096ddf27acf828e723b3",
+  "exe_byte_identical": false,
+  "other_identical_payload_files": 14,
+  "original_exe_size": 880640,
+  "wc_exe_size": 880640
+}

@@ -1,0 +1,45 @@
+zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]
+zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]
+In file included from src/receiver.cpp:9:
+In file included from src/session.h:12:
+src/shared.h:73:13: warning: unused function 'touch' [-Wunused-function]
+   73 | static void touch(unsigned v) {
+      |             ^~~~~
+In file included from src/receiver.cpp:16:
+src/boot.h:7:13: warning: unused function 'clean' [-Wunused-function]
+    7 | static void clean(const wchar_t *base) {
+      |             ^~~~~
+In file included from src/receiver.cpp:25:
+src/places.h:56:13: warning: unused function 'knocks' [-Wunused-function]
+   56 | static void knocks(U port,U &begun,U &up) {
+      |             ^~~~~~
+In file included from src/receiver.cpp:14:
+In file included from src/dim.h:6:
+In file included from src/plane.h:2:
+src/cluster_cards.h:50:13: warning: stack frame size (5848) exceeds limit (3900) in 'bool __cdecl cluster_cards::findCard(unsigned int const *, int, int, struct cluster_cards::Box &)' [-Wframe-larger-than]
+   50 | static bool findCard(const unsigned int *img,int yStart,int yEnd,Box &out) {
+      |             ^
+4 warnings generated.
+zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]
+In file included from src/bluetooth.cpp:6:
+In file included from src/shared.h:4:
+src/status.h:30:13: warning: unused function 'readFile' [-Wunused-function]
+   30 | static bool readFile(const wchar_t *base,const wchar_t *file,void *to,unsigned size) {
+      |             ^~~~~~~~
+src/status.h:40:13: warning: unused function 'writeFile' [-Wunused-function]
+   40 | static void writeFile(const wchar_t *base,const wchar_t *file,const void *from,unsigned size) {
+      |             ^~~~~~~~~
+In file included from src/bluetooth.cpp:6:
+src/shared.h:47:13: warning: unused function 'clear' [-Wunused-function]
+   47 | static void clear() {
+      |             ^~~~~
+src/shared.h:55:13: warning: unused function 'put' [-Wunused-function]
+   55 | static bool put(const void *data,unsigned n) {
+      |             ^~~
+src/shared.h:68:13: warning: unused function 'press' [-Wunused-function]
+   68 | static void press(unsigned v) {
+      |             ^~~~~
+src/shared.h:73:13: warning: unused function 'touch' [-Wunused-function]
+   73 | static void touch(unsigned v) {
+      |             ^~~~~
+6 warnings generated.

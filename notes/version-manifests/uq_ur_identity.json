@@ -1,0 +1,50 @@
+{
+  "UQ": {
+    "file": "31667039UQ.vbf",
+    "sha256": "b68f6af152bd42df4265c41b284c45d8da8611d42198b42d00eea8c7ec423f2b",
+    "sw_version": [
+      "UQ"
+    ],
+    "manifest_version": [
+      "32"
+    ],
+    "build_version": [
+      "v1.0.4-UQ-V32"
+    ],
+    "view_process": [
+      "CarPlayUQ.exe"
+    ],
+    "qml_version": [
+      "V32"
+    ],
+    "exes": [
+      "CarPlayUQ.exe",
+      "CarPlayUQRx.exe"
+    ],
+    "embedded_view_receiver": []
+  },
+  "UR": {
+    "file": "31667039UR.vbf",
+    "sha256": "b3db43c684a8bf90d8441629456d7dc5031bc181aae7ca1f19d94ca34129cb03",
+    "sw_version": [
+      "UR"
+    ],
+    "manifest_version": [
+      "33"
+    ],
+    "build_version": [
+      "v1.0.4-UR-V33"
+    ],
+    "view_process": [
+      "CarPlayUR.exe"
+    ],
+    "qml_version": [
+      "V33"
+    ],
+    "exes": [
+      "CarPlayUR.exe",
+      "CarPlayURRx.exe"
+    ],
+    "embedded_view_receiver": []
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "<LOCAL_USER>\\Desktop\\CarPlay_安装修复_UL_UM\\31667039UL.vbf",
+    "name": "31667039UL.vbf",
+    "size": 397597,
+    "sha256": "a07774b2da31409ba947be7b4f1f896f1e075d110d5fab519d914d105fc70d41",
+    "sw_version": "UL",
+    "ApplicationVersion": 28,
+    "ViewProcessName": "CarPlayUL.exe",
+    "EXEs": [
+      "CarPlayUL.exe",
+      "CarPlayULRx.exe",
+      "CarPlayULBt.exe"
+    ],
+    "ApplicationName": "carplay ultra"
+  },
+  {
+    "file": "<LOCAL_USER>\\Desktop\\CarPlay_安装修复_UL_UM\\31667039UM.vbf",
+    "name": "31667039UM.vbf",
+    "size": 443683,
+    "sha256": "5ceb746588c03a949e2bcff90c68ad0ae757962e0efaa6ea76962304469eabc0",
+    "sw_version": "UM",
+    "ApplicationVersion": 29,
+    "ViewProcessName": "CarPlayUM.exe",
+    "EXEs": [
+      "CarPlayUM.exe",
+      "CarPlayUMRx.exe",
+      "CarPlayUMBt.exe"
+    ],
+    "ApplicationName": "carplay vocao"
+  }
+]

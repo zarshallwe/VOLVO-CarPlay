@@ -1,0 +1,18 @@
+{
+  "tag": "UQ",
+  "version": 32,
+  "wired_only": true,
+  "bt_in_package": false,
+  "app_files": 18,
+  "vbf_files": 21,
+  "main_fps": 50,
+  "cluster_fps": 30,
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_纯有线仪表修复_UQ_V32\\31667039UQ.vbf",
+  "vbf_size": 382489,
+  "vbf_sha256": "b68f6af152bd42df4265c41b284c45d8da8611d42198b42d00eea8c7ec423f2b",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_纯有线仪表修复_UQ_V32\\CarPlay_ULTRA_UQ_V32.zip",
+  "zip_size": 366223,
+  "zip_sha256": "63c00723ecebe728020dc5f470c17e1e49904865298933602cd77597054b46e3",
+  "view_sha256": "2eb325f65728dfcfea51ec2ea4f8504295334855983f670c136b54223d12ee5b",
+  "rx_sha256": "2ba8d62ef4798add0eae14baab48126483c3b959cf14589625e8405197b9bb3b"
+}

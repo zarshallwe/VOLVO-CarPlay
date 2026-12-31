@@ -1,0 +1,625 @@
+{
+  "stream_setup_types": [
+    {
+      "type": 99,
+      "handlers_hit": [],
+      "unsupported_log": true,
+      "log_r4": 99,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "type": 100,
+      "handlers_hit": [
+        "0x1001390c (100/101 audio)"
+      ],
+      "unsupported_log": false,
+      "log_r4": null,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "type": 101,
+      "handlers_hit": [
+        "0x1001390c (100/101 audio)"
+      ],
+      "unsupported_log": false,
+      "log_r4": null,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "type": 102,
+      "handlers_hit": [
+        "0x10014f74 (102 audio)"
+      ],
+      "unsupported_log": false,
+      "log_r4": null,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "type": 110,
+      "handlers_hit": [
+        "0x10013150 (110 main video)"
+      ],
+      "unsupported_log": false,
+      "log_r4": null,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "type": 111,
+      "handlers_hit": [],
+      "unsupported_log": true,
+      "log_r4": 111,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "type": 112,
+      "handlers_hit": [],
+      "unsupported_log": true,
+      "log_r4": 112,
+      "end_pc": "0x10015fd0",
+      "status_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    }
+  ],
+  "rtsp_dispatch": [
+    {
+      "method": "GET",
+      "path": "/info",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 0,
+      "gate_0x9d": 0,
+      "status_code": 200,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [
+        "0x10007730"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x1000873c",
+        "0x10008750",
+        "0x10008820",
+        "0x1000883c",
+        "0x10008860",
+        "0x100089a4",
+        "0x100089d0",
+        "0x100089fc",
+        "0x10008a28",
+        "0x10008a54",
+        "0x10008a80",
+        "0x10008aac",
+        "0x10008ac4",
+        "0x10008aec",
+        "0x10008b00",
+        "0x10008c80",
+        "0x10008880",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "CTRL-1 normal session: GET /info"
+    },
+    {
+      "method": "POST",
+      "path": "/command",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 0,
+      "gate_0x9d": 0,
+      "status_code": 200,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [
+        "0x10006514"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x1000873c",
+        "0x10008750",
+        "0x10008820",
+        "0x1000883c",
+        "0x10008860",
+        "0x100089a4",
+        "0x100089d0",
+        "0x100089fc",
+        "0x10008a28",
+        "0x10008a54",
+        "0x10008a80",
+        "0x10008aac",
+        "0x10008b18",
+        "0x10008b30",
+        "0x10008b5c",
+        "0x10008b70",
+        "0x10008c80",
+        "0x10008880",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "CTRL-2 normal session: POST /command"
+    },
+    {
+      "method": "OPTIONS",
+      "path": "*",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 0,
+      "gate_0x9d": 0,
+      "status_code": 200,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Public",
+          "ANNOUNCE, SETUP, RECORD, PAUSE, FLUSH, TEARDOWN, OPTIONS, GET_PARAMETER, SET_PARAMETER, POST, GET, PUT",
+          "0x70001420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x1000873c",
+        "0x10008750",
+        "0x10008820",
+        "0x1000883c",
+        "0x10008860",
+        "0x10008880",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "CTRL-3 normal session: OPTIONS"
+    },
+    {
+      "method": "GET",
+      "path": "/ctrl-int/1/connect",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 0,
+      "gate_0x9d": 0,
+      "status_code": 404,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          "0x70003420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x1000873c",
+        "0x10008750",
+        "0x10008820",
+        "0x1000883c",
+        "0x10008860",
+        "0x100089a4",
+        "0x100089d0",
+        "0x100089fc",
+        "0x10008a28",
+        "0x10008a54",
+        "0x10008a80",
+        "0x10008aac",
+        "0x10008ac4",
+        "0x10008aec",
+        "0x10008c6c",
+        "0x10008c70",
+        "0x10008c80",
+        "0x10008ca0",
+        "0x10008cc4",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "TARGET-1 normal session: GET /ctrl-int/1/connect (exact SensusCarPlay bytes)"
+    },
+    {
+      "method": "POST",
+      "path": "/ctrl-int/1/connect",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 0,
+      "gate_0x9d": 0,
+      "status_code": 404,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          "0x70003420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x1000873c",
+        "0x10008750",
+        "0x10008820",
+        "0x1000883c",
+        "0x10008860",
+        "0x100089a4",
+        "0x100089d0",
+        "0x100089fc",
+        "0x10008a28",
+        "0x10008a54",
+        "0x10008a80",
+        "0x10008aac",
+        "0x10008b18",
+        "0x10008b30",
+        "0x10008b5c",
+        "0x10008b88",
+        "0x10008ba0",
+        "0x10008bcc",
+        "0x10008be4",
+        "0x10008c54",
+        "0x10008c6c",
+        "0x10008c70",
+        "0x10008c80",
+        "0x10008ca0",
+        "0x10008cc4",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "TARGET-2 normal session: POST /ctrl-int/1/connect"
+    },
+    {
+      "method": "GET",
+      "path": "/ctrl-int/1/connect",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 1,
+      "gate_0x9d": 1,
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          "0x70003420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c(ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x10008698",
+        "0x100086d8",
+        "0x100086e0",
+        "0x100086f4",
+        "0x10008730",
+        "0x10008ca0",
+        "0x10008cc4",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "TARGET-3 PIN unauth gate active: GET /ctrl-int/1/connect"
+    },
+    {
+      "method": "POST",
+      "path": "/ctrl-int/1/connect",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 1,
+      "gate_0x9d": 1,
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          "0x70003420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c(ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x10008698",
+        "0x100086b0",
+        "0x100086c8",
+        "0x100086d8",
+        "0x100086e0",
+        "0x100086f4",
+        "0x10008730",
+        "0x10008ca0",
+        "0x10008cc4",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "TARGET-4 PIN unauth gate active: POST /ctrl-int/1/connect"
+    },
+    {
+      "method": "GET",
+      "path": "/info",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 1,
+      "gate_0x9d": 1,
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          "0x70003420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c(ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x10008698",
+        "0x100086d8",
+        "0x100086e0",
+        "0x100086f4",
+        "0x10008730",
+        "0x10008ca0",
+        "0x10008cc4",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "TARGET-5 unauth allowlist positive control: GET /info under PIN gate"
+    },
+    {
+      "method": "POST",
+      "path": "/pair-setup",
+      "proto": "HTTP/1.1",
+      "ctx_1d0": 0,
+      "srv_9c": 1,
+      "gate_0x9d": 1,
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          "0x70003420"
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          "280.33.12.2"
+        ]
+      ],
+      "handlers_hit": [],
+      "func_return_r0": 0,
+      "err": null,
+      "non_route_helpers": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c(ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "decision_pcs": [
+        "0x1000850c",
+        "0x100085b4",
+        "0x100085d4",
+        "0x10008650",
+        "0x10008670",
+        "0x10008680",
+        "0x10008698",
+        "0x100086b0",
+        "0x1000873c",
+        "0x10008750",
+        "0x10008768",
+        "0x10008798",
+        "0x100087b0",
+        "0x10008820",
+        "0x1000883c",
+        "0x10008860",
+        "0x100089a4",
+        "0x100089d0",
+        "0x100089fc",
+        "0x10008a28",
+        "0x10008a54",
+        "0x10008a80",
+        "0x10008aac",
+        "0x10008b18",
+        "0x10008b30",
+        "0x10008b5c",
+        "0x10008b88",
+        "0x10008ba0",
+        "0x10008bcc",
+        "0x10008be4",
+        "0x10008c1c",
+        "0x10008c2c",
+        "0x10008c80",
+        "0x10008ca0",
+        "0x10008cc4",
+        "0x100088a0",
+        "0x100088b0",
+        "0x1000890c",
+        "0x10008938"
+      ],
+      "heap_canary_bad": [],
+      "label": "TARGET-6 unauth allowlist positive control: POST /pair-setup under PIN gate"
+    }
+  ],
+  "bl_targets_hooked": [
+    "0x10004918",
+    "0x10004a64",
+    "0x10004b60",
+    "0x10004db0",
+    "0x10005468",
+    "0x100057a4",
+    "0x10005d4c",
+    "0x10006514",
+    "0x100066f4",
+    "0x10006878",
+    "0x1000696c",
+    "0x10007730",
+    "0x100081c0",
+    "0x10008338",
+    "0x10009894",
+    "0x10054228",
+    "0x1007d440"
+  ]
+}

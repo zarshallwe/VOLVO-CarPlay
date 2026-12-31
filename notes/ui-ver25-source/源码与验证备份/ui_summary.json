@@ -1,0 +1,123 @@
+{
+  "checks": {
+    "cpp_edits": true,
+    "qml_skeleton_and_objectnames_identical": true,
+    "arm_build_ok": true,
+    "bluetooth_exe_only_timestamp_diff": true,
+    "manifest_verified": true,
+    "preview_test_ok": true
+  },
+  "all_green": true,
+  "remaining_english_phrases": [
+    "热点有设备应答，但非 CarPlay iPhone。",
+    "\\nBased on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI). GPL-3.0, no warranty."
+  ],
+  "cpp_diff": [
+    "--- src/reopen.h\n",
+    "+++ src/reopen.h\n",
+    "@@ -34,3 +34,3 @@\n",
+    "     const unsigned t=GetTickCount();",
+    "-    text(id,L\"0x000000e9\");",
+    "+    text(id,L\"0x000000b9\");",
+    "     if(opens) opens();",
+    "@@ -41,3 +41,3 @@\n",
+    "     alignas(8) static unsigned id[16];",
+    "-    text(id,L\"0x000000e9\");",
+    "+    text(id,L\"0x000000b9\");",
+    "     const int e=deactivate(id);",
+    "--- src/boot.h\n",
+    "+++ src/boot.h\n",
+    "@@ -14,3 +14,3 @@\n",
+    "     static WIN32_FIND_DATAW e;",
+    "-    HANDLE h=FindFirstFileW(L\"\\\\HDD3\\\\homebrew\\\\Store\\\\qta\\\\0x000000E9.zip\",&e);",
+    "+    HANDLE h=FindFirstFileW(L\"\\\\HDD3\\\\homebrew\\\\Store\\\\qta\\\\0x000000B9.zip\",&e);",
+    "     if(h==INVALID_HANDLE_VALUE) return false;"
+  ],
+  "binaries": {
+    "SensusCarPlay.exe": {
+      "size": 81920,
+      "sha256": "5a358e90fc55a6cd82426ad1238fdffcae1b56298c67bad2e9d5e1fcf0153ba5",
+      "byte_diff_vs_official": 2,
+      "has_b9_lower": false,
+      "has_b9_upper": false
+    },
+    "SensusCarPlayReceiver.exe": {
+      "size": 352256,
+      "sha256": "4883857c0ca338b22d14d32680a398fc15e0316babb98becca6ad2f2a1c49c7f",
+      "byte_diff_vs_official": 4,
+      "has_b9_lower": true,
+      "has_b9_upper": true
+    },
+    "SensusCarPlayBluetooth.exe": {
+      "size": 45056,
+      "sha256": "9c617914feacbb9e477d3879d21ec627742b93f4a10fd83ea7763870eeac3a94",
+      "byte_diff_vs_official": 2,
+      "has_b9_lower": false,
+      "has_b9_upper": false
+    }
+  },
+  "manifest_text": "[Common]\nFormatVersion           = 4\nPackageID               = 0x000000B9\nPartNumber              = \"49000185AA\"\nApplicationName         = \"SensusCarPlay\"\nViewProcessName         = \"SensusCarPlay.exe\"\nQtVersionRequirement    = 511\nApplicationCategory     = 3\nAudioOutputPriority     = 0\nApplicationVersion      = 25\nUseApplicationMemory    = 24576\nIconPath                = \"app_pane.png\"\nIconPathOTA             = \"icon.png\"\nIconPathMinimized       = \"mini.png\"\nEnableMaximizedTile     = 1\nLegacyName              = \"SensusCarPlay\"\n\n[ApplicationNameARABIC]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameBULGARIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameCHINESE_SIMPLIFIED]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameCHINESE_TRADITIONAL]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameCHINESE_MANDARIN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameCZECH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameDANISH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameDUTCH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameENG_AU]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameENG_UK]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameENG_US]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameESTONIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameFINNISH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameFLEMISH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameFRENCH_CA]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameFRENCH_EU]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameGERMAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameGREEK]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameHUNGARIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameITALIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameJAPANESE]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameKOREAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameLATVIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameLITHUANIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameNORWEGIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNamePOLISH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNamePORT_BR]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNamePORT_EU]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameROMANIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameRUSSIAN]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameSLOVAK]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameSLOVENE]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameSPANISH_EU]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameSPANISH_US]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameSWEDISH]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameTHAI]\nApplicationName                       = \"SensusCarPlay\"\n[ApplicationNameTURKISH]\nApplicationName                       = \"SensusCarPlay\"\n\n[TTSNameARABIC]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameCHINESE_SIMPLIED]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameCHINESE_TRADITIONAL]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameDANISH]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameDUTCH]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameENG_AU]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameENG_UK]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameENG_US]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameFINNISH]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameFLEMMISH]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameFRENCH_CA]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameFRENCH_EU]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameGERMAN]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameITALIAN]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameJAPANESE]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameKOREAN]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNamePORT_BR]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNamePORT_EU]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameRUSSIAN]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameSPANISH_EU]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameSPANISH_US]\nApplicationNameTTS     = \"SensusCarPlay\"\n[TTSNameSWEDISH]\nApplicationNameTTS     = \"SensusCarPlay\"\n\n[Framework]\nBuildVersion = \"v1.0.4-UI-V25\"\nIhuGenerations = \"ALL\"\nAppStatus   = \"Debug\"\nAppIcon     = \"tile_icon.png\"\nProjectApplicationName = \"SensusCarPlay\"\nProjectName = \"SensusCarPlay\"\n",
+  "vbf": {
+    "path": "<LOCAL_USER>\\Desktop\\SensusCarPlay_UI_Ver25\\31667039UI.vbf",
+    "size": 382450,
+    "sha256": "7261db302b996539e623cbc573ba22df5a6380f86070e99183eb32be289f229e",
+    "unpacked_app_file_count": 16,
+    "unpacked_files": [
+      "LICENSE-bearssl.txt",
+      "LICENSE-host.txt",
+      "LICENSE-sdk.txt",
+      "LICENSE.txt",
+      "ManifestFile.ini",
+      "NOTICE.txt",
+      "SensusCarPlay.exe",
+      "SensusCarPlayBluetooth.exe",
+      "SensusCarPlayReceiver.exe",
+      "app_pane.png",
+      "icon.png",
+      "mini.png",
+      "qml\\main.qml",
+      "store.json",
+      "tile.png",
+      "tile_icon.png"
+    ],
+    "vbf_info_head": "sw_part_number           \"31667039\"\r\nsw_version               \"UI\"\r\nsw_part_type             EXE\r\ndata_format_identifier   0x10\r\necu_address              0x1201\r\ndescriptor               M=02 V=050806110F00 W=001 Z=0008EE61\r\nmodule                   A=00000000 B=CDDB_17_13_300 C=A35338C1 L=0008CEE3 N=00000011 P=HDD3\\deploytemp\\ S=46\r\n      1080  ..\\Qt\\0x000000B9\\app\\LICENSE-bearssl.txt\r\n      1067  ..\\Qt\\0x000000B9\\app\\LICENSE-host.txt\r\n      1086  ..\\Qt\\0x000000B9\\app\\LICENSE-sdk.txt\r\n     3514"
+  },
+  "visual_review_done": true,
+  "receiver_exact_4_byte_diffs": {
+    "timestamps": [
+      [
+        "0x80",
+        "0x94",
+        "0x70"
+      ],
+      [
+        "0x81",
+        "0x83",
+        "0x92"
+      ]
+    ],
+    "id_strings": [
+      [
+        "0x4c5a6",
+        "0x45",
+        "0x42",
+        "B9.zip\u0000only"
+      ],
+      [
+        "0x4f6fc",
+        "0x65",
+        "0x62",
+        "b9\u0000%u [scre"
+      ]
+    ]
+  },
+  "visual_review_method": "cloud image-ocr (blocks, confidence, pixel coordinates) + pairwise overlap (<15%) & bounds checks",
+  "ocr_checked_screenshots": [
+    "start-full.png",
+    "plug-full.png",
+    "settings.png",
+    "start-test.png",
+    "bad-test.png",
+    "start-sure.png"
+  ]
+}

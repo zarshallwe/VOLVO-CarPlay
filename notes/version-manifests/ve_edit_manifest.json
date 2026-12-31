@@ -1,0 +1,114 @@
+{
+  "app.conf": [
+    {
+      "old": "ApplicationName = carplay ultra",
+      "new": "ApplicationName = CarPlay Ultra",
+      "kind": "pair",
+      "count": 1
+    },
+    {
+      "old": "Version = 40",
+      "new": "Version = 46",
+      "kind": "pair",
+      "count": 1
+    },
+    {
+      "old": "VersionName = 1.0.4-beta",
+      "new": "VersionName = 1.0.4-VE-V46",
+      "kind": "pair",
+      "count": 1
+    },
+    {
+      "old": "ViewProcess     = SensusCarPlay.exe",
+      "new": "ViewProcess     = CarPlayVE.exe",
+      "kind": "pair",
+      "count": 1
+    }
+  ],
+  "qml/main.qml": [
+    {
+      "old": "property string version: \"V40\"",
+      "new": "property string version: \"V46\"",
+      "kind": "pair",
+      "count": 1
+    }
+  ],
+  "preview.py": [
+    {
+      "old": "expected_ver = 'V40'",
+      "new": "expected_ver = 'V46'",
+      "kind": "pair",
+      "count": 1
+    }
+  ],
+  "src/main.cpp": [
+    {
+      "old": "UY/V40",
+      "new": "VE/V46",
+      "kind": "lf_all",
+      "count": 5
+    },
+    {
+      "old": "      ihu_log(L\"[host] VE/V46 probe(1): live session alive -> KEEP receiver, wake main picture and go full, now=%u joined=%u videoOn=%u idle=%u\",st.now,st.joined,videoOnScreen?1u:0u,mainIdleMs);",
+      "new": "      ihu_log(L\"[host] VE/V46 probe(1): live session alive -> KEEP receiver, wake main picture and go full, now=%u joined=%u videoOn=%u idle=%u\",st.now,st.joined,videoOnScreen?1u:0u,mainIdleMs);\r\n      { HANDLE hk=CreateEventW(0,0,0,L\"CarPlayVELogoKick\"); if(hk) { SetEvent(hk); CloseHandle(hk); } }   // VE/V46 opt2: pure nudge, no kill",
+      "kind": "pair",
+      "count": 1
+    },
+    {
+      "old": "      ihu_log(L\"[host] VE/V46 probe(1): fresh handshake in progress -> KEEP receiver, age=%u ms\",st.ms);",
+      "new": "      ihu_log(L\"[host] VE/V46 probe(1): fresh handshake in progress -> KEEP receiver, age=%u ms\",st.ms);\r\n      { HANDLE hk=CreateEventW(0,0,0,L\"CarPlayVELogoKick\"); if(hk) { SetEvent(hk); CloseHandle(hk); } }   // VE/V46 opt2: pure nudge, no kill",
+      "kind": "pair",
+      "count": 1
+    }
+  ],
+  "src/cpflow.h": [
+    {
+      "old_lf": "// ---- VE/V46 Rx-side pure helpers from VD (httpStatusCode, cseqNumber, MapShowUi, preSetup helpers) ----\ninline unsigned httpStatusCode(const char *s, unsigned n) {\n    if (!s || n < 3 || s[0] < '0' || s[0] > '9' || s[1] < '0' || s[1] > '9' || s[2] < '0' || s[2] > '9') return 0;\n    return (unsigned)(s[0] - '0') * 100u + (unsigned)(s[1] - '0') * 10u + (unsigned)(s[2] - '0');\n}\n\n// Strict decimal CSeq header value -> unsigned (rejects non-digits and overflow).\ninline bool cseqNumber(const char *s, unsigned n, unsigned &out) {\n    if (!s || !n || n > 10u) return false;\n    unsigned v = 0;\n    for (unsigned i = 0; i < n; ++i) {\n        if (s[i] < '0' || s[i] > '9') return false;\n        const unsigned nv = v * 10u + (unsigned)(s[i] - '0');\n        if (nv < v) return false;\n        v = nv;\n    }\n    out = v;\n    return true;\n}\n\n// luka-dev altscreen_hook showUI model (chain_followup=0, automatic-layout URL):\n// - suggestUI: HTTP 200 OK is sent by session.h first, then onSuggestUI advances an intent watermark\n//   (equivalent of luka g_alt_ui_intent_seq / command_worker g_alt_cmd_ui_seq). NO debounce timer, NO stopUI,\n//   NO URL/ETA flip, NO night-mode override.\n// - next() ships ONE showUI in flight (single RTSP Events channel) for the LATEST intent watermark. While a\n//   showUI is in flight, newer suggestUI intents only advance uiIntentSeq, so intermediate stale intents are\n//   superseded and exactly one follow-up showUI is shipped once the in-flight command finishes (luka queue eviction).\n// - onResponse(): mirrors luka alt_showui_done for chain_followup=0: only on HTTP success and a monotonically\n//   newer request token does it record acceptedIntentSeq (so a late ACK of an older showUI cannot overwrite a\n//   newer accepted state); no extra keyframe/night action is chained. After 1.5 s timeout / transport failure,\n//   retry after 1 s (up to 3 attempts per intent; any new suggestUI resets the retry budget).\nenum MapCmdType { MapCmdNone = 0, MapCmdShow = 1 };\n\nstruct MapCmd {\n    unsigned type = 0;\n    unsigned session = 0;\n    unsigned view = 0;\n    unsigned cseq = 0;\n    unsigned long long request = 0;     // monotonic ship token (luka accepted_token equivalent)\n    unsigned long long intentSeq = 0;   // uiIntentSeq carried by this showUI\n};\n\nstruct MapShowUi {\n    enum : unsigned { TimeoutMs = 1500u, RetryMs = 1000u, Attempts = 3u };\n\n    unsigned session = 0;\n    unsigned long long sequence = 0;        // monotonic token allocator\n    unsigned long long uiIntentSeq = 0;     // luka g_alt_ui_intent_seq (latest requested intent)\n    unsigned long long acceptedSeq = 0;     // intentSeq of the newest showUI accepted with HTTP 200\n    unsigned long long acceptedToken = 0;   // luka g_alt_ui_accepted_token\n    unsigned startedAtMs = 0, retryAtMs = 0, failures = 0, lastSuggestAtMs = 0;\n    bool active = false, desired = false, shownAck = false, exhausted = false;\n    MapCmd pending;                         // pending.type == MapCmdNone -> nothing in flight\n\n    MapShowUi() { init(); }\n\n    void init() {\n        session = 0; sequence = 0;\n        uiIntentSeq = 0; acceptedSeq = 0; acceptedToken = 0;\n        startedAtMs = retryAtMs = failures = lastSuggestAtMs = 0;\n        active = desired = shownAck = exhausted = false;\n        pending = MapCmd{};\n    }\n    static bool beforeMs(unsigned nowMs, unsigned atMs) {\n        if (atMs == 0u) return false;\n        const unsigned d = (unsigned)(atMs - nowMs);\n        return d != 0u && d < 0x80000000u;\n    }\n\n    void clear(unsigned newGen) {\n        init();\n        if (!newGen) return;\n        session = newGen;\n        active = true;\n        desired = true;\n        uiIntentSeq = 1;                    // luka first-IDR / committed generation showUI kick (chain=0)\n        acceptedSeq = 0;\n    }\n    void endGeneration() { clear(0); }\n\n    void onSuggestUI(unsigned nowMs) {\n        if (!active || !desired) return;\n        ++uiIntentSeq;                      // advance intent watermark: supersedes any unshipped old intent\n        if (!uiIntentSeq) ++uiIntentSeq;\n        lastSuggestAtMs = nowMs;\n        failures = 0; exhausted = false; retryAtMs = 0;   // new user/app intent -> fresh retry budget\n    }\n\n    void tick(unsigned nowMs) {\n        if (pending.type != MapCmdNone && (unsigned)(nowMs - startedAtMs) >= TimeoutMs)\n            completeInternal(false, nowMs);\n    }\n\n    bool next(unsigned nowMs, MapCmd &out) {\n        out = MapCmd{};\n        if (!active || !desired || pending.type != MapCmdNone) return false;\n        if (exhausted || beforeMs(nowMs, retryAtMs)) return false;\n        if (shownAck && uiIntentSeq == acceptedSeq) return false;   // phone already accepted latest intent\n        MapCmd cmd;\n        cmd.type = MapCmdShow;\n        cmd.session = session;\n        cmd.view = 0;\n        cmd.cseq = 0;\n        cmd.request = ++sequence;\n        if (!cmd.request) cmd.request = ++sequence;\n        cmd.intentSeq = uiIntentSeq;\n        startedAtMs = nowMs;\n        pending = cmd;\n        out = cmd;\n        return true;\n    }\n\n    void markSent(unsigned cseq) {\n        if (pending.type != MapCmdNone) pending.cseq = cseq;\n    }\n    void failPending(unsigned nowMs) {\n        if (pending.type != MapCmdNone) completeInternal(false, nowMs);\n    }\n    void onResponse(unsigned cseq, bool ok, unsigned nowMs) {\n        if (pending.type == MapCmdNone || pending.cseq == 0u || pending.cseq != cseq) return;\n        completeInternal(ok, nowMs);\n    }\n\nprivate:\n    void completeInternal(bool success, unsigned nowMs) {\n        const MapCmd cmd = pending;\n        pending = MapCmd{};\n        if ((unsigned)(nowMs - startedAtMs) >= TimeoutMs) success = false;\n        if (!success) {\n            ++failures;\n            exhausted = (failures >= Attempts);\n            retryAtMs = nowMs + RetryMs;\n            return;\n        }\n        failures = 0; exhausted = false; retryAtMs = 0;\n        shownAck = true;\n        // luka alt_showui_done: update accepted URL/token only when newer than previously accepted token.\n        if (!acceptedToken || (long long)(cmd.request - acceptedToken) > 0) {\n            acceptedToken = cmd.request;\n            acceptedSeq = cmd.intentSeq;\n        }\n    }\n};\n\n\n// ---- VE/V46 pre-SETUP zombie connection predicates (pure, wrap-safe, host-unit-tested) ----\n// Pre-SETUP lines (never completed SETUP, so never became `owner`) must not block finder invitations or\n// hold sockets forever by sending only OPTIONS / /feedback heartbeats.\n// Rules:\n//  - owner (or live session) is NEVER expired by these predicates.\n//  - Legacy 30 s absolute silence rule kept (non-owner only).\n//  - 12 s without REAL handshake progress (stepAt = last pair-setup/pair-verify/auth-setup/info/SETUP/RECORD;\n//    stepAt==0 falls back to bornAt) -> close line so iPhone can reconnect cleanly and finder resumes invites.\ninline bool preSetupLineExpired(unsigned nowMs, unsigned bornAt, unsigned stepAt, unsigned heardAt, bool isOwner) {\n    if (isOwner) return false;\n    const unsigned h = heardAt ? heardAt : bornAt;\n    if (h && (unsigned)(nowMs - h) > 30000u) return true;\n    const unsigned p = stepAt ? stepAt : bornAt;\n    if (p && (unsigned)(nowMs - p) > 12000u) return true;\n    return false;\n}\n\n// Whether an open non-owner TCP control line genuinely represents an ongoing handshake for finder suppression:\n// freshly accepted socket has 12 s to start real handshake; afterwards only real handshake progress keeps it joined.\ninline bool lineCountsForFinderJoin(unsigned nowMs, unsigned bornAt, unsigned stepAt) {\n    const unsigned r = stepAt ? stepAt : bornAt;\n    return r != 0u && (unsigned)(nowMs - r) < 12000u;\n}\n\n// ---- end VE/V46 Rx-side pure helpers ----\n\nstruct LayoutFullDecision {",
+      "new_lf": "struct LayoutFullDecision {",
+      "kind": "restore_lf_block"
+    }
+  ],
+  "src/session.h": [
+    {
+      "old_s": "VD/V45",
+      "new_s": "VE/V46",
+      "kind": "rev_str_lf",
+      "count": 10,
+      "pre_new": 0
+    }
+  ],
+  "src/receiver.cpp": [
+    {
+      "old_s": "CarPlayVDLogoKick",
+      "new_s": "CarPlayVELogoKick",
+      "kind": "rev_str_lf",
+      "count": 1,
+      "pre_new": 0
+    },
+    {
+      "old_s": "VD/V45",
+      "new_s": "VE/V46",
+      "kind": "rev_str_lf",
+      "count": 6,
+      "pre_new": 0
+    }
+  ],
+  "src/finder.h": [
+    {
+      "old_s": "VD/V45",
+      "new_s": "VE/V46",
+      "kind": "rev_vd",
+      "count": 1,
+      "pre_new": 0
+    }
+  ],
+  "src/dim_compact.h": [
+    {
+      "old_s": "VD/V45",
+      "new_s": "VE/V46",
+      "kind": "rev_vd",
+      "count": 1,
+      "pre_new": 0
+    }
+  ]
+}

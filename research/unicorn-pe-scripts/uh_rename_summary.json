@@ -1,0 +1,190 @@
+{
+  "started_at": "2026-12-29 00:05:12",
+  "steps": {
+    "precheck": {
+      "passed": true
+    },
+    "build_usb_UH": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 3.84,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\build_usb_UH.log",
+      "tail": [
+        "imports COREDLL.dll         38",
+        "  imports Qt5Core.dll         28",
+        "  imports Qt5Gui.dll          12",
+        "  imports Qt5Quick.dll         7",
+        "  ok LysviewUH.exe (144 kB)",
+        "  imports COREDLL.dll         23",
+        "  imports Qt5Core.dll          2",
+        "  ok LysviewBootUH.exe (20 kB)",
+        "package folder <LOCAL_USER>\\AppData\\Local\\Temp\\lys_work_023\\build\\pkg (269 kB)",
+        "wrote Lysview_v0.6.2-uh.vbf: part 31667039UH, 21 files, 203089 bytes"
+      ]
+    },
+    "vbf_unpack_verify": {
+      "passed": true
+    },
+    "test_host_logic": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 1.68,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\test_host_logic.log",
+      "tail": [
+        "  ok  service binary contains no log/export path ue-diag.txt",
+        "--- 4. Compiled dimbig.c C functions: night turn card & Dashboard classification ---",
+        "  ok  compiled C heuristic on synthetic nav -> nav=1 dash=0",
+        "  ok  compiled C heuristic on synthetic nightnav -> nav=1 dash=0",
+        "  ok  compiled C heuristic on synthetic daymap -> nav=0 dash=0",
+        "  ok  compiled C heuristic on synthetic music -> nav=0 dash=0",
+        "  ok  compiled C heuristic on synthetic dash -> nav=0 dash=1",
+        "  ok  compiled C heuristic on REAL night CarPlay photo crop #0 -> nav=1 dash=0",
+        "  ok  compiled C heuristic on REAL night CarPlay photo crop #1 -> nav=1 dash=0",
+        "  ok  compiled C heuristic on REAL night CarPlay photo crop #2 -> nav=1 dash=0",
+        "  ok  compiled C heuristic on REAL Dashboard photo crop #0 -> nav=0 dash=1",
+        "  ok  compiled C heuristic on REAL Dashboard photo crop #1 -> nav=0 dash=1",
+        "  ok  compiled C heuristic on REAL Dashboard photo crop #2 -> nav=0 dash=1",
+        "",
+        "ALL HOST LOGIC & PACKAGE CHECKS PASSED (81 checks)"
+      ]
+    },
+    "test_boot_exec": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 0.66,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\test_boot_exec.log",
+      "tail": [
+        "  ok  boot.off skips activation and creates no marker or log",
+        "[legacy marker does not skip] rc=0 end_uptime=36000 ms open_calls=1 open_id='0x000000B9' try_left=0 log_bytes=0",
+        "  ok  legacy autostart-try is deleted but this boot still activates",
+        "[view already alive] rc=0 end_uptime=65000 ms open_calls=0 open_id='' try_left=0 log_bytes=0",
+        "  ok  existing LysviewUH_Alive means no duplicate activation",
+        "[normal car start] rc=0 end_uptime=36000 ms open_calls=1 open_id='0x000000B9' try_left=0 log_bytes=0",
+        "  ok  cold start waits for HMI, activates 0x000000B9, confirms alive, writes no files",
+        "  ok  RequestActivateQtApplication uses value=0",
+        "[rc zero but view never alive] rc=0 end_uptime=182500 ms open_calls=50 open_id='0x000000B9' try_left=0 log_bytes=0",
+        "  ok  rc==0 is not trusted: retries continue until the bounded attempt limit",
+        "[arbiter busy then view starts] rc=0 end_uptime=42000 ms open_calls=3 open_id='0x000000B9' try_left=0 log_bytes=0",
+        "  ok  failed requests retry until the third request really starts the view",
+        "[no log file ever] rc=0 end_uptime=39000 ms open_calls=2 open_id='0x000000B9' try_left=0 log_bytes=0",
+        "  ok  two activations may occur before alive confirmation; boot.log is never created",
+        "ALL REAL boot.c EXECUTION SCENARIOS PASSED (8)"
+      ]
+    },
+    "test_core_suite": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 4.77,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\test_core_suite.log",
+      "tail": [
+        "thunk 0x7d048 -> ordinal 0x7e",
+        "thunk 0x7ce48 -> ordinal 0x204",
+        "thunk 0x7d038 -> ordinal 0x86",
+        "thunk 0x7d028 -> ordinal 0x83",
+        "thunk 0x7cfe8 -> ordinal 0x87",
+        "[PASS] AES-128-CTR cross-check vs real DipoClient.dll (0x2add0/0x2a864): 20 multi-chunk streams (used-carry verified) 100% byte-identical",
+        "   AES ctx+8 counter bytes before: 0000000000000000000000000000ffff after 17B: 00000000000000000000000000010001 used@0x28= 1",
+        "[PASS] SPS parser: 640x480 and cropped 640x472 exact; rejects non-SPS",
+        "[PASS] AVCC->Annex-B: multi-NAL, emulation-prevention preservation, 1/2/4 length sizes, strict atomic rejection of malformed/bad NALs",
+        "[PASS] Guard-page ChaCha TCP parser fuzz: 1 avcC (with 4-byte 'avcC' prefix search) + 60 encrypted H.264 packets (1988 bytes/avg) fed in 10 random TCP slices (down to 1 byte) -> 100% exact callbacks, zero OOB (PAGE_NOACCESS guards intact)",
+        "[PASS] Byte-by-byte (1-byte x 15892 TCP chunks) extreme fragmentation: 100% exact config+60 frames, 0 auth errors, guard pages intact",
+        "[PASS] Single-call whole-stream coalescing: 100% exact config+60 frames, 0 auth errors",
+        "[PASS] Plaintext mode 0 stream parsing (10/10 frames exact, random slicing)",
+        "[PASS] Policy machine 100,000 random stress steps: 0 invariant violations (PUSH steps=8918, YIELD steps=87158, enter_push=3107, watchdog_fallbacks=1323)",
+        "[PASS] Policy deterministic scenarios: steady map across page switches, instant camera yield + 250ms recovery, anti-black watchdog immediate yield at 10s + 12s cooldown"
+      ]
+    },
+    "test_stub_unicorn": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 6.95,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\test_stub_unicorn.log",
+      "tail": [
+        "######## Running full hook simulation battery at client_base=0x18000000, stub_va=0x19c00000 ########",
+        "[PASS] All hook RVAs and original words in alt111_ipc.h match real DLL bytes",
+        "[PASS] /info slice (real factory 0x2028..0x2058 + CFRelease of d110): displays = [other, 110, 111], exact bplist keys/safeArea/bools, d110 survives caller release, stack+heap canaries intact",
+        "[PASS] /info with enable_111=0: pass-through only appends original 110 (clean rollback mode)",
+        "[PASS] Stream SETUP loop (real factory 0x15ea8..0x15ff0 instructions, 7 mixed streams): 2 valid 111 appended with exact {type:111,dataPort}, bad connID=0 111 skipped without failing SETUP, 110/audio100/102/130 all unaffected, zero error-exit jumps, ChaCha 7-arg KDF exact, stack+canaries intact",
+        "[PASS] 111 SETUP AES-CTR session path: 6-arg KDF at session+0x11c exact, key from [sp] and IV from [sp+4] correctly routed, enc_mode=2",
+        "[PASS] enable_111=0 in stream dispatch: 111 ignored cleanly, 110 stream setup completely unaffected",
+        "[PASS] Session SETUP hook (real BL patch at 0x15d88): rc=0 passed to caller, enabledFeatures merged preserving originals and deduplicated -> ['iAPChannel', 'viewAreas', 'altScreen'], g_cfg.session recorded",
+        "[PASS] Session SETUP hook error path: factory error code 0xFFFFE5CB propagated unchanged, no features injected, old session not overwritten",
+        "[PASS] All 3 session-close BL hook sites (0xe8dc, 0x10c58, 0x14a78) execute original 0xa28c and clear stale g_cfg.session -> zero use-after-free window",
+        "[PASS] select thunk routing: factory thunk 0x7db04 -> IAT -> stub_select_c -> tail-call orig_select preserves all 5 args and return value, zero overhead work when mailbox empty",
+        "[PASS] Mailbox SHOW_UI / forceKeyFrame / stopUI via real 0xe470: exact {type, params:{uuid,url?}} plists verified, custom URL override works, cb/ctx=0, cmd_rc propagated, orig_select unaffected",
+        "[PASS] Mailbox drop safety: missing session or closed command channel advances done_seq without jamming and never calls 0xe470; subsequent idle select unaffected",
+        "[PASS] 500-round command + 25 idle select stress through real 0xe470 (CFRelease active): 100% delivered in order, done_seq=2499, canaries intact, heartbeat exact (+25)",
+        "######## ALL HOOK BATTERY TESTS PASSED at client_base=0x18000000, stub_va=0x19c00000 ########"
+      ]
+    },
+    "test_paint111_pixels": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 2.28,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\test_paint111_pixels.log",
+      "tail": [
+        "[PASS] paint_111 exact source-pixel test: corridor [34,414) opaque 0xFF + Full-range BT.601 (<=2 LSB vs float BT.601), outside rows 0..33 and 414..479 all 0x00000000 alpha=0 transparent, 1:1 source row r -> target row r mapping, BGRA channel order (red/blue/green primaries verified, no R/B swap), 1,231,560+ pixels verified, 0 buffer canary overwrites across 10 frames",
+        "[PASS] safeArea (88,42,464,370) strictly inside corridor [34,414): x=[88,552) inside [0,640), y=[42,412) inside [34,414)"
+      ]
+    },
+    "e2e_S1_S9": {
+      "passed": true,
+      "rc": 0,
+      "wall_s": 20.8,
+      "log": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\uh_renamed_logs\\e2e_S1_S9.log",
+      "tail": [
+        "[PASS] S8a site=3: one-shot write failure rolled back 100% (all 6 factory words + select IAT restored byte-exact, free_remote=1, page unmapped, 0 handles left, rollback_fails=0); auto-retry after 900ms succeeded cleanly (left heap buffers=4)",
+        "[PASS] S8a site=0: one-shot write failure rolled back 100% (all 6 factory words + select IAT restored byte-exact, free_remote=1, page unmapped, 0 handles left, rollback_fails=0); auto-retry after 900ms succeeded cleanly (left heap buffers=4)",
+        "[PASS] S8a site=2: one-shot write failure rolled back 100% (all 6 factory words + select IAT restored byte-exact, free_remote=1, page unmapped, 0 handles left, rollback_fails=0); auto-retry after 900ms succeeded cleanly (left heap buffers=4)",
+        "[PASS] S8a site=iat: one-shot write failure rolled back 100% (all 6 factory words + select IAT restored byte-exact, free_remote=1, page unmapped, 0 handles left, rollback_fails=0); auto-retry after 900ms succeeded cleanly (left heap buffers=4)",
+        "[PASS] S8b: foreign pre-modified hook word (MOV #0x55 at session SETUP site) refused with status=15 PARTIAL_FOREIGN for full 2.5s window (repeated retries all refused), alloc_remote=0, zero bytes overwritten; restoring factory word auto-healed to clean injection",
+        "[PASS] S8c: OpenProcess failure -> OPEN_FAIL(11) with 0 leaked handles, heals cleanly; TCP listen failure -> LISTEN_FAIL(16) with 0 remote pages allocated, heals to full PUSH once port available",
+        "[DONE] s08_transactional_rollback_foreign_protection_and_resource_faults (1.89s wall)",
+        "",
+        "============================================================================================",
+        "S9: custom initial/showUI URL override (url_buf, use_custom_url=1) + explicit check that custom URL appears in first showUI and never default URL",
+        "============================================================================================",
+        "[PASS] S9: custom URL 'maps:/car/instrumentcluster?showCompass=yes&showETA=yes&showSpeedLimit=yes' written into g_cfg.url_buf/use_custom_url by host injection and used verbatim in every showUI command (1 checked); enable_111=0 disables /info 111 immediately",
+        "[DONE] s09_custom_url_and_off_passthrough_comparison (0.30s wall)",
+        "",
+        "=== ALL SELECTED SCENARIOS (['1', '2', '3', '4', '5', '6', '7', '8', '9']) PASSED in 20.33s wall; report written to <LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\e2e_s1_s9_uh_renamed.json ==="
+      ]
+    },
+    "e2e_S1_S9_report_verified": {
+      "passed": true
+    }
+  },
+  "all_green": true,
+  "current_stage": "update_backup",
+  "vbf": {
+    "size": 203089,
+    "mtime": "2026-12-29 00:05:18.333",
+    "sha256": "a3877744a541d1779eddd9e5511726291117823fab3f73ada0864fc679e67456",
+    "sw_part_number": "31667039",
+    "sw_version": "UH",
+    "ApplicationVersion": 24,
+    "unpacked_files_total": 21,
+    "unpacked_app_files": 18,
+    "old_running_exe_names_present": false,
+    "ViewProcessName": "LysviewUH.exe",
+    "ServiceProcessName1": "LysviewBootUH.exe",
+    "LysviewUH_exe_size": 147456,
+    "LysviewUH_exe_sha256": "2b59aa1bf74a96df73ba3718419de10b7cd3ded52535daa8c707c0e2c61e40ff",
+    "LysviewBootUH_exe_size": 20480,
+    "LysviewBootUH_exe_sha256": "909be83e29628db7caf1427da532a43f7b57a88aa11fa85c7c42a1f58947bd2a",
+    "paths": [
+      "<LOCAL_USER>\\Desktop\\UH_Ver24\\31667039UH.vbf",
+      "<LOCAL_USER>\\Doubao\\chats\\2026-12-28\\new-chat-54\\31667039UH.vbf",
+      "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_work_023\\build\\usb\\Lysview_v0.6.2-uh.vbf"
+    ]
+  },
+  "e2e_report": {
+    "path": "<LOCAL_USER>\\AppData\\Local\\Temp\\lys_111_work\\e2e_s1_s9_uh_renamed.json",
+    "all_passed": true,
+    "scenarios": 9,
+    "wall_s": 20.33,
+    "ok": true
+  },
+  "backup_updated": true,
+  "backup_file_count": 35
+}

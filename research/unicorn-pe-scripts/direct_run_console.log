@@ -1,0 +1,41 @@
+[STAGE] precheck: RUNNING 
+[STAGE] build_usb_UH: PASS rc=0 wall=3.84s
+[STAGE] vbf_unpack_verify: RUNNING 
+sw_part_number           "31667039"
+sw_version               "UH"
+sw_part_type             EXE
+data_format_identifier   0x10
+ecu_address              0x1201
+descriptor               M=02 V=050806110F00 W=001 Z=00045D79
+module                   A=00000000 B=CDDB_17_13_300 C=D00FAFEA L=000435EF N=00000013 P=HDD3\deploytemp\ S=46
+     20480  ..\Qt\0x000000B9\app\LysviewBootUH.exe
+    147456  ..\Qt\0x000000B9\app\LysviewUH.exe
+      9440  ..\Qt\0x000000B9\app\ManifestFile.ini
+      5061  ..\Qt\0x000000B9\app\app_pane.png
+      5061  ..\Qt\0x000000B9\app\icon.png
+      6104  ..\Qt\0x000000B9\app\mini.png
+     14014  ..\Qt\0x000000B9\app\tile_icon.png
+        33  ..\Qt\0x000000B9\app\data\boot.off
+     18092  ..\Qt\0x000000B9\app\licenses\GPL-2.0.txt
+      5211  ..\Qt\0x000000B9\app\licenses\NOTICE.txt
+      1086  ..\Qt\0x000000B9\app\licenses\openihu.txt
+       595  ..\Qt\0x000000B9\app\qml\Key.qml
+       772  ..\Qt\0x000000B9\app\qml\Theme.js
+      1965  ..\Qt\0x000000B9\app\qml\Tile.qml
+     21492  ..\Qt\0x000000B9\app\qml\brand_logo.png
+     16898  ..\Qt\0x000000B9\app\qml\main.qml
+       984  ..\Qt\0x000000B9\app\qml\phone.png
+      1167  ..\Qt\0x000000B9\app\qml\phone_dark.png
+        40  ..\Qt\0x000000B9\data\placeholder.txt
+module                   A=00000000 B=CDDB_17_13_300 C=CF21FA22 L=0000278A N=00000002 P=SD\deploytemp\ S=46
+      5061  ..\Qt\APPICON\0x000000B9001.png
+      5061  ..\Qt\OTAICON\0x000000B9001.png
+checksums, offsets and sizes all agree
+unpacked to <LOCAL_USER>\AppData\Local\Temp\lys_111_work\uh_renamed_unpack
+[STAGE] test_host_logic: PASS rc=0 wall=1.68s
+[STAGE] test_boot_exec: PASS rc=0 wall=0.66s
+[STAGE] test_core_suite: PASS rc=0 wall=4.77s
+[STAGE] test_stub_unicorn: PASS rc=0 wall=6.95s
+[STAGE] test_paint111_pixels: PASS rc=0 wall=2.28s
+[STAGE] e2e_S1_S9: PASS rc=0 wall=20.8s
+[STAGE] update_backup: RUNNING 

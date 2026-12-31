@@ -1,0 +1,8 @@
+SensusCarPlay. Copyright (c) 2026 klusekP. GNU General Public License v3.0 or later (LICENSE.txt). No warranty.
+Based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI), GPL-3.0-or-later.
+Host adapted from AYastrebov sensus-apps Stopwatch and Slint Showcase, MIT (LICENSE-host.txt).
+Runtime from OpenIHU by X119, MIT (LICENSE-sdk.txt).
+Build tools, division runtime, firewall layout, car sound, microphone, driver display, Bluetooth and hotspot from SensusAndroidAutoPlus by aaayd, GPL-3.0.
+Checksum of the radio's DiPO.exe from Sensus-CarPlay-Core by nis057489.
+Cryptography: BearSSL by Thomas Pornin, MIT (LICENSE-bearssl.txt). Ed25519 after TweetNaCl, public domain.
+Source: https://github.com/klusekP/SensusCarPlay-Source

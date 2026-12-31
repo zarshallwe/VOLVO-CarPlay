@@ -1,0 +1,92 @@
+{
+  "tag": "WG",
+  "version": 74,
+  "sw_version": "WG",
+  "part": "31667039",
+  "native_handshake_carplay_c_sha256": "75a0cbffad23946ae658106e180e8367a0b7e7beaade1aa4a84898f30e83be9d",
+  "offline_tests": {
+    "arm": [
+      "wgcoldpush",
+      "wecold",
+      "wehold",
+      "keyfix"
+    ],
+    "pixel": "test_wg_frame ALL PIXEL CHECKS PASSED (UQ day/night/alldim 640 & 960; tight top box y=34..133; ETA strip 26px or omitted; 7 negative zero-byte-diff)",
+    "qml_render": [
+      "self full/half",
+      "group full/half"
+    ],
+    "vbf_chain": [
+      "raw unpack byte match",
+      "desktop unpack byte match",
+      "desktop ZIP readback unpack byte match"
+    ]
+  },
+  "real_car_verified": false,
+  "editions": {
+    "self": {
+      "edition_label": "自用版 CarPlay Ultra",
+      "view_exe": "CarPlayWG.exe",
+      "exe_sha256": "a989b5d262c86ea4a616fc3a0d4a930fbab3b65cfeb371d1a078c1013013bbc7",
+      "exe_size": 888832,
+      "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_WG_V74_自用_CarPlayUltra\\31667039WG.vbf",
+      "vbf_size": 712642,
+      "vbf_sha256": "8e3f073ab51f15c8f7858ba06f82012be720eac6f1b7a7cb9de410490eece6eb",
+      "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_WG_V74_自用_CarPlayUltra\\CarPlay_Ultra_WG_V74_自用版.zip",
+      "zip_size": 694880,
+      "zip_sha256": "ddea5618ffebb6fff9cd039e9a56708fb91755367fb6b7fd7f7280006ea9a785",
+      "pkg_files": [
+        "CarPlayWG.exe",
+        "ManifestFile.ini",
+        "app_pane.png",
+        "icon.png",
+        "licenses/GPL-2.0.txt",
+        "licenses/NOTICE.txt",
+        "licenses/carplay-core.txt",
+        "licenses/ffmpeg-COPYING.LGPLv2.1",
+        "licenses/ffmpeg-CREDITS",
+        "licenses/openihu.txt",
+        "mini.png",
+        "qml/brand_logo.png",
+        "qml/main.qml",
+        "qml/map_off.png",
+        "qml/map_on.png",
+        "qml/signature.png",
+        "tile_icon.png"
+      ],
+      "real_car_verified": false
+    },
+    "group": {
+      "edition_label": "群友版 VoCao Carplay",
+      "view_exe": "VoCaoCarplayWG.exe",
+      "exe_sha256": "443cbf93958fc91827db92fd18c9c5802a5ccedbedb588f48bc427a4dab168f6",
+      "exe_size": 888832,
+      "vbf_path": "<LOCAL_USER>\\Desktop\\VoCao_Carplay_WG_V74_群友版\\31667039WG.vbf",
+      "vbf_size": 714980,
+      "vbf_sha256": "8786a9d5883fb6eda3070dd28adb8b2637d778952de2027d568ca874b214dc4a",
+      "zip_path": "<LOCAL_USER>\\Desktop\\VoCao_Carplay_WG_V74_群友版\\VoCao_Carplay_WG_V74_群友版.zip",
+      "zip_size": 696226,
+      "zip_sha256": "ff5053b1542bdf6c8a59e1533fbe61c3a94e2a365f46219ba0ef1f6360996fe3",
+      "pkg_files": [
+        "ManifestFile.ini",
+        "VoCaoCarplayWG.exe",
+        "app_pane.png",
+        "icon.png",
+        "licenses/GPL-2.0.txt",
+        "licenses/NOTICE.txt",
+        "licenses/carplay-core.txt",
+        "licenses/ffmpeg-COPYING.LGPLv2.1",
+        "licenses/ffmpeg-CREDITS",
+        "licenses/openihu.txt",
+        "mini.png",
+        "qml/main.qml",
+        "qml/map_off.png",
+        "qml/map_on.png",
+        "qml/signature.png",
+        "qml/vocao_logo.png",
+        "tile_icon.png"
+      ],
+      "real_car_verified": false
+    }
+  }
+}

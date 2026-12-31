@@ -1,0 +1,28 @@
+{
+  "version": "WC/V70",
+  "base": "true VK/V52",
+  "core_differences_from_VK": [],
+  "withdrawn": "WA/WB enhanced media recheck and rewrite",
+  "app_changed": [
+    "app.conf",
+    "qml/main.qml"
+  ],
+  "vbf": "<LOCAL_USER>\\Desktop\\CarPlay_WC_V70_真实VK原版\\31667039WC.vbf",
+  "vbf_size": 705894,
+  "vbf_sha256": "e5230eb1c68796df7d892c252e2d1e99f455992053ff4655f4f06b4bb5c32c4e",
+  "zip": "<LOCAL_USER>\\Desktop\\CarPlay_WC_V70_真实VK原版\\CarPlay_Ultra_WC_V70_31667039WC.zip",
+  "zip_size": 685939,
+  "zip_sha256": "c25a33759247e4eef794bc301fa7d1f15187d59b89c4974788695a7e56bf4ed4",
+  "unpacked_files": 20,
+  "application_names": 38,
+  "arm_regression": [
+    "vhmap",
+    "vhflow",
+    "mapback",
+    "mapwrong",
+    "mapdeaf",
+    "keyfix",
+    "keyfix_new"
+  ],
+  "real_car": "not tested"
+}

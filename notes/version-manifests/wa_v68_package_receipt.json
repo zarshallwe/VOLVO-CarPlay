@@ -1,0 +1,22 @@
+{
+  "version": "WA/V68",
+  "base": "VK/V52",
+  "vbf": "<LOCAL_USER>\\Desktop\\CarPlay_WA_V68_VK深色卡_方向盘按键修复\\31667039WA.vbf",
+  "vbf_size": 705957,
+  "vbf_sha256": "8f01aef43b7e2e26e5be09a242845c754c38ce1e630f12054fb83eff5291589e",
+  "zip": "<LOCAL_USER>\\Desktop\\CarPlay_WA_V68_VK深色卡_方向盘按键修复\\CarPlay_Ultra_WA_V68_31667039WA.zip",
+  "zip_size": 685825,
+  "zip_sha256": "00f7c31bee6de9eb364852bf4c7b5c683d7c25391c7fc0345ffc7555a700d813",
+  "unpacked_files": 20,
+  "application_names": 38,
+  "arm_regression": [
+    "vhmap",
+    "vhflow",
+    "mapback",
+    "mapwrong",
+    "mapdeaf",
+    "keyfix",
+    "keyfix_new"
+  ],
+  "real_car": "not tested"
+}

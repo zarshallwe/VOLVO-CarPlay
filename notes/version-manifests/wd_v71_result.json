@@ -1,0 +1,25 @@
+{
+  "tag": "WD",
+  "version": 71,
+  "sw_version": "WD",
+  "part": "31667039",
+  "buildver": "v1.0.4-WD-V71-FINAL",
+  "cluster_url": "maps:/car/instrumentcluster?maneuverLayout=topAligned&showETA=yes&showSpeedLimit=no",
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "media_chain": "UY/V40/VB/V43/VC/V44 full wheel+route+media resource+HID chain; no DiPO media_keys patch",
+  "cluster_map": "960x720 to 640x480 NV12 bilinear; automatic appearance",
+  "black_card_scope": "supported AMap blue native-card layouts only; unsupported frames preserved",
+  "exe_sha256": {
+    "CarPlayWD.exe": "12ec2470f70a3c0228f41dd83838832737aec8d4e1427426971e6378c41546d3",
+    "CarPlayWDRx.exe": "a4c4669f0ee0cc48ab2ae7c8e04793314623c6b24b8e3f72151836a9ecbb7ef8"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_WD_V71_最终整合版\\31667039WD.vbf",
+  "vbf_size": 393360,
+  "vbf_sha256": "62d6bb402964788f85a6b0e8949f36060dd2e6a16a929edb02fe97b239c6443a",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_WD_V71_最终整合版\\CarPlay_Ultra_WD_V71.zip",
+  "zip_size": 378567,
+  "zip_sha256": "182111b85cbc353f89658f5cc4b45696951f78e8e1c145dc4e5bad5a7f39a553",
+  "offline_verified": true,
+  "real_car_verified": false
+}

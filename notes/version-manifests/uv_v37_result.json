@@ -1,0 +1,106 @@
+{
+  "tag": "UV",
+  "version": 37,
+  "sw_version": "UV",
+  "part": "31667039",
+  "buildver": "v1.0.4-UV-V37-FIX",
+  "positioning": "fix CarPlay fullscreen via upstream finder.h Part1/2/3 + live-receiver protection; crash-free disk-only deep dump with cancel & progress; main 1:1 physical params with taller map box; V35 cluster card + smaller white text/blue arrow + suggestUI follow",
+  "changed_vs_uu": [
+    "app.conf",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/decoder.h",
+    "src/deepdump.h",
+    "src/dump_safe.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/session.h"
+  ],
+  "changed_vs_v35": [
+    "app.conf",
+    "qml/main.qml",
+    "src/cluster_cards.h",
+    "src/cluster_follow.h",
+    "src/cpflow.h",
+    "src/decoder.h",
+    "src/deepdump.h",
+    "src/dump_safe.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/session.h"
+  ],
+  "changed_vs_v32": [
+    "app.conf",
+    "qml/main.qml",
+    "src/cluster_cards.h",
+    "src/cluster_follow.h",
+    "src/cpflow.h",
+    "src/decoder.h",
+    "src/deepdump.h",
+    "src/dim.h",
+    "src/dump_safe.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/plane.h",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    210,
+    240
+  ],
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    144,
+    108
+  ],
+  "cluster_safe_area": [
+    160,
+    12,
+    320,
+    400
+  ],
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayUV.exe": "de8f87fbbc7d17a09fd67d99ba61e8790260e9f05801246400cbbbe0a2058d6d",
+    "CarPlayUVRx.exe": "d162beb3f4d8602ee2d2395f3b4b4f363d090232e73852e45c6a8a76338ce612"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_UV_V37修复包\\31667039UV.vbf",
+  "vbf_size": 415668,
+  "vbf_sha256": "ee66fc642c9e8fab72f799f49657e7f752a53035765bf91ba6744688ba541cac",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_UV_V37修复包\\CarPlay_ULTRA_UV_V37.zip",
+  "zip_size": 398687,
+  "zip_sha256": "521cb454fb34d949fefa7efe0fb50ac48260c21863bde4ccc5aff091f6da4949",
+  "linux_asan_ubsan_tests": {
+    "receiver_modes": [
+      "programs",
+      "yes",
+      "no",
+      "silent",
+      "air"
+    ],
+    "receiver_all_pass": true,
+    "phone_two_phase_end_to_end_pass": true
+  },
+  "windows_host_tests": {
+    "deepdump_sandbox_passed": 50,
+    "deepdump_sandbox_failed": 0,
+    "policy_passed": 18,
+    "policy_failed": 0,
+    "cluster_cards_uvgeom_failures": 0,
+    "orig_cluster_cards_failures": 0,
+    "orig_cluster_follow_failures": 0
+  },
+  "offline_verified": true,
+  "real_car_verified": false
+}

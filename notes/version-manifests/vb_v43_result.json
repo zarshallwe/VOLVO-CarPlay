@@ -1,0 +1,70 @@
+{
+  "tag": "VB",
+  "version": 43,
+  "sw_version": "VB",
+  "part": "31667039",
+  "buildver": "v1.0.4-VB-V43-UPSTREAM",
+  "modified_vs_uz": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/receiver.cpp",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    134,
+    153
+  ],
+  "main_maxFPS": 50,
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_maxFPS": 30,
+  "cluster_safe_area": [
+    168,
+    8,
+    304,
+    414
+  ],
+  "cluster_url": "maps:/car/instrumentcluster?showETA=yes&showSpeedLimit=no&showCompass=no",
+  "cluster_flip_url": "maps:/car/instrumentcluster?showETA=no&showSpeedLimit=no&showCompass=no",
+  "finder_timing": {
+    "Second_ms": 8000,
+    "BoostHoldMs": 60000,
+    "RescanTxtMs": 15000,
+    "part3_sticky": true,
+    "skip_part1": true
+  },
+  "upstream_base": "klusekP 998f5f5e Part 3 verbatim action (direct convergence, sticky across USB replug, boost latch, backoff reset) + kamgurgul alt111_control.c/alt111_profile.c (1.4..1.9, issue #35 suggestUI 1s coalesce + showETA no->yes URL flip + mapNight + forceKeyFrame, issue #20 auto layout no maneuverLayout) + UQ real-car safeArea area(168,8,304,414)",
+  "audio_untouched": true,
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayVB.exe": "c00154ed770c91fc2dc2150d4035bb77a1aa1c74c0dcc0e6d44d428a7458c4d6",
+    "CarPlayVBRx.exe": "1c260f703f02773b3fc423170297437769f79da12c0a0f1c356ae6b0e7812650"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_VB_V43修复包\\31667039VB.vbf",
+  "vbf_size": 378211,
+  "vbf_sha256": "d84cd6d94672ed306e55e8ab074a1d29433ce8a260ee2560b48503ea15379e3f",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_VB_V43修复包\\CarPlay_ULTRA_VB_V43.zip",
+  "zip_size": 371633,
+  "zip_sha256": "811ebd6059df5c051ceb623f1a9f63000f162a8c3f439d86652ffa1b3d9ac5f0",
+  "readme_sha256": "e4107abe1adcff89d39b6eaa0ff6d46ca29e27fb5f1b8dc06f4be00776eeb1ed",
+  "offline_verified": true,
+  "real_car_verified": false
+}

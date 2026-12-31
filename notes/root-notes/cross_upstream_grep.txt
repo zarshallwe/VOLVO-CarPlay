@@ -1,0 +1,95 @@
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\MacsInSpace__mib-cluster-map\mib2h-cluster-map-main\thirdparty\mhi2_altscreen_carplay\libaltscreen111_gen2.c (11 shown) ===
+282: static const char *g_nav_maneuver_path = "/mnt/app/root/mibr-carplay111-nav.maneuverLayout";
+556: * coalesces suggestUI + turns bursts into one IDR request after the
+853: /* mib-cluster-map: leave maneuverLayout out rather than send it empty. */
+859: "%s?showSpeedLimit=%s&showCompass=%s&showETA=%s&maneuverLayout=%s",
+1941: * receiver-advertised altScreenSuggestUIURLs list.  Stock MU1440 has no such
+1966: key=s_cf("altScreenSuggestUIURLs");
+1970: logf_u2("GEN2 advertised altScreenSuggestUIURLs[0]=%s [1]=%s [2]=%s",
+2459: log_stock_url_capability(stock_display,"altScreenSuggestUIURLs");
+3599: * The Yuedi/LIVI-derived receiver lets stock observe suggestUI, records
+3609: if(g_enabled && c && strcmp(c,"suggestUI")==0){
+3614: gen2_d2_schedule(G2_D2_SOURCE_SUGGEST_UI,"suggestUI");
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\modules\carplay\source\alt111-settings\include\registry_table_generated.h (1 shown) ===
+48: {"navigation.maneuver", "mibr-carplay111-nav.conf", "maneuverLayout", "enum", "none|left|right|top", "none", "none", "none", "presentation", "normal", 0, 0, 10, 0},
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\modules\carplay\source\alt111-settings\settings_core.c (1 shown) ===
+103: else if (!strcmp(p, "maneuverLayout")) bit = 8;
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\modules\carplay\source\altscreen111-gen2\libaltscreen111_gen2.c (17 shown) ===
+736: * coalesces suggestUI + turns bursts into one IDR request after the
+1237: if(config_line_value(blob,"maneuverLayout",v,sizeof(v))==0 &&
+1562: snprintf(out,cap,"%s?showSpeedLimit=%s&showCompass=%s&showETA=%s&maneuverLayout=%s",
+2983: * receiver-advertised altScreenSuggestUIURLs list.  Stock MU1440 has no such
+3031: key=s_cf("altScreenSuggestUIURLs");
+3035: logf_u2("GEN2 /info root altScreenSuggestUIURLs failed readback");
+3039: logf_u2("GEN2 /info root altScreenSuggestUIURLs count=%d source=%s",
+3556: CFStringRef key=s_cf("altScreenSuggestUIURLs");
+3558: if(!value)logf_u2("GEN2 stock ROOT altScreenSuggestUIURLs=<absent>");
+3560: logf_u2("GEN2 stock ROOT altScreenSuggestUIURLs=array count=%ld",
+3562: else logf_u2("GEN2 stock ROOT altScreenSuggestUIURLs=invalid-type");
+3565: log_stock_url_capability(stock_display,"altScreenSuggestUIURLs");
+3704: if(!compat_profile_exact_reference())remove_key(alt,"altScreenSuggestUIURLs");
+3777: logf_u2("GEN2 /info root altScreenSuggestUIURLs unavailable; stock fallback");
+5917: * The Yuedi/LIVI-derived receiver lets stock observe suggestUI, records
+5927: if(g_enabled && c && strcmp(c,"suggestUI")==0){
+5932: gen2_d2_schedule(G2_D2_SOURCE_SUGGEST_UI,"suggestUI");
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\modules\carplay\source\altscreen111-gen2\tests\test_suggestui_root_cf_mock.py (14 shown) ===
+1: """Compile the production suggestUI array writer against a small CF mock."""
+174: key = s_cf("altScreenSuggestUIURLs");
+180: if (check(!mock_dictionary_has(nested, "altScreenSuggestUIURLs"), "writer does not put capability under displays[n]")) return 1;
+186: key = s_cf("altScreenSuggestUIURLs"); urls = (CFArrayRef)mock_dictionary_get(root, key);
+194: if (check(!mock_dictionary_has(root, "altScreenSuggestUIURLs"), "allocation failure leaves root unmodified")) return 1;
+199: if (check(!mock_dictionary_has(root, "altScreenSuggestUIURLs"), "failed readback leaves root unmodified")) return 1;
+204: if (check(!mock_dictionary_has(failed, "altScreenSuggestUIURLs"), "array allocation failure leaves root unmodified")) return 1;
+209: if (check(!mock_dictionary_has(root, "altScreenSuggestUIURLs"), "append failure leaves root unmodified")) return 1;
+212: puts("SUGGESTUI_ROOT_CF_MOCK_PASS"); return 0;
+221: with tempfile.TemporaryDirectory(prefix="suggestui-root-cf-") as tmp:
+223: c_file = temp / "suggestui_root_cf_mock.c"
+224: executable = temp / "suggestui_root_cf_mock"
+231: class SuggestUIRootCFMockTests(unittest.TestCase):
+233: self.assertEqual(build_and_run(), "SUGGESTUI_ROOT_CF_MOCK_PASS")
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\modules\carplay\source\altscreen111-gen2\tests\test_suggestui_root_contract.py (11 shown) ===
+1: """Static source-contract guard for suggestUI URL advertisement.
+4: or evidence that a non-empty suggestUI was received.
+5: Run with: python3 -m unittest discover -s modules/carplay/source/altscreen111-gen2/tests -p 'test_suggestui_root_contract.py'
+23: class SuggestUIRootContract(unittest.TestCase):
+44: self.assertIn('s_cf("altScreenSuggestUIURLs")', self.writer)
+67: 'remove_key(alt,"altScreenSuggestUIURLs")',
+88: self.assertIn("GEN2 stock ROOT altScreenSuggestUIURLs=array count=", self.server)
+89: self.assertIn("GEN2 /info root altScreenSuggestUIURLs count=", self.writer)
+90: self.assertNotIn('logf_u2("GEN2 stock ROOT altScreenSuggestUIURLs[%', self.server)
+92: def test_passive_suggestui_behavior_is_retained(self):
+93: self.assertIn('strcmp(c,"suggestUI")==0', self.platform)
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\tests\alt111_settings_core_test.c (1 shown) ===
+49: assert(!alt111_setting_validate(ALTSET_NAVIGATION_URL, "maps:/car/instrumentcluster/map?showETA=yes&maneuverLayout=leftAligned"));
+
+=== <LOCAL_USER>\AppData\Local\Temp\amap_upstreams\harman-f__mhi2_altscreen_carplay\mhi2_altscreen_carplay-main\tests\test_public_mibr3.py (1 shown) ===
+25: original = "maps:/car/instrumentcluster?mode=a;b &view=Ü"
+
+=== <LOCAL_USER>\AppData\Local\Temp\crosscheck_gh\klusekP__SensusCarPlay-Source\src__session.h (1 shown) ===
+24: static const char MapUrl[]="maps:/car/instrumentcluster?showCompass=no&showETA=yes&showSpeedLimit=user";
+
+=== <LOCAL_USER>\AppData\Local\Temp\gh_crosscheck_now\klusekP_873b434d\SensusCarPlay-Source-873b434d97f7d1029bb061bcd6e9daf0b2cb0034\src\session.h (1 shown) ===
+25: static const char MapUrl[]="maps:/car/instrumentcluster?showCompass=no&showETA=yes&showSpeedLimit=user";
+
+=== <LOCAL_USER>\AppData\Local\Temp\gh_crosscheck_now\klusekP_873b434d\SensusCarPlay-Source-873b434d97f7d1029bb061bcd6e9daf0b2cb0034\tests\phone.py (1 shown) ===
+159: said = [plistlib.loads(x[2]) for x in said]; assert [x['type'] for x in said] == ['showUI', 'forceKeyFrame'] and said[0]['params'] == {'uuid': d[111]['uuid'], 'url': 'maps:/car/instrumentcluster?showC
+
+=== <LOCAL_USER>\AppData\Local\Temp\gh_latest_src\sensus_998f5f5e\SensusCarPlay-Source-998f5f5e4f55ee8b30dffe24239e865cc6000207\src\session.h (1 shown) ===
+25: static const char MapUrl[]="maps:/car/instrumentcluster?showCompass=no&showETA=yes&showSpeedLimit=user";
+
+=== <LOCAL_USER>\AppData\Local\Temp\gh_latest_src\sensus_998f5f5e\SensusCarPlay-Source-998f5f5e4f55ee8b30dffe24239e865cc6000207\tests\phone.py (1 shown) ===
+159: said = [plistlib.loads(x[2]) for x in said]; assert [x['type'] for x in said] == ['showUI', 'forceKeyFrame'] and said[0]['params'] == {'uuid': d[111]['uuid'], 'url': 'maps:/car/instrumentcluster?showC
+
+=== <LOCAL_USER>\AppData\Local\Temp\gh_latest_src\xcertplay_alt_1298fb35\xcertplay-1298fb35e29ee30e7bd849cb0e751b52aa22a13f\shared\src\main\java\com\shilapi\xcertplay\airplay\AirPlayInfoPlist.kt (2 shown) ===
+318: "suggestUI", "changeUIContext" -> {
+320: val offered = if (type == "suggestUI") strings(params["urls"])
+
+=== <LOCAL_USER>\AppData\Local\Temp\gh_latest_src\xcertplay_alt_1298fb35\xcertplay-1298fb35e29ee30e7bd849cb0e751b52aa22a13f\shared\src\test\java\com\shilapi\xcertplay\airplay\AirPlayDisplayControlTest.kt (1 shown) ===
+100: control.receive("suggestUI", mapOf("urls" to listOf("maps:", PHONE_ALT_URLS[2])))

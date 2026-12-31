@@ -1,0 +1,62 @@
+{
+  "tag": "UZ",
+  "version": 41,
+  "sw_version": "UZ",
+  "part": "31667039",
+  "buildver": "v1.0.4-UZ-V41-LUKADEV",
+  "added_vs_uy": [],
+  "removed_vs_uy": [],
+  "modified_vs_uy": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/receiver.cpp",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    748,
+    856
+  ],
+  "main_physical_mm": [
+    134,
+    153
+  ],
+  "main_maxFPS": 50,
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_maxFPS": 30,
+  "cluster_safe_area": [
+    238,
+    34,
+    165,
+    380
+  ],
+  "cluster_url": "maps:/car/instrumentcluster?showSpeedLimit=no&showCompass=no&showETA=yes&maneuverLayout=topAligned",
+  "upstream_base": "klusekP SensusCarPlay (UY/V40 stable baseline) + luka-dev verbatim alt_on_control(suggestUI)/first-IDR showUI + altScreenSuggestUIURLs (zero custom policy)",
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "exe_sha256": {
+    "CarPlayUZ.exe": "dd0a16ac1e53afe814de3d1a410f4bf334f70d945484a391faa651d90602e80d",
+    "CarPlayUZRx.exe": "b590b81d42dd6a652b175242e246b7d7823b8091bd5db278d537ead44c745791"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_UZ_V41修复包\\31667039UZ.vbf",
+  "vbf_size": 375024,
+  "vbf_sha256": "56a956fa63ad4f3438b0e042c382be91f648d722278473da3b7d2b5265f2bdc8",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_UZ_V41修复包\\CarPlay_ULTRA_UZ_V41.zip",
+  "zip_size": 363899,
+  "zip_sha256": "fc106247176aaaf25a3e97c01d3bcabfd1a7cf50e58ae54af5560d20786f0b93",
+  "offline_verified": true,
+  "real_car_verified": false
+}

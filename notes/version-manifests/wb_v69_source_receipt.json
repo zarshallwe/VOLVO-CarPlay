@@ -1,0 +1,28 @@
+{
+  "version": "WB/V69",
+  "identity_roll_from": "WA/V68 (installation failed)",
+  "functional_base": "VK/V52 + media-key recheck only",
+  "core_differences_from_WA": [],
+  "app_changed": [
+    "app.conf",
+    "qml/main.qml"
+  ],
+  "tests": {
+    "vhmap": "PASS",
+    "vhflow": "PASS",
+    "mapback": "PASS",
+    "mapwrong": "PASS",
+    "mapdeaf": "PASS",
+    "keyfix": "PASS",
+    "keyfix_new": "PASS"
+  },
+  "vbf": "<LOCAL_USER>\\Doubao\\chats\\2026-12-30\\new-chat-38\\CarPlayUltra_WB_App\\build\\usb\\CarPlayU_v1.0.4-WB-V69.vbf",
+  "vbf_size": 705955,
+  "vbf_sha256": "171630bcfe2286af6615460563fb53261cdeda3929bd1c2bb37b947f533c1a07",
+  "hashes": {
+    "carplay.c": "6c5b58b7a4f04c962117e6fd51dc74d6abc73f830f4049aacd4dfdb8a683efa7",
+    "map.c": "bad68fb9bf628302a5c058db776bb59c0c51018d0f377128357a5e78203289ea",
+    "inside.c": "ab712a337c274da565920c66be182428254299beef4c20e5883e5e577ab3b438",
+    "inside.h": "2a2943b8146d24661fd7b148bbb2677e5f39eff246b0c6ea0a02480e3117e0df"
+  }
+}

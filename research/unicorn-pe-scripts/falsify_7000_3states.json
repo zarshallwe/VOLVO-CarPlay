@@ -1,0 +1,298 @@
+{
+  "physical_network_note": "PC not connected to vehicle CarPlay USB network; cannot send live TCP packet to car/iPhone from this PC.",
+  "sensuscarplay_source_refs": "src/finder.h:119-123; src/session.h:247 (Version=950.7.1); MAC AA:BB:0C:0D:0E:0F -> 187720337788431",
+  "raw_request_hex": "474554202f6374726c2d696e742f312f636f6e6e65637420485454502f312e310d0a486f73743a203139322e3136382e312e350d0a557365722d4167656e743a20416972506c61792f3935302e372e310d0a416972506c61792d52656365697665722d4465766963652d49443a203138373732303333373738383433310d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+  "raw_request_bytes_len": 148,
+  "target_mac_decimal": 187720337788431,
+  "target_runs": [
+    {
+      "state": "S1_未配对_PIN/未验证门禁开启(ctx_1d0=0, srv_9c=0, gate_9d=1)",
+      "ctx_plus_0x1d0": 0,
+      "srv_plus_0x9c": 0,
+      "global_0x100a2168_obj_plus_0x9d": 1,
+      "raw_request_ascii": "GET /ctrl-int/1/connect HTTP/1.1\r\nHost: 192.168.1.5\r\nUser-Agent: AirPlay/950.7.1\r\nAirPlay-Receiver-Device-ID: 187720337788431\r\nConnection: close\r\n\r\n",
+      "method": "GET",
+      "path": "/ctrl-int/1/connect",
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          1879061536
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c (called just before hardcoded 403 block)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "state": "S2_未配对_会话鉴权标志开启(ctx_1d0=0, srv_9c=1, gate_9d=1)",
+      "ctx_plus_0x1d0": 0,
+      "srv_plus_0x9c": 1,
+      "global_0x100a2168_obj_plus_0x9d": 1,
+      "raw_request_ascii": "GET /ctrl-int/1/connect HTTP/1.1\r\nHost: 192.168.1.5\r\nUser-Agent: AirPlay/950.7.1\r\nAirPlay-Receiver-Device-ID: 187720337788431\r\nConnection: close\r\n\r\n",
+      "method": "GET",
+      "path": "/ctrl-int/1/connect",
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          1879061536
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c (called just before hardcoded 403 block)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "state": "S3_已配对正常CarPlay会话(ctx_1d0=1已验证字节非零, gate_9d=0)",
+      "ctx_plus_0x1d0": 1,
+      "srv_plus_0x9c": 0,
+      "global_0x100a2168_obj_plus_0x9d": 0,
+      "raw_request_ascii": "GET /ctrl-int/1/connect HTTP/1.1\r\nHost: 192.168.1.5\r\nUser-Agent: AirPlay/950.7.1\r\nAirPlay-Receiver-Device-ID: 187720337788431\r\nConnection: close\r\n\r\n",
+      "method": "GET",
+      "path": "/ctrl-int/1/connect",
+      "status_code": 404,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          1879061536
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "state": "S3b_已配对正常会话_备选字段组合(ctx_1d0=0, srv_9c=0, gate_9d=0)",
+      "ctx_plus_0x1d0": 0,
+      "srv_plus_0x9c": 0,
+      "global_0x100a2168_obj_plus_0x9d": 0,
+      "raw_request_ascii": "GET /ctrl-int/1/connect HTTP/1.1\r\nHost: 192.168.1.5\r\nUser-Agent: AirPlay/950.7.1\r\nAirPlay-Receiver-Device-ID: 187720337788431\r\nConnection: close\r\n\r\n",
+      "method": "GET",
+      "path": "/ctrl-int/1/connect",
+      "status_code": 404,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          1879061536
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    }
+  ],
+  "positive_controls_same_states": [
+    {
+      "state": "S1_未配对_PIN/未验证门禁开启(ctx_1d0=0, srv_9c=0, gate_9d=1) | POSCTRL GET /info",
+      "ctx_plus_0x1d0": 0,
+      "srv_plus_0x9c": 0,
+      "global_0x100a2168_obj_plus_0x9d": 1,
+      "raw_request_ascii": "GET /info HTTP/1.1\r\nHost: 192.168.1.5\r\nCSeq: 1\r\n\r\n",
+      "method": "GET",
+      "path": "/info",
+      "status_code": 200,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [
+        "0x10007730"
+      ],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "state": "S2_未配对_会话鉴权标志开启(ctx_1d0=0, srv_9c=1, gate_9d=1) | POSCTRL GET /info",
+      "ctx_plus_0x1d0": 0,
+      "srv_plus_0x9c": 1,
+      "global_0x100a2168_obj_plus_0x9d": 1,
+      "raw_request_ascii": "GET /info HTTP/1.1\r\nHost: 192.168.1.5\r\nCSeq: 1\r\n\r\n",
+      "method": "GET",
+      "path": "/info",
+      "status_code": 403,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Content-Length",
+          "0",
+          1879061536
+        ],
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x10005d4c (called just before hardcoded 403 block)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "state": "S3_已配对正常CarPlay会话(ctx_1d0=1已验证字节非零, gate_9d=0) | POSCTRL GET /info",
+      "ctx_plus_0x1d0": 1,
+      "srv_plus_0x9c": 0,
+      "global_0x100a2168_obj_plus_0x9d": 0,
+      "raw_request_ascii": "GET /info HTTP/1.1\r\nHost: 192.168.1.5\r\nCSeq: 1\r\n\r\n",
+      "method": "GET",
+      "path": "/info",
+      "status_code": 200,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [
+        "0x10007730"
+      ],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    },
+    {
+      "state": "S3b_已配对正常会话_备选字段组合(ctx_1d0=0, srv_9c=0, gate_9d=0) | POSCTRL GET /info",
+      "ctx_plus_0x1d0": 0,
+      "srv_plus_0x9c": 0,
+      "global_0x100a2168_obj_plus_0x9d": 0,
+      "raw_request_ascii": "GET /info HTTP/1.1\r\nHost: 192.168.1.5\r\nCSeq: 1\r\n\r\n",
+      "method": "GET",
+      "path": "/info",
+      "status_code": 200,
+      "status_line_proto": "HTTP/1.1",
+      "headers": [
+        [
+          "Server",
+          "AirTunes/%s",
+          268955016
+        ]
+      ],
+      "route_handlers_hit": [
+        "0x10007730"
+      ],
+      "logs": [],
+      "non_route_calls": [
+        "0x10054228(helper ret=0)",
+        "0x1007d440(helper ret=0)"
+      ],
+      "func_return_r0": 0,
+      "err": null,
+      "heap_canary_bad": []
+    }
+  ],
+  "target_post_S3b": {
+    "state": "S3b_已配对正常会话_备选字段组合(ctx_1d0=0, srv_9c=0, gate_9d=0) | POST variant",
+    "ctx_plus_0x1d0": 0,
+    "srv_plus_0x9c": 0,
+    "global_0x100a2168_obj_plus_0x9d": 0,
+    "raw_request_ascii": "POST /ctrl-int/1/connect HTTP/1.1\r\nHost: 192.168.1.5\r\nUser-Agent: AirPlay/950.7.1\r\nAirPlay-Receiver-Device-ID: 187720337788431\r\nConnection: close\r\n\r\n",
+    "method": "POST",
+    "path": "/ctrl-int/1/connect",
+    "status_code": 404,
+    "status_line_proto": "HTTP/1.1",
+    "headers": [
+      [
+        "Content-Length",
+        "0",
+        1879061536
+      ],
+      [
+        "Server",
+        "AirTunes/%s",
+        268955016
+      ]
+    ],
+    "route_handlers_hit": [],
+    "logs": [],
+    "non_route_calls": [
+      "0x10054228(helper ret=0)",
+      "0x1007d440(helper ret=0)"
+    ],
+    "func_return_r0": 0,
+    "err": null,
+    "heap_canary_bad": []
+  },
+  "literal_strings": {
+    "0x1007f844": null,
+    "0x1007f7fc": null,
+    "0x10081cc4": null
+  }
+}

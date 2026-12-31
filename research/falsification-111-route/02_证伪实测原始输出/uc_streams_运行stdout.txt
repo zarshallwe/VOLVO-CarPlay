@@ -1,0 +1,19 @@
+================ EXPERIMENT 2A: Stream SETUP type dispatch slice 0x10015F04..0x10015FD4 ================
+input type=100 (0x64): final PC=0xdead0000
+    HIT audio_handler_0x1390c(type100/101) (r1=0x64)
+    LOOP_NEXT_STREAM_DONE (reached 0x15FD4 cleanly)
+input type=101 (0x65): final PC=0xdead0000
+    HIT audio_handler_0x1390c(type100/101) (r1=0x65)
+    LOOP_NEXT_STREAM_DONE (reached 0x15FD4 cleanly)
+input type=102 (0x66): final PC=0xdead0000
+    HIT stream102_handler_0x14f74 (r1=0x66)
+    LOOP_NEXT_STREAM_DONE (reached 0x15FD4 cleanly)
+input type=110 (0x6e): final PC=0xdead0000
+    HIT video110_handler_0x13150 (r1=0x0)
+    LOOP_NEXT_STREAM_DONE (reached 0x15FD4 cleanly)
+input type=111 (0x6f): final PC=0xdead0000
+    LOG r3=b'### Unsupported stream type: %d\n' r1=b'' stack_arg0=111 arg1=0
+    LOOP_NEXT_STREAM_DONE (reached 0x15FD4 cleanly)
+input type=113 (0x71): final PC=0xdead0000
+    LOG r3=b'### Unsupported stream type: %d\n' r1=b'' stack_arg0=113 arg1=0
+    LOOP_NEXT_STREAM_DONE (reached 0x15FD4 cleanly)

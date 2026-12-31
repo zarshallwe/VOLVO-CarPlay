@@ -1,0 +1,24 @@
+{
+  "edition": "group",
+  "appname": "carplay vocao",
+  "tag": "US",
+  "version": 34,
+  "build_version": "CarPlayVocao-US-V34",
+  "wired_only": true,
+  "vocao_logo_sha256": "a989f7a87e6ea6c243fb1c91516444c1b3128d62fb277bab8387ec999bc22d33",
+  "jl_icons": [
+    "icon.png",
+    "app_pane.png",
+    "mini.png",
+    "tile.png",
+    "tile_icon.png"
+  ],
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_Vocao_群友版_US_V34\\31667039US.vbf",
+  "vbf_size": 433742,
+  "vbf_sha256": "11809fd9fc2e85cec3866aefb6759d59753102a29b293f7f15859b8ede62689e",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_Vocao_群友版_US_V34\\CarPlay_Vocao_群友版_US_V34.zip",
+  "zip_size": 415683,
+  "zip_sha256": "674bb315566a5fc8170f52a7e76edbf6a2156682fd87ae1763ac000f33b51353",
+  "group_view_sha256": "c865eaf4ed625291617cc91317c816994539e8a9bed105b3d2df34d025ea03e3",
+  "rx_sha256": "b09d15f9213c87b1ec3baae6e8ae24bb0f51e9f64a33b4afc147fa56693cc2b2"
+}

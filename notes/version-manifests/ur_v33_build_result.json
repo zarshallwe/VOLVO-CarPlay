@@ -1,0 +1,14 @@
+{
+  "tag": "UR",
+  "version": 33,
+  "warnings": [
+    "zig: warning: argument unused during compilation: '-nostdinc++' [-Wunused-command-line-argument]",
+    "src/shared.h:73:13: warning: unused function 'touch' [-Wunused-function]",
+    "src/boot.h:7:13: warning: unused function 'clean' [-Wunused-function]",
+    "src/places.h:56:13: warning: unused function 'knocks' [-Wunused-function]"
+  ],
+  "view_sha256": "65b950b45012a830dcc1d6318c2a511837f53daf033fffb02900e0c3b2287f8c",
+  "rx_sha256": "7b28e5ab7e9a53ce3c057fde4ab42c7663a96b7891a60b13199bd19ed3fc9f21",
+  "view_size": 86016,
+  "rx_size": 352256
+}

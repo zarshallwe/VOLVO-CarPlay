@@ -1,0 +1,69 @@
+{
+  "tag": "UX",
+  "version": 39,
+  "sw_version": "UX",
+  "part": "31667039",
+  "buildver": "v1.0.4-UX-V39-FIX",
+  "added_vs_uw": [
+    "src/mapwake.h"
+  ],
+  "removed_vs_uw": [
+    "src/deepdump.h",
+    "src/dump_safe.h",
+    "src/libraries.h",
+    "src/wipe.h"
+  ],
+  "modified_vs_uw": [
+    "app.conf",
+    "preview.py",
+    "qml/main.qml",
+    "src/cpflow.h",
+    "src/decoder.h",
+    "src/finder.h",
+    "src/main.cpp",
+    "src/session.h"
+  ],
+  "main_canvas": [
+    896,
+    1024
+  ],
+  "main_physical_mm": [
+    175,
+    200
+  ],
+  "cluster_canvas": [
+    640,
+    480
+  ],
+  "cluster_physical_mm": [
+    110,
+    83
+  ],
+  "cluster_safe_area": [
+    168,
+    8,
+    304,
+    414
+  ],
+  "cluster_url": "maps:/car/instrumentcluster?showCompass=no&showETA=yes&showSpeedLimit=no&maneuverLayout=topAligned",
+  "wired_only": true,
+  "bt_exe_in_package": false,
+  "forensic_export_removed": true,
+  "total_files_in_vbf": 21,
+  "app_files_in_vbf": 18,
+  "audio_and_plane_byte_identical_to_uw": true,
+  "cpflow_mapwake_unit_checks": 6415,
+  "asan_ubsan_pass": true,
+  "exe_sha256": {
+    "CarPlayUX.exe": "f97fda1df0707bce5f2cbc247bee7161ce01bf67b36acb7bb27f9e9eda4c2079",
+    "CarPlayUXRx.exe": "0b5fa86ee9f9f292c68dcb57c305c4c38ae94d28311aa86ae2f2b41cfe4d9660"
+  },
+  "vbf_path": "<LOCAL_USER>\\Desktop\\CarPlay_UX_V39修复包\\31667039UX.vbf",
+  "vbf_size": 376303,
+  "vbf_sha256": "a5992cf70c57e91049cb913754e90dfef96cf1b7845ea09bdc3525795b35bea5",
+  "zip_path": "<LOCAL_USER>\\Desktop\\CarPlay_UX_V39修复包\\CarPlay_ULTRA_UX_V39.zip",
+  "zip_size": 359914,
+  "zip_sha256": "45f331f018d66849819e620c68a11fc84ad3d29129f1949f34e3796c1a1b588e",
+  "offline_verified": true,
+  "real_car_verified": false
+}

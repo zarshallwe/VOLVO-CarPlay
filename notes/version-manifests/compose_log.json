@@ -1,0 +1,30 @@
+{
+  "line_clusters": [
+    [
+      36,
+      234
+    ]
+  ],
+  "card_box": [
+    170,
+    170,
+    472,
+    174
+  ],
+  "card_box_xy": [
+    170,
+    472,
+    174
+  ],
+  "eta": [
+    147,
+    490,
+    369,
+    413,
+    369,
+    413
+  ],
+  "strip_both_lines_width": 392,
+  "strip_line1_only_width": 392,
+  "strip_b1_height": 209
+}
