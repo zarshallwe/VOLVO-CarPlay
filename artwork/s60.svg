@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="106" viewBox="0 0 880 166">
+  <defs>
+    <linearGradient id="roof" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#c8c8c8"/><stop offset=".8" stop-color="#d1d1d1"/><stop offset="1" stop-color="#555"/>
+    </linearGradient>
+    <linearGradient id="shoulder">
+      <stop stop-color="#606060" stop-opacity="0"/><stop offset=".3" stop-color="#bfc0c1"/>
+      <stop offset=".61" stop-color="#e5e5e5"/><stop offset="1" stop-color="#606060" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#roof)" d="M25 100 L22 93 L97 84 Q106 83 116 78 C209 32 252 16 339 15 C481 14 514 27 614 86 Q623 92 635 94 C776 98 848 109 858 130 Q861 136 859 153 Q858 135 855 132 C845 113 771 102 634 98 Q621 97 612 91 C510 31 476 19 339 20 C253 21 211 36 118 82 Q108 87 99 88 L27 95 L28 100 Z"/>
+  <path fill="url(#shoulder)" d="M132 102 Q302 100 487 105 Q351 107 132 102 Z M353 130 Q569 119 756 126 Q593 125 353 130 Z"/>
+</svg>

@@ -43,7 +43,7 @@
   1. `ihu/vbf.py` 的 `check()` 校验 VBF 头部、偏移、大小与每段校验和；
   2. 从 VBF 解出的每一个 App 文件与 `app/build/pkg` 里的对应文件**逐字节 100% 相等**；
   3. 包内 `licenses/` 确认含 `GPL-2.0.txt`、`carplay-core.txt`、`openihu.txt`、FFmpeg LGPL 文本和 `NOTICE.txt`。
-- **二进制隐私扫描**：对最终 VBF 原始字节与内部 `VoCaoCarplayWH.exe`（880,640 字节）做子串扫描，`jasonliu`、`C:\Users`、`C:/Users` 均为 **0 命中**。
+- **二进制隐私扫描**：对最终 VBF 原始字节与内部 `VoCaoCarplayWH.exe`（880,640 字节）做子串扫描，原开发机用户名、`C:\Users`、`C:/Users` 均为 **0 命中**。
 - **可复现性说明（真实发现）**：在源码前部仅增删注释后，由于 C 日志宏 `__LINE__` 把行号编进机器码，VBF 字节数可能变化（实测曾差 4 字节）。因此**正式 Release 上传的 VBF 一律取自发布前最后一次干净源码构建**，并以该文件实测 SHA256 写入 `SHA256SUMS.txt` 与 Release 说明。
 
 ### 2.3 上游 `example/` 构建与专项测试（本机隔离副本实测）

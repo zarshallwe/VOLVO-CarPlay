@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Offline repository red-line checks: version sync, group brand, privacy and forbidden binaries.
+"""Offline repository red-line checks: version sync, custom brand, privacy and forbidden binaries.
 
 Run: python tools/verify_repo.py
 """
@@ -64,21 +64,26 @@ def main():
     qml = open(os.path.join(ROOT, "app", "qml", "main.qml"), encoding="utf-8").read()
     m = re.fullmatch(r"(.+)-([A-Z]{2})-V(\d+)", conf.get("VersionName", ""))
     if not m:
-        errs.append("app.conf VersionName malformed")
+        sys.exit("app.conf VersionName malformed")
     else:
         _, suffix, num = m.groups()
         if f'property string appVersion: "{suffix}-V{num}"' not in qml:
             errs.append("QML appVersion does not match app.conf VersionName")
         if f'text: "{suffix} · V{num}"' not in qml:
             errs.append("QML verText.text does not match app.conf VersionName")
-        if conf.get("ViewProcess") != f"VoCaoCarplay{suffix}.exe":
+        if conf.get("ViewProcess") != f"VolvoCarPlay{suffix}.exe":
             errs.append("ViewProcess exe name does not match VersionName suffix")
-    if conf.get("ApplicationName") != "VoCao Carplay":
-        errs.append('app.conf ApplicationName must be exactly "VoCao Carplay"')
+    if conf.get("ApplicationName") != "VOLVO CarPlay":
+        errs.append('app.conf ApplicationName must be exactly "VOLVO CarPlay"')
     if conf.get("PartNumber", "") != f"31667039{suffix}":
         errs.append(f'app.conf PartNumber must be 31667039{suffix} (match current suffix), got {conf.get("PartNumber")}')
-    if not os.path.isfile(os.path.join(ROOT, "app", "icon.png")) or not os.path.isfile(os.path.join(ROOT, "app", "qml", "vocao_logo.png")):
-        errs.append("missing group icon.png or vocao_logo.png")
+    if conf.get("Version") != num:
+        errs.append("Version and VersionName disagree")
+    if conf.get("PackageID") != "0x000000B9":
+        errs.append("unexpected package ID")
+    for asset in ("icon.png", "qml/s60.png", "qml/lamps.png"):
+        if not os.path.isfile(os.path.join(ROOT, "app", asset)):
+            errs.append("missing asset: " + asset)
 
     # 4) Required license/notice files
     for rel in ("LICENSE", "NOTICE.txt", "app/NOTICE.txt", "ihu/openihu/LICENSE", "third_party/ffmpeg/COPYING.LGPLv2.1", "AGENTS.md"):
@@ -90,7 +95,7 @@ def main():
         for e in errs:
             print("  -", e)
         sys.exit(1)
-    print("verify_repo OK: version sync, group brand, no proprietary binaries, no local user paths or token patterns.")
+    print("verify_repo OK: version sync, custom brand, no proprietary binaries, no local user paths or token patterns.")
 
 
 if __name__ == "__main__":

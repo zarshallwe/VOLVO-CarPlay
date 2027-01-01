@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="106" viewBox="0 0 880 166">
+  <defs>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="rear" d="M22 104 L86 103 L34 106 L29 139 L17 143"/>
+    <path id="front" d="M789 124 L802 125 L808 132 L851 136 L851 139 L809 139 L812 148 L802 148 L797 132 Z"/>
+  </defs>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#rear" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#rear" stroke="#ff0018" stroke-width="10" filter="url(#glow)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#rear" stroke="#ff1028" stroke-width="5"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#rear" stroke="#ffd6d6" stroke-width="1.6"/>
+  </g>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink" fill="white">
+    <use xlink:href="#front" stroke="white" stroke-width="3" opacity=".62" filter="url(#glow)"/>
+    <use xlink:href="#front"/>
+  </g>
+</svg>

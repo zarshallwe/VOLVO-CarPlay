@@ -35,3 +35,8 @@ Credit to sls13n for Sensus Qt interface research (MIT).
 OpenIHU also showed that CarPlay can fill a Sensus screen, and what size in millimetres it needs.
 
 No vehicle software, CarPlay implementation or Qt libraries are included.
+
+VOLVO CarPlay | Unofficial personal customization of VoCao Carplay WH-V75
+Based on https://github.com/317241647/VoCao-Carplay/tree/v1.0.4-WH-V75-group
+Changed 2027-01-01: application name, launcher artwork, S60 startup page and map gesture.
+Not affiliated with Volvo Cars or Apple. Distributed with source under the upstream license terms.
