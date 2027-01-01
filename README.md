@@ -41,3 +41,33 @@ python ihu/vbf.py info app/build/usb/VolvoCarPlay_v1.0.4-WN-V80.vbf
 - 实际打包的 QML 在 Qt 6 桌面环境测试了动画、点击、长按、取消、全屏与半屏布局、白色文字、状态恢复和进入投屏后的输入交接。车机使用 Qt 5.1，字体及动画速度可能不同。
 - 从两份 VBF 解出的 WinCE ARM 程序分别在上游 Unicorn 模拟环境做了启动、地图开关标记、点击进入与 Home 返回检查。测试替身无法验证实车双屏画面、音频或倒车功能。
 - 上游通用测试使用 example/。test_page.py 通过。test_unit.py 和 test_speed.py 有失败项，包括 60 FPS 断言与 WH 的 45 FPS 配置不符，以及仪表模拟器报错。两套测试在未修改 WH 与本版的输出经去除源码目录差异后完全相同。没有改动通用测试或性能阈值。详见[上游测试说明](docs/testing-and-verification.md)。
+
+## 同步 VoCao 上游
+
+`origin` 指向自己的 VOLVO-CarPlay 仓库，`upstream` 指向原作者。另一个工作目录首次克隆后，先运行一次 `git remote add upstream https://github.com/317241647/VoCao-Carplay.git`。本地已有 upstream 时跳过这一步。
+
+在工作区干净时先查看更新，再把选定的改动合并到 dev。
+
+```bash
+git fetch upstream main
+git switch dev
+git pull --ff-only origin dev
+git log --oneline HEAD..upstream/main
+git diff --stat HEAD...upstream/main
+git merge upstream/main
+```
+
+遇到冲突时检查 `app/app.conf`、`app/qml/main.qml` 和 `tools/`，保留定制名称、启动页与版本同步规则。用 `git status` 查看冲突，解决后用 `git add` 标记对应文件，再执行 `git merge --continue`。需要取消本次未完成的合并时用 `git merge --abort`。
+
+新安装包要使用车机未安装过的更高版本。按上面的构建步骤更新版本，检查源码和启动页后提交版本变更，执行 `git push origin dev`。验证通过后执行以下命令更新 main。
+
+```bash
+git switch main
+git pull --ff-only origin main
+git merge --ff-only dev
+git push origin main
+```
+
+## 自动构建
+
+推送 main、dev 或在 [GitHub Actions](https://github.com/zarshallwe/VOLVO-CarPlay/actions/workflows/build-vbf.yml) 手动启动工作流，可生成 VBF 和对应的 SHA256SUMS.txt。构建成功后在运行页面的 Artifacts 区下载，保留 14 天。每次构建使用源码中已有的版本号。工作流不会自动合并上游、递增版本或发布 Release。
