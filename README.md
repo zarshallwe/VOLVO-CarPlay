@@ -1,6 +1,6 @@
 # VOLVO CarPlay
 
-沃尔沃 Sensus IHU 3.2 的个人有线 CarPlay 定制版。基于 [VoCao Carplay XL · V90](https://github.com/317241647/VoCao-Carplay/tree/v1.0.4-XL-V90-group)，上游提交 `57c2f0f`。当前构建为 **XM · V91 测试版**。保留 `183d9d4` 的 VOLVO CarPlay 界面、S60 轮廓、车灯动画及长按地图开关。
+沃尔沃 Sensus IHU 3.2 的个人有线 CarPlay 定制版。基于 [VoCao Carplay XL · V90](https://github.com/317241647/VoCao-Carplay/tree/v1.0.4-XL-V90-group)，上游提交 `57c2f0f`。当前稳定版 [XM · V91](https://github.com/zarshallwe/VOLVO-CarPlay/releases/tag/v1.0.4-XM-V91) 已通过车主实车验证。保留 `183d9d4` 的 VOLVO CarPlay 界面、S60 轮廓、车灯动画及长按地图开关。
 
 这是非官方软件，实车验证状态以 main 的验证记录为准。安装可能造成显示异常、重启或车机损坏。其他 IHU、固件和应用组合的兼容性未知。上游的实车结果仅适用于上游。请保留许可证和原作者署名，详见 [NOTICE](app/NOTICE.txt)、[上游项目说明](README.upstream.md) 和 [许可证](LICENSE)。
 
@@ -109,7 +109,13 @@ git logmain dev
 git push --atomic --no-follow-tags --force-with-lease="refs/heads/dev:$old_dev" origin main dev
 ```
 
-用 `git log --first-parent main --grep='^Vehicle-Verified: '` 查看验证记录。GitHub Release 另行发布。
+用 `git log --first-parent main --grep='^Vehicle-Verified: '` 查看验证记录。
+
+## 正式发布与清理
+
+车主确认实车通过后，Codex 按 [AGENTS.md](AGENTS.md#实车通过后自动发布与清理) 在同步分支后自动为已验证的 main 提交打标签并发布 [GitHub Release](https://github.com/zarshallwe/VOLVO-CarPlay/releases/latest)。发布内容包括稳定版、恢复包、安装说明、对应源码和 SHA256 校验清单。
+
+正式附件下载回读并核验通过后，Codex 清理构建缓存和重复归档，仓库同级的 `delivery/` 只保留最新稳定版及对应恢复包两个 VBF。发布或校验失败时保留本地交付文件。单独运行 `tools/record_verification.py` 只处理本地 Git 记录。
 
 ## 自动构建
 
