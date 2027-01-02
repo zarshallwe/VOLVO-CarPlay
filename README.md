@@ -49,31 +49,67 @@ VBF1 的核心与窗口源码同上游 XL。基于同一工具链跑上游和 VB
 
 ## 同步 VoCao 上游
 
-个人仓库使用 `origin`，原作者仓库使用 `upstream`。首次克隆后可执行 `git remote add upstream https://github.com/317241647/VoCao-Carplay.git`。在干净的工作区操作。
+`origin` 指向个人仓库，`upstream` 指向原作者仓库。新克隆的仓库需要单独配置远端和本地别名。已有同名远端时先用 `git remote -v` 核对。
+
+```bash
+git remote add upstream https://github.com/317241647/VoCao-Carplay.git
+git config --local alias.logmain 'log --first-parent --oneline --decorate'
+git logmain origin/dev
+```
+
+`git logmain` 默认显示当前分支的第一父提交。上游每次合并显示一条记录。要查看原作者的全部提交和分叉，用 `git log --graph --oneline dev`。GitHub 默认列表也可能显示原作提交。
+
+在工作区干净时更新 dev，审阅还未合入的上游提交和改动。
 
 ```bash
 git fetch origin
 git switch dev
 git merge --ff-only origin/dev
 git fetch upstream
-base=$(git log -1 --format='%(trailers:key=Upstream-Commit,valueonly)' --grep='^Upstream-Commit: ' dev)
-if [ -z "$base" ]; then base=$(git rev-list --max-parents=0 dev); fi
-git merge-base --is-ancestor "$base" upstream/main && git log --reverse --oneline "$base"..upstream/main
+git log --oneline dev..upstream/main
+git diff --stat dev...upstream/main
 ```
 
-确认基准有效后，按时间顺序审阅并用 `git cherry-pick` 重放新增的原作者提交。保留 VOLVO CarPlay 的定制内容。为每个重放提交执行 `git commit --amend --no-edit --trailer "Upstream-Commit: $original"`，其中 `original` 是该条上游提交的完整哈希。上游历史分叉或有合并提交时，先人工核对差异再处理。重放后新提交的父节点不同，用该记录定位原作。
+若没有新提交，无需合并。确认上游历史正常且需要同步时，从 dev 执行以下命令。
+
+```bash
+git merge --no-ff --no-commit upstream/main
+```
+
+解决冲突时保留 S60 启动页、图标、交互和版本同步规则。检查暂存差异并完成构建测试后，执行 `git commit`，在标题中注明上游版本和主要变更。用 `git show -s --format='%P' HEAD` 检查两个父提交，确认合并前的 dev 在前、上游原始提交在后，然后 `git push origin dev`。取消未完成的合并可用 `git merge --abort`。
+
+XL · V90 的原始提交 `57c2f0f` 已在迁移时接入历史，旧的 `Upstream-Commit` 仅用于追溯。此后 Git 直接根据祖先关系识别增量。不要在日常同步中使用忽略上游文件的 `-s ours` 策略。
 
 ## 记录实车验证
 
-平时在 dev 保留开发过程。车主明确确认某个交付版本实车通过后，Codex 按 [流程约定](AGENTS.md) 核对版本和提交、整理历史并同步两个分支。每批连续的个人改动压缩为一个提交，原作者的更新独立保留。main 只包含已经确认的版本，之后的待测改动仍在 dev。
-
-本地工具默认预览。确认测试的是对应源码后，追加 `--apply` 更新两个本地引用。执行前先核对并保存远端两个旧哈希，用于推送时的并发保护。
+车主明确确认后，Codex 按 [流程约定](AGENTS.md) 自动整理并同步。先检查 `git logmain dev`，用实际测试的第一父链提交的完整哈希作为 `tested`，对应 app.conf 的 VersionName 作为 `version`，个人改动摘要作为 `summary`。每个合并节点会保留原作者一侧的提交，只有已验证范围内连续的个人提交会被压缩。main 只快进，后续未验证工作仍在 dev。
 
 ```bash
+git fetch origin
+old_main=$(git rev-parse origin/main)
+old_dev=$(git rev-parse origin/dev)
+git rev-list --left-right --count main...origin/main
+git rev-list --left-right --count dev...origin/dev
 python tools/record_verification.py "$tested" "$version" --title "$summary"
 ```
 
-`tested` 为实际测试的提交，`version` 为该版本 app.conf 中的 VersionName，`summary` 为本批个人改动的摘要。工具在 Git 公共目录的 `verification-backups/` 下保存备份。用 `git log main --grep='^Vehicle-Verified: '` 查看验证记录。GitHub Release 另行发布。
+上面的脚本命令仅预览。先核对本地与远端同步、版本及预览结果，再执行下列操作。备份保存在 Git 公共目录的 `verification-backups/` 中。
+
+```bash
+python tools/record_verification.py "$tested" "$version" --title "$summary" --apply
+git diff --exit-code "$tested" main
+git diff --exit-code "$old_dev" dev
+git merge-base --is-ancestor "$old_main" main
+git logmain dev
+```
+
+确认检查通过且合并关系完整后，原子推送两条分支。保留操作前的 `old_dev`，远端有新提交时不要覆盖。
+
+```bash
+git push --atomic --no-follow-tags --force-with-lease="refs/heads/dev:$old_dev" origin main dev
+```
+
+用 `git log --first-parent main --grep='^Vehicle-Verified: '` 查看验证记录。GitHub Release 另行发布。
 
 ## 自动构建
 

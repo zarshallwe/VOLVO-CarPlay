@@ -16,10 +16,13 @@ def require(condition, why):
         raise SystemExit(why)
 
 
-def commit(parent, source, message):
+def commit(parent, source, message, side_parents):
     author, email, date = git("show", "-s", "--format=%an%x00%ae%x00%aI", source).split("\0")
     env = dict(os.environ, GIT_AUTHOR_NAME=author, GIT_AUTHOR_EMAIL=email, GIT_AUTHOR_DATE=date)
-    return git("commit-tree", source + "^{tree}", "-p", parent, data=message + "\n", env=env)
+    # Only the first parent can change. Reuse the exact upstream IDs, including
+    # for a merge after the tested snapshot. Never replay the side branch.
+    parents = [arg for sha in (parent, *side_parents) for arg in ("-p", sha)]
+    return git("commit-tree", source + "^{tree}", *parents, data=message + "\n", env=env)
 
 
 def main():
@@ -38,24 +41,27 @@ def main():
     stable = git("rev-parse", "refs/heads/main")
     dev = git("rev-parse", "refs/heads/dev")
     tested = git("rev-parse", "--verify", "--end-of-options", args.tested + "^{commit}")
-    chain = git("rev-list", "--reverse", "--parents", stable + ".." + dev).splitlines()
+    chain = git("log", "--first-parent", "--reverse", "--format=%H %P", stable + ".." + dev).splitlines()
     previous = stable
-    commits = []
+    parents = {}
     for line in chain:
-        sha, *parents = line.split()
-        require(parents == [previous], "Expected a linear dev branch extending main.")
-        commits.append(sha)
+        sha, *ids = line.split()
+        require(ids and ids[0] == previous, "main must be on the first-parent history of dev.")
+        parents[sha] = ids
         previous = sha
-    require(tested in commits, "The tested commit must be on dev after main.")
+    commits = list(parents)
+    require(tested in parents, "Select a dev first-parent commit after main.")
     config = git("show", tested + ":app/app.conf")
     version = re.search(r"(?m)^VersionName\s*=\s*(\S+)\s*$", config)
     require(version and version[1] == args.version, "VersionName does not match the tested commit.")
 
-    # Upstream snapshots stay separate. Never include later work in the verified tree.
+    # Never squash across a merge. Also preserve the pre-migration XL snapshot
+    # if it is still awaiting owner verification.
     groups = []
     for sha in commits:
         body = git("show", "-s", "--format=%B", sha)
-        upstream = bool(re.search(r"(?m)^Upstream-Commit: [0-9a-f]{40}$", body))
+        legacy = re.search(r"(?m)^Upstream-Commit: [0-9a-f]{40}$", body)
+        upstream = len(parents[sha]) > 1 or legacy is not None
         if groups and not upstream and not groups[-1][2]:
             groups.pop()
         groups.append((sha, body, upstream))
@@ -67,13 +73,13 @@ def main():
             if args.title and not upstream:
                 body = args.title
             body += f"\n\n车主确认 {args.version} 实车验证通过。\n\nVehicle-Verified: {args.version}\nTested-Commit: {tested}"
-        if sha != tested and git("rev-parse", sha + "^") == parent:
+        if sha != tested and parents[sha][0] == parent:
             parent = sha
         else:
-            parent = commit(parent, sha, body)
+            parent = commit(parent, sha, body, parents[sha][1:])
     new_main = parent
     for sha in commits[commits.index(tested) + 1:]:
-        parent = commit(parent, sha, git("show", "-s", "--format=%B", sha))
+        parent = commit(parent, sha, git("show", "-s", "--format=%B", sha), parents[sha][1:])
     for name, orig, new in (("main", tested, new_main), ("dev", dev, parent)):
         require(git("rev-parse", orig + "^{tree}") == git("rev-parse", new + "^{tree}"), "Tree mismatch")
         print(name, new, git("show", "-s", "--format=%s", new))

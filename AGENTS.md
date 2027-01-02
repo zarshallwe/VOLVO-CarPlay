@@ -1,16 +1,15 @@
 # For contributors and coding agents
 
-## VOLVO CarPlay 线性历史和实车验证
+## VOLVO CarPlay 分支、上游合并与实车验证
 
 `origin` 是车主的 `zarshallwe/VOLVO-CarPlay`，`upstream` 是原作者的 `317241647/VoCao-Carplay`。开始前核对分支、远端和工作区，保留用户未提交的改动。
 
-- **开发与测试**在 `dev` 上进行。允许多个开发提交，禁止用合并提交串接正常开发。测试包应注明源码提交、件号、版本和验证范围。`main` 仅推进到车主确认实车通过的快照。
-- **同步上游**先 `git fetch upstream`。以最近的 `Upstream-Commit` 记录为基准，核对新增的原作提交，按顺序将增量重放到 `dev`。保留原作者、原主题、原始日期和定制界面，每个原作提交在提交信息末尾单独写一行 `Upstream-Commit: <原作完整哈希>`。已同步的上游提交不得重复引入。详见 [README](README.md#同步-vocao-上游)。
-- **车主明确确认实车验证通过时自动执行**。根据交付记录核对版本与实际测试的提交。有多个候选且无法区分时先确认。核对本地和远端分支，使用 `python tools/record_verification.py <测试提交> <VersionName> --title "<功能摘要>" --apply`。脚本备份旧引用，按上游提交划分批次，将每批连续个人修改和验证记录压成一个提交，把 `main` 推进到已验证的树，并逐个保留之后未验证的 `dev` 快照。只验证上游更新时保留该上游提交的独立位置。无需再为记录验证结果增加提交。
-- **同步两分支**。执行前记录并核对 `origin/main` 和 `origin/dev` 的完整哈希。验证后比对两条分支的文件树，使用 `git push --atomic --no-follow-tags`，对 `dev` 使用绑定旧远端哈希的 `--force-with-lease=refs/heads/dev:<旧哈希>`，同时推送 `main` 和 `dev`。正常情况下 `main` 只快进。遇到远端新提交先核对，禁止无条件强推。
-- **正式发布**需要车主另行要求。只为已验证的快照建标签和 GitHub Release，附 VBF 与 SHA256。保留既有标签的原始指向。
-
-推送 `dev` 或 `main` 都会触发 GitHub Actions 离线构建。构建成功不代表实车验证。历史标签 `v1.0.4-WN-V80` 保留整理前的构建提交。
+- **开发与测试**在 `dev` 上进行，个人修改直接提交，可以分多次提交，合并节点留给上游同步。交付测试包时注明源码提交、件号、版本和验证范围。`main` 只快进到车主明确确认实车通过的快照。不得改写 main 的历史或移动既有标签。
+- **查看历史**用 `git logmain dev` 或 `git log --first-parent --oneline --decorate dev`。第一父提交展示本项目的演进，完整历史保留原作者分支。克隆后的别名设置见 [README](README.md#同步-vocao-上游)。
+- **同步上游**先 `git fetch upstream`，在 `dev` 审阅 `git log --oneline dev..upstream/main` 和 `git diff --stat dev...upstream/main`。无新增提交就停止同步。有新增时从 `dev` 执行 `git merge --no-ff --no-commit upstream/main`。解决冲突、保留定制界面和版本规则，测试并提交，合并标题注明上游版本和主要变更。核对第一父提交是合并前的 dev，第二父提交是审阅过的原作哈希。禁止对上游使用 squash、rebase 或逐条 cherry-pick。不要重复使用迁移时的 `-s ours`，它会忽略上游文件变更。上游历史被改写时先核实差异。
+- **实车验证通过后自动处理**。车主明确确认后，根据交付记录核对测试版本和当前 dev 第一父链上的对应提交。若有多个候选无法区分则先确认。核对远端并记录两个旧哈希，执行 `python tools/record_verification.py <测试提交> <VersionName> --title "<功能摘要>" --apply`。脚本备份分支，在已验证范围内按合并节点分隔，压缩连续的个人提交，保留原作者提交及合并关系，把验证记录写入对应提交。后续未验证改动留在 dev。脚本本身只更新本地引用。
+- **同步个人仓库**。核对 main 的文件树与实测快照一致、dev 最终文件树不变、原作提交仍为 dev 祖先。普通开发和上游合并正常推送 dev。实车验证后按 [README](README.md#记录实车验证) 原子推送 main 和 dev，仅在整理待测历史需要时对 dev 使用绑定操作前远端哈希的 `--force-with-lease`。远端有新提交时停止并核对，禁止无条件强推。
+- **正式发布**需车主另行要求。仅为已验证的版本建标签并发布 GitHub Release，附 VBF 和 SHA256。推送 dev 或 main 会触发 GitHub Actions，构建成功只代表离线检查通过。历史标签 `v1.0.4-WN-V80` 保留整理前的构建提交。
 
 **Performance and correctness cannot be compromised.** Not for a feature, a deadline or shorter code, and not one for the other. A change that cannot
 have both does not go in.
