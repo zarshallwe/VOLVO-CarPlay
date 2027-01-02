@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the group-edition VBF and verify it by unpacking/checking it in memory.
+"""Build the VOLVO CarPlay VBF and verify it by unpacking/checking it in memory.
 
 Why this script exists (real trap from this project):
 Sensus skips a VBF when its `sw_part_number` (8 digits + two letters) has already been installed on the car.
-Changing ONLY the filename or ONLY the zip name leaves `app.conf` and the QML corner label stale, so the car both
+Changing ONLY the filename or ONLY the zip name leaves `app.conf` and the QML version line stale, so the car both
 skips the package or shows the wrong version on screen. This script keeps all version strings in sync, runs
 `build.py --app app usb <XX> 31667039`, then checks every byte of the produced VBF against the built package.
 
@@ -87,7 +87,7 @@ def main():
             sys.exit("suffix must be two uppercase letters A-Z")
         version_name = f"{base_ver}-{suffix}-V{num}"
         short_tag = f"{suffix}-V{num}"
-        process = f"VoCaoCarplay{suffix}.exe"
+        process = f"VolvoCarPlay{suffix}.exe"
         # Also handle Ver25->Ver26 style store ApplicationVersion if present in Version (integer in this app)
         write_conf(conf_path, conf_txt, {
             "ViewProcess": process,
@@ -96,7 +96,7 @@ def main():
             "PartNumber": args.part + suffix,
         })
         qml_txt2, n1 = re.subn(r'(property string appVersion:\s*")[^"]*(")', rf"\g<1>{short_tag}\g<2>", qml_txt)
-        # Replace only the verText block's text string (the corner label element, not other labels)
+        # Replace only the verText block's text string (the version label element, not other labels)
         ver_re = re.compile(r'(id:\s*verText[\s\S]{0,300}?text:\s*")[^"]*(")')
         qml_txt2, n2 = ver_re.subn(rf"\g<1>{suffix} · V{num}\g<2>", qml_txt2, count=1)
         assert n1 == 1 and n2 == 1, "QML version fields could not be updated"
@@ -117,9 +117,11 @@ def main():
         errs.append(f'QML missing {expected_qml_app}')
     if expected_qml_ver not in qml_now:
         errs.append(f'QML missing {expected_qml_ver}')
-    if conf["ApplicationName"] != "VoCao Carplay":
-        errs.append(f'ApplicationName must be "VoCao Carplay", got {conf["ApplicationName"]!r}')
-    if conf["ViewProcess"] != f"VoCaoCarplay{suffix}.exe":
+    if conf["Version"] != num or conf["PackageID"] != "0x000000B9":
+        errs.append("unexpected ApplicationVersion or PackageID")
+    if conf["ApplicationName"] != "VOLVO CarPlay":
+        errs.append(f'ApplicationName must be "VOLVO CarPlay", got {conf["ApplicationName"]!r}')
+    if conf["ViewProcess"] != f"VolvoCarPlay{suffix}.exe":
         errs.append(f'ViewProcess {conf["ViewProcess"]} does not match suffix {suffix}')
     if conf["PartNumber"] != args.part + suffix:
         errs.append(f'app.conf PartNumber must equal {args.part}{suffix}, got {conf["PartNumber"]}')
@@ -134,6 +136,10 @@ def main():
     if len(vbf_files) != 1:
         sys.exit(f"expected exactly one VBF in {usb_dir}, found {vbf_files}")
     vbf_path = vbf_files[0]
+    # The upstream packaging tool truncates the filename to eight characters.
+    target = os.path.join(usb_dir, f'VolvoCarPlay_v{conf["VersionName"]}.vbf')
+    os.replace(vbf_path, target)
+    vbf_path = target
     data = open(vbf_path, "rb").read()
     vbf_mod = load_vbf_module()
     hdr, fields, modules, payload = vbf_mod.check(data)  # verifies header, offsets, sizes, checksums

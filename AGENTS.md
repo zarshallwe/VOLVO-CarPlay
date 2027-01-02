@@ -1,5 +1,17 @@
 # For contributors and coding agents
 
+## VOLVO CarPlay 线性历史和实车验证
+
+`origin` 是车主的 `zarshallwe/VOLVO-CarPlay`，`upstream` 是原作者的 `317241647/VoCao-Carplay`。开始前核对分支、远端和工作区，保留用户未提交的改动。
+
+- **开发与测试**在 `dev` 上进行。允许多个开发提交，禁止用合并提交串接正常开发。测试包应注明源码提交、件号、版本和验证范围。`main` 仅推进到车主确认实车通过的快照。
+- **同步上游**先 `git fetch upstream`。以最近的 `Upstream-Commit` 记录为基准，核对新增的原作提交，按顺序将增量重放到 `dev`。保留原作者、原主题、原始日期和定制界面，每个原作提交在提交信息末尾单独写一行 `Upstream-Commit: <原作完整哈希>`。已同步的上游提交不得重复引入。详见 [README](README.md#同步-vocao-上游)。
+- **车主明确确认实车验证通过时自动执行**。根据交付记录核对版本与实际测试的提交。有多个候选且无法区分时先确认。核对本地和远端分支，使用 `python tools/record_verification.py <测试提交> <VersionName> --title "<功能摘要>" --apply`。脚本备份旧引用，按上游提交划分批次，将每批连续个人修改和验证记录压成一个提交，把 `main` 推进到已验证的树，并逐个保留之后未验证的 `dev` 快照。只验证上游更新时保留该上游提交的独立位置。无需再为记录验证结果增加提交。
+- **同步两分支**。执行前记录并核对 `origin/main` 和 `origin/dev` 的完整哈希。验证后比对两条分支的文件树，使用 `git push --atomic --no-follow-tags`，对 `dev` 使用绑定旧远端哈希的 `--force-with-lease=refs/heads/dev:<旧哈希>`，同时推送 `main` 和 `dev`。正常情况下 `main` 只快进。遇到远端新提交先核对，禁止无条件强推。
+- **正式发布**需要车主另行要求。只为已验证的快照建标签和 GitHub Release，附 VBF 与 SHA256。保留既有标签的原始指向。
+
+推送 `dev` 或 `main` 都会触发 GitHub Actions 离线构建。构建成功不代表实车验证。历史标签 `v1.0.4-WN-V80` 保留整理前的构建提交。
+
 **Performance and correctness cannot be compromised.** Not for a feature, a deadline or shorter code, and not one for the other. A change that cannot
 have both does not go in.
 
@@ -25,17 +37,19 @@ down the head unit. Wasted work shows as stutter.
 
 ## Before you push
 
-`python build.py`, `python tests/test_speed.py`, and the stories in `tests/test_unit.py` that belong to your change. GitHub runs all of them. One
-change for each commit; its message says what was wrong, how it was shown, and what has not been tried.
+Run `python build.py`, `python tests/test_speed.py`, and the stories in `tests/test_unit.py` that belong to your change.
+The [VBF workflow](.github/workflows/build-vbf.yml) checks the custom app, reads back the package and tests the startup page.
+Keep one change per commit. Describe the reason, evidence and remaining test gaps in the commit message.
 
-## VoCao Carplay (group-edition fork) rules
+## VOLVO CarPlay fork rules
 
-- **Group edition source lives in `app/`.** Brand strings: application name `VoCao Carplay`, store icon JL (`app/icon.png`), logo `VoCao`
-  (`app/qml/vocao_logo.png`). Do not copy Volvo badges from the private CarPlay Ultra edition into `app/`.
+- **Custom app source lives in `app/`.** Preserve the `VOLVO CarPlay` name, launcher icon (`app/icon.png`), S60 artwork
+  (`app/qml/s60.png`, `app/qml/lamps.png`) and long-press map switch when syncing upstream.
+  Do not copy Volvo badges from the private CarPlay Ultra edition into `app/`.
 - **Two-letter `sw_version` and in-code version strings move together.** Sensus skips a VBF whose `part + sw_version` it already installed.
   Update `app/app.conf` (`Version`, `VersionName`, `ViewProcess`), `app/qml/main.qml` (`appVersion`, `verText.text`) and the two-letter build
   suffix together. Prefer `python tools/build_group.py --suffix XX` (and `--num N` when incrementing). `python tools/verify_repo.py` checks consistency.
-- **Baseline compatibility of `main`:** verified on DiPO.exe `4971FD1F` (IHU 3.2). `0F5D5C05` has `places.ui = 0` here and disables cluster map
+- **Upstream WH-V75 baseline compatibility:** verified on DiPO.exe `4971FD1F` (IHU 3.2). `0F5D5C05` has `places.ui = 0` here and disables cluster map
   deliberately. Cluster map also requires a phone eligible for the app's CarPlay cluster scene (AMap native cluster: iPhone 12+ and iOS 17.4+;
   iPhone 11 only shows a location/balloon view).
 - **Scope discipline.** Steering play/pause fixes must not touch the physical Home latch (`shell.cpp` `homeLeft` / `fullTries`), and native dark

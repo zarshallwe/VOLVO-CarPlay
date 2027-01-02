@@ -25,7 +25,7 @@ Item {
     property int route: 0
     property int lent: 0
     property int pinch: 0
-    property string appVersion: "WH-V75"
+    property string appVersion: "WN-V80"
 
     // Upstream CarPlay-Core example interaction model (IHU 3.2 never stops/rejoins the session)
     property bool shown: layoutState === 3 || layoutState === 4
@@ -98,8 +98,7 @@ Item {
         }
     }
 
-    // Group edition stage: VoCao logo + VoCao Carplay name + open-source notice & disclaimer + version + map toggle + signature.
-    // Strictly inside safeX/safeY/safeWidth/safeHeight so half-screen never cuts off logos or text.
+    // Use only QtQuick 2.0 features available on Sensus Qt 5.1.
     Item {
         id: stage
         objectName: "stage"
@@ -107,119 +106,143 @@ Item {
         y: root.safeY
         width: root.safeWidth
         height: root.safeHeight
-        visible: root.shown && !root.showing && root.safeWidth > 0
+        visible: root.shown && !root.showing && width > 0 && height > 0
+        property real factor: Math.min(width / 748, height / 600, 1)
+        property bool introduced: false
 
-        Text {
-            id: verText
-            objectName: "verText"
-            text: "WH · V75"
-            color: "#8A8F98"
-            font.pixelSize: stage.height < 500 ? 15 : 18
-            x: stage.width - width - 20
-            y: 12
+        function showOnce() {
+            if (visible && !introduced) {
+                introduced = true;
+                intro.start();
+            }
+        }
+        Component.onCompleted: showOnce()
+        onVisibleChanged: {
+            if (visible) {
+                showOnce();
+            } else {
+                hold.stop();
+                notice.stop();
+            }
         }
 
-        Column {
-            id: centerCol
-            objectName: "centerCol"
-            spacing: stage.height < 500 ? 10 : 16
-            width: stage.width - 200
-            x: 100
-            y: Math.max(46, (stage.height - 96 - height) / 2)
+        Item {
+            id: carArt
+            objectName: "mainLogo"
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: -Math.round(stage.height * 0.073)
+            width: Math.round(560 * stage.factor)
+            height: Math.round(106 * stage.factor)
 
-            Item {
-                width: Math.min(170, stage.height * 0.29)
-                height: width
-                anchors.horizontalCenter: parent.horizontalCenter
-
-                Image {
-                    id: logoImg
-                    objectName: "mainLogo"
-                    anchors.fill: parent
-                    source: "vocao_logo.png"
-                    fillMode: Image.PreserveAspectFit
-                    opacity: 0.9
-                }
-
-                SequentialAnimation on opacity {
-                    loops: Animation.Infinite
-                    running: stage.visible
-                    NumberAnimation { from: 0.56; to: 1.0; duration: 1700; easing.type: Easing.InOutSine }
-                    NumberAnimation { from: 1.0; to: 0.56; duration: 1700; easing.type: Easing.InOutSine }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    anchors.margins: -14
-                    onClicked: {
-                        pressPulse.start();
+            Image {
+                id: body
+                objectName: "body"
+                anchors.fill: parent
+                source: "s60.png"
+                opacity: 0
+            }
+            Image {
+                id: lamps
+                objectName: "lamps"
+                anchors.fill: parent
+                source: "lamps.png"
+                opacity: 0
+            }
+            MouseArea {
+                id: logoTouch
+                objectName: "logoTouch"
+                anchors.fill: parent
+                anchors.margins: -12
+                // Qt 5.1 has no pressAndHoldInterval. A consumed hold must
+                // never turn into a fullscreen request when the finger lifts.
+                onPressed: hold.restart()
+                onReleased: {
+                    if (hold.running) {
+                        hold.stop();
                         root.tapLogo();
                     }
                 }
-
-                PropertyAnimation {
-                    id: pressPulse
-                    target: logoImg
-                    property: "scale"
-                    from: 0.92; to: 1.0
-                    duration: 220
-                    easing.type: Easing.OutBack
+                onExited: hold.stop()
+                onCanceled: hold.stop()
+            }
+        }
+        Timer {
+            id: hold
+            interval: 1500
+            repeat: false
+            onTriggered: {
+                if (stage.visible && logoTouch.pressed && logoTouch.containsMouse) {
+                    root.toggleMap();
+                    notice.restart();
                 }
             }
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: "VoCao Carplay"
-                color: "#FFFFFF"
-                font.pixelSize: Math.min(32, Math.max(22, Math.round(stage.height * 0.056)))
-                font.bold: true
-            }
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                textFormat: Text.RichText
-                text: "<font color='#A7F3C0'><b>开源免费软件 · 仅供交流 · 严禁转卖</b></font><br/>" +
-                      "<font color='#9AA0A8'>本作品为个人兴趣开源软件，与沃尔沃汽车公司无关</font><br/>" +
-                      "<font color='#9AA0A8'>刷写、安装及行车使用过程中的一切风险由使用者自行承担</font>"
-                font.pixelSize: Math.min(17, Math.max(12, Math.round(stage.height * 0.030)))
-                lineHeight: 1.4
-            }
+        }
+        Timer {
+            id: notice
+            interval: 1500
+            repeat: false
         }
 
-        // Bottom-left small round map switch icon
         Item {
-            id: mapBtn
-            objectName: "mapBtn"
-            width: 56
-            height: 56
-            x: 22
-            y: stage.height - height - 24
-
-            Image {
-                anchors.fill: parent
-                source: (root.dimRate > 0 && !root.mapOffByUser) ? "map_on.png" : "map_off.png"
-                fillMode: Image.PreserveAspectFit
+            id: caption
+            objectName: "caption"
+            width: parent.width
+            y: Math.round(stage.height / 2 + 59 * stage.factor)
+            height: Math.round(82 * stage.factor)
+            opacity: 0
+            Row {
+                id: title
+                objectName: "title"
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: Math.round(10 * stage.factor)
+                Text {
+                    text: "VOLVO"
+                    color: "#FFFFFF"
+                    font.pixelSize: Math.round(31 * stage.factor)
+                    font.letterSpacing: 4 * stage.factor
+                    font.bold: true
+                }
+                Text {
+                    text: "CarPlay"
+                    color: "#FFFFFF"
+                    font.pixelSize: Math.round(31 * stage.factor)
+                    font.letterSpacing: 1.6 * stage.factor
+                }
             }
-
-            MouseArea {
-                anchors.fill: parent
-                anchors.margins: -8
-                onClicked: root.toggleMap()
+            Text {
+                id: verText
+                objectName: "verText"
+                text: "WN · V80"
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: Math.round(48 * stage.factor)
+                font.pixelSize: Math.round(19 * stage.factor)
+                font.letterSpacing: 1.6 * stage.factor
+                color: "#FFFFFF"
+                visible: !notice.running
+            }
+            Text {
+                objectName: "mapNotice"
+                text: root.mapOffByUser ? "仪表地图已关闭" : "仪表地图已开启"
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: verText.y
+                font.pixelSize: verText.font.pixelSize
+                color: "#FFFFFF"
+                visible: notice.running
             }
         }
 
-        // Bottom-center personal signature
-        Image {
-            id: sigImg
-            objectName: "signature"
-            width: 128
-            height: 53
-            x: (stage.width - width) / 2
-            y: stage.height - height - 13
-            source: "signature.png"
-            fillMode: Image.PreserveAspectFit
+        ParallelAnimation {
+            id: intro
+            NumberAnimation { target: body; property: "opacity"; from: 0; to: 1; duration: 500; easing.type: Easing.InOutSine }
+            SequentialAnimation {
+                PauseAnimation { duration: 300 }
+                NumberAnimation { target: lamps; property: "opacity"; from: 0; to: 1; duration: 700; easing.type: Easing.InOutSine }
+            }
+            SequentialAnimation {
+                PauseAnimation { duration: 600 }
+                NumberAnimation { target: caption; property: "opacity"; from: 0; to: 1; duration: 600; easing.type: Easing.InOutSine }
+            }
         }
     }
 }
