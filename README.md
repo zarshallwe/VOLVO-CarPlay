@@ -80,6 +80,10 @@ git merge --no-ff --no-commit upstream/main
 
 XL · V90 的原始提交 `57c2f0f` 已在迁移时接入历史，旧的 `Upstream-Commit` 仅用于追溯。此后 Git 直接根据祖先关系识别增量。不要在日常同步中使用忽略上游文件的 `-s ours` 策略。
 
+## 分支同步规则
+
+开发在 `dev` 上进行。若 `main..dev` 全部是项目文档或 Git 管理工具的改动，完成文档检查和相关离线测试后即可快进 `main`，同步两条分支。此操作不触发正式发布，`main` 可以领先最新稳定版标签。车机功能、版本号和影响 VBF 内容的构建改动须等车主确认实车通过后再同步。详见 [分类约定](AGENTS.md#按改动类型同步分支)。
+
 ## 记录实车验证
 
 车主明确确认后，Codex 按 [流程约定](AGENTS.md) 自动整理并同步。先检查 `git logmain dev`，用实际测试的第一父链提交的完整哈希作为 `tested`，对应 app.conf 的 VersionName 作为 `version`，个人改动摘要作为 `summary`。每个合并节点会保留原作者一侧的提交，只有已验证范围内连续的个人提交会被压缩。main 只快进，后续未验证工作仍在 dev。
