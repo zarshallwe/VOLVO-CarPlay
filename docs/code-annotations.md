@@ -1,6 +1,6 @@
 # 代码注释与关键函数逐文件导览
 
-本文把最关键、最容易改坏的函数按源码位置串起来解释（WH/V75 `main` 分支）。
+本文把最关键、最容易改坏的函数按源码位置串起来解释（当前 `main` = V89 基线，群友版默认打包 `XL/V90`）。播放/暂停键相关新增函数（`inside_on_key`、`inside_key_worker`、`send_qt_play_pause`、`carplay_pp_tap`、`ViewShell::eventFilter`）的逐行解释见 `steering-media-keys.md` 第 6 节。
 
 ---
 

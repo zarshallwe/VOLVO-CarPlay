@@ -18,20 +18,20 @@
 | 禁区 | 位置 | 原因 |
 |---|---|---|
 | **物理 Home 锁存与防拉回状态机** | `app/shell.cpp` 的 `homeLeft`、`fullTries`、`applyLayout()`、`onDid()`、`onBeat()` | 实车反复打磨才稳定住“按 Home 不拉回”，历史上多次因改按键或自启顺手改坏 |
-| **已实车通过的 V62 缩放与卡片几何** | `core/map.c`、`core/display.c` 的 `960×720`、`165×124mm`、`fps=30`、`SAFE_X/Y/W/H` 与 `row_of_960` | WH/V75 实车确认“其它全部完美”的视觉基准 |
+| **已实车通过的 V62 缩放与卡片几何** | `core/map.c`、`core/display.c` 的 `960×720`、`210×158mm`（WH 为 `165×124mm`）、`fps=30`、`SAFE_X/Y/W/H = 258/54/444/570`（WH 为 `252/54/456/560`）与 `row_of_960` | 缩放与卡片定位在 WH/V75 实车确认；V84 的 safeArea/物理尺寸微调与 `/info initialURL` 进入 V89 基线（离线验证，实车观感待实测） |
 | **受保护的原生视图链** | `inside.c` 的 Thumb 指针约定、thunk 结构、`sum_32`/`0xA1630` 校验 | 写错 Thumb bit 或跳过 FNV 校验会导致车机直接重启或 HardFault |
 | **群友版品牌边界** | `app/app.conf`、`app/qml/main.qml`、`app/icon.png`、`app/qml/vocao_logo.png` | 群友开源版必须保持 `VoCao Carplay`、JL 图标、VoCao 铁标、无沃尔沃车标 |
 
 ## 3. 版本号与分支纪律
 
 1. **版本号递增不跳号，且四处同步**：
-   - 开发新后缀（例如当前 WH，下一版用 WN）时一律通过脚本修改：
+   - 开发新后缀（当前仓库默认 `XL/V90`，下一版例如 `XM/V91`，须先确认车上已装字母之上且未被其它脚本/工具占用）时一律通过脚本修改：
      ```powershell
-     python tools/build_group.py --suffix WN --num 80
+     python tools/build_group.py --suffix XM --num 91
      ```
    - 它会同步 `app.conf` 的 `Version`、`VersionName`、`PartNumber`、`ViewProcess` 和 QML 的 `appVersion`、`verText.text`。
    - **绝不在装车包里重用一个车上已经装过的 `sw_version` 字母后缀**（车机会静默跳过安装，导致你以为“新代码没效果”，其实刷的根本没生效——这是最常见乌龙之一）。
-2. **`main` 分支只放已实车验证的稳定基线**。
+2. **`main` 分支只放已验证的稳定基线**（当前为 V89 核心 / 群友 `XL/V90`；V89 的按键修复目前是离线 25 项通过、`real_car_verified=false`，发布记录已如实标注）。
    - 未装车验证的实验代码放独立功能分支（如 `experiment/xxx`）或推上 PR，不要直接污染 `main`。
    - 历史实验源码快照统一归到孤儿分支 `archive/versions`（只供查历史源码和复盘，不建议普通车主直接刷里面的实验版）。
 

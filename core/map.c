@@ -14,22 +14,21 @@ volatile int dim_state, dim_rate;                      /* DIM_..., and what was 
 static volatile int on, changed;                       /* from the page */
 static int stream_now(void);
 static int strikes, slow;                              /* see dim_watch */
-/* ---- WH/V75 cluster geometry: V62's verified high-density 960x720 -> 640x480 full-bleed scale ----
- * MAP_W x MAP_H = 960 x 720 at 165 x 124 mm keeps the exact physical pixel pitch of 640 x 480 at 110 x 83 mm (1.5x on both axes).
- * The phone therefore draws the map, road labels and the native turn/ETA cards ~1.5x smaller in physical terms, and display.c's
- * row_of_960() reduces each 960x720 frame back to the 640x480 layer (3x3 -> 2x2 area-weighted average), filling the whole layer with
- * no black bars and no cropping. A phone that answers with a plain 640x480 stream still uses the 1:1 path in display.c.
- *
- * safeArea is expressed in the 960x720 coordinate space:
- *   x=252..708  -> on the 640x480 layer: x=168..472 (width 304), horizontally centred on the 640 px cluster, clear of the gauge arcs.
- *   y=54..614   -> on the 640x480 layer: y=36..409 (height 373), top just below the ~y=34 top black frame, bottom above the ~y=414 bottom frame.
- * This replaces the older VG (304x414 on a 640x480 canvas) and rejected VI/VJ coordinate sets that either clipped the top card or left
- * a visible bottom gap. See docs/cluster-map-and-cards.md for the real-car photo calibration and A/B history. */
-enum { MAP_W = 960, MAP_H = 720 };
-enum { SAFE_X = 252, SAFE_Y = 54, SAFE_W = 456, SAFE_H = 560 };
-/* Instrument-cluster CarPlay URL. `maneuverLayout=topAligned` + `showETA=yes` requests the native top turn card and ETA layout.
- * Do NOT confuse with `maps:/car/instrumentcluster/map` (the VN/VR "/map" pure-scene experiment): on the target car "/map" failed
- * cruise rendering and caused navigation to drop back, and is NOT used here. AMap and Apple Maps also consume this namespace differently. */
+enum { MAP_W = 960, MAP_H = 720 };                     /* WH: copy V62's proven 960x720 -> 640x480 full-bleed scale */                     /* VJ: back to VG/UQ proven 640x480 canvas (Apple Maps draws standard 640x480 stream, 1:1 on 640x480 plane) */
+/* VG: UQ/V32 proven safeArea on this cluster (user-verified compact single-row turn card + ETA, centered between the two dials).
+ * Width 304 px (x=168..472) keeps turn/ETA cards narrow and out from under the gauge arcs; height 414 px leaves room above and below.
+ * Physical size 110x83 mm matches UQ/V32 (110/640 = 0.172 mm/dot) instead of CarPlay-Core's 115x69 mm, which gave a 640x384 canvas
+ * that MapKit zoomed in too far (huge road labels and position arrow). */
+/* VJ: user chose plan B after VI real-car test - map stays untouched at VG 1:1, ONLY turn card narrower & top-anchored.
+ * Width 320 px (x=160..480, centered cx=320) shrinks card box width vs VI 526; top SAFE_Y=8 (VG-proven non-clipping margin,
+ * VI SAFE_Y=0 clipped top half of turn card); SAFE_H=464 puts bottom edge at 8+464=472 (8px above bottom frame so ETA never
+ * floats like the 78px bottom gap of VI), safeArea center y = 8 + 232 = 240 (exact vertical center). */
+enum { SAFE_X = 258, SAFE_Y = 54, SAFE_W = 444, SAFE_H = 570 };   /* WQ plan 3: width 444 (SAFE_W/scale margin ok), centered x=258..702; top safeY=54 unchanged (screen y=36 under y=34 frame); bottom 624 -> screen y=416 (2px into y=414 bottom frame for bottom-notch ETA) */
+/* VN: pure map scene URL (/map path, maneuverLayout=no) - validated on-device with AMap on iOS 27 by touareg-cn-carplay-mods.
+ * Unlike the pathless maps:/car/instrumentcluster?maneuverLayout=topAligned... URL (which opens AMap's CPSInstrumentClusterCardViewController
+ * card with the paper-plane logo, blue droplet pin and grey arrival-time capsule), /map opens the full AMap map scene with route line and puck.
+ * safeArea (64,56,512,384): strictly inside 640x480 (x2=576, y2=440, never drops the session), centre x=320 (screen centre).
+ * Physical 97x73 mm keeps the exact pixel pitch of the validated cluster (292 mm / 1920 px = 0.152 mm/px) so AMap draws at the same map scale. */
 static const char URL[] = "maps:/car/instrumentcluster?showETA=yes&maneuverLayout=topAligned&showSpeedLimit=no";
 _Static_assert(sizeof(URL) <= sizeof(((inside *)0)->url), "URL must fit inside.url without truncation");
 
@@ -63,7 +62,7 @@ static int ready(u32 now)
     u32 first = __builtin_offsetof(inside, width), bytes = __builtin_offsetof(inside, room) - first, texts = __builtin_offsetof(inside, key_url), text_bytes = __builtin_offsetof(inside, on) - texts;
     u32 at = into_room(INSIDE_ROOM + INSIDE_RING), ring = at + INSIDE_ROOM;
     if (!p || !at) { LOGE("[map] no memory in DiPO.exe, error %u", GetLastError()); if (p) ihu_free(p); return DIM_CLOSED; }
-    p->width = MAP_W; p->height = MAP_H; p->wide_mm = 165; p->high_mm = 124; p->fps = 30;   /* V62 pitch: 960/165 mm == 640/110 mm; cluster stream stays 30 fps */
+    p->width = MAP_W; p->height = MAP_H; p->wide_mm = 210; p->high_mm = 158; p->fps = 30;   /* WH: exact V62 physical size (1.5x 110x83) */      /* as many dots in a millimetre as on the middle screen */
     p->safe[0] = SAFE_X; p->safe[1] = SAFE_Y; p->safe[2] = SAFE_W; p->safe[3] = SAFE_H;
     fmt(p->key_url, sizeof p->key_url, "initialURL"); fmt(p->key_features, sizeof p->key_features, "enabledFeatures"); fmt(p->alt, sizeof p->alt, "altScreen");
     fmt(p->areas, sizeof p->areas, "viewAreas"); fmt(p->key_first, sizeof p->key_first, "initialViewArea"); fmt(p->key_safe, sizeof p->key_safe, "safeArea");

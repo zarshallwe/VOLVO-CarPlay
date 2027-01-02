@@ -1,4 +1,4 @@
-# 版本演进史：我们跑通过什么、在哪里翻车、为什么最终回到 WH/V75
+# 版本演进史：从 WH/V75 到 V89，以及每个版本在实车上翻过什么车
 
 > 版本号命名规则：两位字母后缀 `sw_version`（如 `WH`）+ 整数版本号 `V<n>`（如 `V75`）。
 > Sensus 车机只看 VBF 头部 `sw_part_number="31667039"`（群友/后期统一包件号；早期部分包用过其它件号或应用名）与 `sw_version` 两字母判重。
@@ -21,7 +21,7 @@
 | `UR` (V33) / `US` (V34) | 纯有线与群友版起步 | `UR` 纯有线重检；`US` 起开始区分自用与群友 `VoCao` 版本（`vocao_us_v34_group_result.json`） | `UT/V35` 又专门从 `UQ/V32` 恢复重做（`work_UT_V35_from_V32`），说明中间版本并不稳 |
 | `UU` (V36) / `UV` (V37) / `UW` (V38) | 取证与修复 | UU 取证版、UV/UW 修复 | 用户后来明确**否定 V38 作为参照** |
 | `UX` (V39) | 交叉核对版 | 有 `ux_v39_evidence_crosscheck.md` 与桌面安装说明 | 过渡验证版 |
-| **`UY` (V40)** | **当前中期稳定基线** | 稳定推流与基础显示 | 用户确认 **UY/V40 为当前稳定版本**，在 V38 被否定后作为新的回退参照 |
+| **`UY` (V40)** | **中期稳定基线** | 稳定推流与基础显示 | 用户确认 **UY/V40 为当时稳定版本**，在 V38 被否定后作为新的回退参照 |
 
 ## 2. 转向卡、IHU 3.0 适配与版本事故多发期（UZ/V41 → VP/V57）
 
@@ -62,13 +62,13 @@
 | **`WE` (V72)** | 把黑卡/缩放挂在 `make_ready()` 等路径上做“整合” | **实车整合失败**：只有点 Logo 进全屏 CarPlay 正常；**黑卡和缩放根本没进生产绘制路径**（车机实际走 `aside_show()`，而代码只挂在 `make_ready()`）。教训：离线像素测试过了，但如果函数不在生产调用链上等于零 |
 | **`WF` (V73)** | 回归 V62 原生核心（`carplay.c`/`into.c`/`video.c`/`map_video.c`/`inside.h` 与 V62 同哈希），在两个生产出口（含 `aside_show`）接入缩放+黑卡 | 缓解了黑卡不出现的问题，但仍是“自绘黑卡盖原生卡”路线，用户觉得不够干净 |
 | `WG` (V74) | 继续自绘隐藏原生卡方案 | **实车照片 IMG_5038/5039/5040 证实**：仪表空白/黑全景，或原生大卡根本没被遮住（`IMG_5040` 清楚显示原生卡露出） |
-| **`WH` (V75)** | **用户最终拍板的极简正确路线**：**V55 基础 + V62 屏幕缩放 + 原生转向卡紧贴上方黑框定位 + 固定深色（nightMode）**；不画自绘遮罩卡；保留点 Logo 进全屏与物理 Home 锁存；**不加方向盘按键 hook（走 DiPO 原生）** | **用户实车总评：“其它都完美了”**（高德仪表导航、缩放满铺、原生黑卡位置与深色、Home 退出逻辑全部满意）；**唯一已知未完美项**：方向盘播放/暂停偶发失灵（短按有时无反应、时好时坏） |
+| **`WH` (V75)** | **用户最终拍板的极简正确路线**：**V55 基础 + V62 屏幕缩放 + 原生转向卡紧贴上方黑框定位 + 固定深色（nightMode）**；不画自绘遮罩卡；保留点 Logo 进全屏与物理 Home 锁存 | **用户实车总评：“其它都完美了”**（高德仪表导航、缩放满铺、原生黑卡位置与深色、Home 退出逻辑全部满意）；**唯一已知未完美项**：方向盘播放/暂停偶发失灵（短按有时无反应、时好时坏）。在 2026-12-31 作为首个群友开源版 `v1.0.4-WH-V75-group` 发布 |
 
 ---
 
-## 5. WH/V75 之后的方向盘按键专项（WI/V76 → WL/V79）——全部未进入开源 `main`
+## 5. 方向盘按键专项的第一轮实验（WI/V76 → WL/V79）——全部未进入开源 `main`
 
-用户为了修方向盘按键，要求“只改按钮，其它一个像素都不要动”。我们依次做了四版实验（详细技术参数和源码对照见 [steering-media-keys.md](steering-media-keys.md)）：
+用户为了修方向盘按键，要求“只改按钮，其它一个像素都不要动”。第一轮做了四版实验（详细技术参数和源码对照见 [steering-media-keys.md](steering-media-keys.md)）：
 
 | 版本 | 改动范围 | 实车结果 |
 |---|---|---|
@@ -77,17 +77,53 @@
 | `WK` (V78) | 改发 `"Virtual Consumer Buttons"` HID 报告 `02`/`00`（`dipo_send_hid_report`） | 实车**完全按不动** |
 | `WL` (V79) | 试图接 U10 自定义 Media HID 描述符 + 经 DiPO `SEND_COMMAND` 发 `hidSendReport`（`03`/`00`） | **从未装车测试**（`real_car_verified=false`），且源码复核发现 3 处关键架构断层（未证实 `/info` 注册、用 `SEND_COMMAND` 代发 `/command` 而非 U10 原生 socket、UUID 与报告字节体系未闭环） |
 
-**因此开源决策是：**
-- `main` 分支和 GitHub Release 正式安装包 = **`WH/V75` 群友版源码**（唯一在用户车上确认“除按键外全部完美”的版本）；
-- `WI`–`WL` 的自有实验代码快照放入 **`archive/versions` 孤儿分支**供后人研究复盘（在 README 显著标明实车结果与未验证状态），**不提供作为稳定版下载的 Release 附件**。
+> 以上 WI–WL 源码快照只在 `archive/versions` 归档分支，不提供 Release 附件。
 
 ---
 
-## 6. 历史快照归档分支 `archive/versions` 说明
+## 6. 第二轮：WO/V82 → WV/V89（群友版当前基线 = V89）
+
+第一轮失败后，方向改为在 App 窗口的 Qt 媒体键事件侧入手，并把发送从共享 UI_FUNCDB 改成 DiPO 进程内原生成对发送。以下是 VBF 后缀台账与源码可核实的事实；`WO/V82`–`WU/V88` 的自用版中间迭代未逐版快照归档，源码状态以最终 V89 为准（逐条见 `CHANGELOG.md` 与 [steering-media-keys.md](steering-media-keys.md) §7）。
+
+| 版本 | 关键做法 | 证据 / 状态 |
+|---|---|---|
+| `WO` (V82) | 相对 WH/V75 首次加入 Qt 侧媒体键路径：`shell.cpp` 安装 Qt `eventFilter`，媒体键经跨进程计数调用 DiPO 函数 2 的 `call({2,2,...})`（写入共享 UI_FUNCDB 单槽队列）；`map.c`/`inside.c` 等其余文件此时与 WH/V75 基本一致（`inside.c` 仅新增跨进程桥字段） | 台账未记录实车结论；后续版本 WS/V86 明确“**废弃 WQ 的 `call({2,2,...})` UI_FUNCDB 单槽邮箱注入**”，说明该单槽注入不是最终路线 |
+| `WP` (V83) | 台账作为“修正包 / 回滚包”被引用（`WP/V83 修正包`） | 台账无更细说明；WS/V86 的回滚基线之一 |
+| `WQ` (V84) | 仪表参数微调：`safeArea = {258, 54, 444, 570}`、请求物理尺寸 `210×158 mm`；`/info` 仪表屏幕字典新增 `initialURL`（与 `showUI` 同 URL） | **台账记载实车已装 WQ/V84**（WS/V86 的构建基线）；按键路径仍是 UI_FUNCDB 单槽注入，WS 起被废弃 |
+| `WR` (V85) | 群友版 `VoCao Carplay` 离线构建（群友品牌 App，契约检查通过） | 离线产物，未发布；台账注明“本地旧编译产物作废，待自用按键实车确认后基于修复后代码重出” |
+| `WS` (V86) | 废弃 UI_FUNCDB 单槽注入：Qt `eventFilter` 计数 → 主进程 4 字节 `dipo_poke` → DiPO 内独立线程调 `dipo_notify_ui_button_state(client,4,1)/(4,0)` 成对直发；不 patch DiPO `.text` | `offline_verified=true`、`real_car_verified=false`（待实车验收）；WT/V87 源码复核指出其缺陷：路由切到收音机时播放键由 DIPC 队列直接交 DiPO 不经 Qt App、`onWill()` 清 `mediaKeyDown` 可能补发第二次 toggle、跨进程 `media_seq` 桥存在 attach 同步吞键/门禁不过先记 `last_seq` 丢键/1000ms 超时丢弃 |
+| `WT` (V87) | 撤 Qt 拦截，改在 DiPO `UserInput::notifyKeyEvent`（VA `0x37828`）trampoline hook，klusek 600ms Tap 窗口，成对发 down/up | 离线构建与验证完成，`real_car_verified=false`（待装车实测）；未定稿 |
+| `WU` (V88) | FDB 原生按键走原厂 `key_orig`（保留物理按下时长），仅“丢 release 的孤立 up”等异常才用 `dipo_notify_ui_button_state(client,4,1/0)` 补发（40ms 间隔），10s 过期保护、会话重置 `key_held`、失败重试 | 离线验证脚本 `verify_wu.py` 存在；仓库无实车结论记录。V89 源码注释记载 WU 的做法是“原厂按键+仅补发异常”，覆盖不到方向盘 Play/Pause 只走 Qt 媒体键的场景 |
+| **`WV` (V89)** | **最终双路径方案**：FDB 通道保留 hook 但 **100% 透传原厂**；App 窗口 `eventFilter` 只处理 Play/Pause 媒体键 → 非阻塞邮箱 `key_qt_seq` → DiPO 进程内常驻 worker 线程（5ms 轮询）用原生 `dipo_notify_ui_button_state`（RVA `0x72F44`）发 `button=4` 的 down/up 一对（40ms 间隔）；FDB 300ms 去重、Qt 120ms 防抖、`autoRepeat` 忽略、会话门禁、失败重试（down 5×10ms / up 20×10ms） | **离线 25 项全部通过**（`verify_wv.log`：R1–R2、C1–C5、D0、T1–T14、VBF1–VBF4；含 T2「300 次 Qt 按压/5 小时+ 模拟无衰减」、T11「200 次 App+DiPO 闭环按压全部 1 次 tap + 1 对 (4,1)/(4,0)」、T7「FDB 0x37828 所有按键 100% 透传 0 吞键」、T10「其它按键 0 误发」）；**`real_car_verified=false`（待实车长时 soak）**；作为自用版最新基线，并于 2027-01-02 移植为群友版 `v1.0.4-XL-V90-group` |
+
+### 群友版发布记录
+
+| 群友 Release | 后缀 / V 号 | 核心基线 | 说明 |
+|---|---|---|---|
+| `v1.0.4-WH-V75-group`（2026-12-31） | `WH` / V75 | 自用 WH/V75 | 首个开源正式版；不含按键修复 |
+| `v1.0.4-XL-V90-group`（2027-01-02） | `XL` / V90 | 自用 WV/V89 | 合入 V89 双路径按键修复、V84 仪表参数、新 `build_group.py --release` 流程；`core/` 与自用 V89 逐文件同哈希 |
+
+---
+
+## 7. 历史快照归档分支 `archive/versions` 说明
 
 - `archive/versions` 是一个与 `main` 没有共同父提交的**孤儿分支**（orphan branch），里面按目录存放从 U/V 系列到 WL 系列能找到的源码树快照：
-  - 目录名形如 `versions/VU-V62/`、`versions/WH-V75/` 等；
+  - 目录名形如 `versions/VU-V62/`、`versions/WH-V75/`、`versions/WI-V76/`…`versions/WL-V79/` 等；
   - 每个目录含 `core/`（源码快照）及能找到对应 `VoCaoCarplay_<XX>_App` 时的 `app/`（**群友 App 源码**）；早期尚无独立群友 App 的目录只收 `core/`，并在该目录的 `MANIFEST.json` 与分支根 `README.md` 标注 `app_included: false`。
   - **不收录自用版 `CarPlay Ultra`（带沃尔沃车标）App 目录**，以符合“开源文件主体用群友版”的要求。
   - 所有归档文本经过本机用户名脱敏（`<LOCAL_USER>`），并剔除了 `build/`、`.exe`、`.dll`、`.vbf` 等编译产物或闭源车机二进制。
   - 历史快照里的早期版本号、`PartNumber`（如早期群友 App 也曾暂用 `49000185AA`）与早期进程名保留原样以便溯源——**它们是历史标本，不要原封不动直接刷上车**。需要编译某个历史核心时，请参照 `docs/build-install-rollback.md` 的同步规则用新后缀重新构建。
+- `WO/V82`–`WU/V88` 的自用版中间迭代未逐版归档；其最终形态（`WV/V89`，含 V84 的仪表参数与 V89 的按键方案）即当前 `main` 核心。`main` 当前默认打包参数为 `XL/V90`（每次发布递增字母，不复用）。
+
+---
+
+## 8. 实车结论速查矩阵（摘要）
+
+| 能力 | 结论 | 依据版本 |
+|---|---|---|
+| 点 Logo 进全屏 CarPlay / 物理 Home 锁存 | 实车通过 | WH/V75 起，V89 未改 |
+| 仪表 111 流高德导航画面 | 实车通过（手机需 iPhone 12+ / iOS 17.4+） | VP/V57 对照，VU/V62 缩放 |
+| 缩放满铺无黑边 | 实车通过 | VU/V62，WE/V72 踩坑记录 |
+| 原生深色转向卡 | 实车通过 | WH/V75 |
+| 方向盘播放/暂停 | 离线 25 项通过，实车长时 soak 未在仓库声明 | WV/V89 |
+| IHU 3.0 仪表地图 | 不支持（本分支禁用） | `CODE_30.map=0` |

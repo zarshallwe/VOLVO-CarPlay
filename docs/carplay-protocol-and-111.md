@@ -25,7 +25,7 @@
 
 - 基础标识：
   - `type = 111`（数值）：告诉 iPhone 这是仪表屏类型的 display 对象（同时也让 iPhone 把 111 流路由到这个屏幕描述）。
-  - `uuid` = `p->id`（WH 中为固定仪表 UUID `b8000000-5056-4d41-8000-0000000000b8`；注意与中控 UUID 严格区分）。
+  - `uuid` = `p->id`（WH/V75 起为固定仪表 UUID `b8000000-5056-4d41-8000-0000000000b8`；注意与中控 UUID 严格区分）。V84/V89 起仪表屏字典另写 `initialURL = p->url`，使进入流之前的初始场景就带 `showETA=yes`。
   - `name` / `uid`：`"Instrument Cluster"`（字段 `v_name` 长度 24 字节，容纳得下 20 字节含 `\0`）。
 - 几何与帧率：
   - `width = 960, height = 720`（像素），`wide = 165 mm, high = 124 mm`，`fps = 30`（`p->fps`）。

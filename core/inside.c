@@ -233,9 +233,12 @@ HERE u32 inside_on_report(inside *p, u32 *r)
 
 /* copyProperty(server, name, qualifier, error, ours): asked for "vehicleInformation", the last thing for /info. The answer so far is in the
  * caller's caller's r5, which the function between has kept at its stack's start. */
+HERE static void ensure_key_worker(inside *p);
+
 HERE u32 inside_on_info(inside *p, u32 *r)
 {
   u32 go_on = LIB(p->at.copy), *kept = r + 13 + 0x58 / 4;
+  ensure_key_worker(p);
   two_fingers(p, r);
   if (!p->on || r[1] != LIB(K_VEHICLE) || kept[8] != LIB(0x7594)) return go_on;
   u32 answer = kept[1], screens = a_list(p, answer, K_DISPLAYS), d = screens ? dictionary(p) : 0;
@@ -258,9 +261,8 @@ HERE u32 inside_on_info(inside *p, u32 *r)
     if (kl && le) FN(f3, LIB(DICT_SET))(d, kl, le);
     drop(p, le); drop(p, kl);
     number_as(p, d, p->k_uiam, 0); number_as(p, d, p->k_uias, 0); number_as(p, d, p->k_mapam, 0); number_as(p, d, p->k_mapas, 0);
-    /* own_bytes==71 is the IHU 3.2 touch descriptor length in LIBRARY[] (IHU 3.0 is 62). Only there do we set the cluster's
-     * nightMode=true in /info: this darkens the phone-drawn native turn/ETA card (deep navy/black-blue on AMap) without a global map night lock. */
-    if (p->at.own_bytes == 71) bool_true_as(p, d, p->k_night);
+    word_as(p, d, p->key_url, p->url);      /* WQ: /info initialURL = same URL showUI sends, so pre-stream scene has showETA=yes instead of bare altScreenURLs (key_url="initialURL" from map.c) */
+    if (p->at.own_bytes == 71) bool_true_as(p, d, p->k_night);      /* IHU 3.2 (SUM_32) DipoClient.dll: native dark cluster card, map stays auto day/night */
     FN(f2, LIB(LIST_ADD))(screens, d);
   } else p->error = 1;
   drop(p, d);
@@ -269,10 +271,101 @@ HERE u32 inside_on_info(inside *p, u32 *r)
   return go_on;
 }
 
+/* Play/Pause (type == 2) on DiPO's own UserInput::notifyKeyEvent (VA 0x37828); Next (0), Previous (1), Siri (5) and all other
+ * keys run stock UserInput untouched via key_orig. WU drops WT's 600ms Tap / zero-gap synthetic pair and uses U10's event-driven
+ * Presses rule mapped to DiPO's 0=down, 1=held, 2=up (U10 media_keys.h accept: ignore repeat; act once when !wasHeld):
+ * a real down passes to stock (real state=1) and arms key_held; its matching real up passes to stock (real state=0) after the
+ * finger's real press duration, so down and up are never queued back-to-back with 0 ms gap into DipoClient's async HID queue
+ * (0x72F44 enqueues via 0x44b80/0x29648 and returns before the worker sends). A lone up with no down (U10: Sensus sometimes
+ * delivers only the release) emits one complete native button-4 pair with an explicit 40 ms gap and swallows the bare release;
+ * if DipoClient's own gates (+0x68==2, +4, +0x34) are not met it falls back to stock instead of swallowing. key_held also resets
+ * on session creation and if a down went unreleased for over 10 s. */
+enum { KP_TYPE_EV = 0x10, KP_PRESS_EV = 0x14, KP_TYPE_PP = 2, KP_HOLD_MAX_MS = 10000, KP_GAP_MS = 40, KP_SEND_RVA = 0x72F44, KP_BUTTON = 4 };
+
+HERE static int key_can_send(u32 client)
+{
+  return client && MEM(client + 0x68) == 2 && MEM(client + 4) && MEM(client + 0x34);
+}
+
+HERE static int key_send_once(inside *p, u32 client, u32 state)
+{
+  u32 tries = state ? 5u : 20u;                        /* retry up hard so a synthesized down is never left without an up */
+  for (u32 i = 0; i < tries; i++) {
+    if (FN(u32 (*)(u32, u32, u32), LIB(KP_SEND_RVA))(client, KP_BUTTON, state) == 0) return 1;
+    if (i + 1 < tries) FN(f1, p->does[DO_SLEEP])(10);
+  }
+  return 0;
+}
+
+/* WV: FDB media keys on UserInput::notifyKeyEvent (0x37828) always run stock key_orig (Next/Prev/Siri untouched, and
+ * Play/Pause on FDB is 100% stock too, like WH/V75). We only observe FDB Play/Pause downs for cross-path de-dup and make
+ * sure the DiPO-resident worker thread is running. That worker handles the Qt KeyEvent route (0x01000080/85/86), which
+ * Sensus uses after HMI hands sound to the app (qwindows.dll QVICIFUserInterfaceEventCallback -> ViewShell::eventFilter). */
+HERE static void ensure_key_worker(inside *p)
+{
+  if (p->key_worker_thread || !p->key_worker_addr) return;
+  u32 h = FN(f6, p->does[DO_THREAD])(0, 16384, p->key_worker_addr, (u32)p, 0, 0);
+  if (h) p->key_worker_thread = h;
+}
+
+HERE static void send_qt_play_pause(inside *p)
+{
+  u32 this_obj = MEM(0xD03AC);                      /* DiPO.exe global UserInput* (0x1ef38 LDR pool at 0x1ef60 = 0xd03ac, 0x1ef3c ldr r0,[r3]) */
+  if (!this_obj) this_obj = p->key_ui_this;
+  u32 client = this_obj ? MEM(this_obj + 4) : 0;    /* UserInput+4 is client (stock 0x379c8..0x379d0 loads [this+4] into r0 for 0x72F44) */
+  if (!key_can_send(client)) { p->key_qt_dropped++; return; }
+  u32 now = FN(u32 (*)(void), p->does[DO_TICKS])();
+  if (p->key_fdb_ms && now - p->key_fdb_ms < 300u) { p->key_qt_dropped++; return; }          /* same press already went out via FDB */
+  if (p->key_qt_last_ms && now - p->key_qt_last_ms < 120u) { p->key_qt_dropped++; return; }  /* never double-toggle on close repeats */
+  if (key_send_once(p, client, 1)) {                /* button=4 in DiPO's own descriptor is 0xCD Play/Pause (0x7c974 verified) */
+    FN(f1, p->does[DO_SLEEP])(KP_GAP_MS);           /* 40 ms real spacing between down and up in DipoClient's async queue */
+    if (key_send_once(p, client, 0)) {
+      p->key_qt_fires++;
+      p->key_qt_last_ms = FN(u32 (*)(void), p->does[DO_TICKS])();
+      return;
+    }
+    p->key_last_ret = 0xEE;
+  }
+  p->key_qt_dropped++;
+}
+
+HERE u32 inside_key_worker(inside *p)
+{
+  u32 seen = p->key_qt_seq;
+  for (;;) {
+    FN(f1, p->does[DO_SLEEP])(5);                   /* 5 ms poll, independent of 111 map stream lifetime */
+    u32 req = p->key_qt_seq;
+    if (req == seen) continue;
+    seen = req;
+    p->key_qt_done = req;
+    send_qt_play_pause(p);
+  }
+  return 0;
+}
+
+HERE u32 inside_on_key(inside *p, u32 *r)
+{
+  ensure_key_worker(p);
+  u32 ev = r[1];
+  if (ev && r[0] && MEM(ev + KP_TYPE_EV) == KP_TYPE_PP) {
+    u32 press = MEM(ev + KP_PRESS_EV);
+    if (press == 0) {
+      p->key_fdb_ms = FN(u32 (*)(void), p->does[DO_TICKS])();
+      p->key_seen++;
+    }
+    p->key_ui_this = r[0];
+  }
+  p->key_passed++;
+  return (u32)p->key_orig;                          /* 100% stock key_orig for every FDB key */
+}
+HOOK(inside_key, inside_on_key)
+
 HERE u32 inside_on_session(inside *p, u32 *r)           /* sessionCreated(server, session, ours): the library's client fills in the session's functions */
 {
   FN(f4, LIB(p->at.made))(r[0], r[1], r[2], r[3]);
   p->client_session = r[1]; p->fingers = TOLD_NOTHING; p->missed = MISSED_NOTHING; p->second = p->over = 0;
+  p->key_held = 0;
+  ensure_key_worker(p);                                 /* start DiPO-side Qt Play/Pause worker once per DiPO process */
   if (!p->room) return 0;                              /* there has been no map since DiPO.exe was started */
   if (MEM(r[1] + S_SETUP) == LIB(0x74E2C)) MEM(r[1] + S_SETUP) = (u32)p->thunk[HOOK_SETUP]; else p->error = 2;
   p->sessions++;
@@ -321,10 +414,7 @@ HERE static void show(inside *p)
     FN(f4, LIB(SEND_COMMAND))(p->session, d, 0, 0);
   }
   drop(p, params); drop(p, d);
-  /* WH/V75: re-assert native dark card on the cluster UUID only. u_night = setNightMode, k_night = nightMode; the CFBoolean true
-   * pointer cell is at DipoClient.dll RVA 0xA1630 for the known IHU 3.2 library (SUM_32=0xFFAB90C8). If SUM_32 ever changes, re-verify
-   * 0xA1630 and the SETUP/string RVAs listed in inside.c BEFORE enabling; own_bytes==71 alone is only the IHU 3.2 family discriminator. */
-  if (p->at.own_bytes == 71) {
+  if (p->at.own_bytes == 71) {                                         /* WH: keep native turn card dark (deep navy/black-blue), addressed to cluster uuid only; main screen untouched */
     u32 dn = dictionary(p), pn = dictionary(p);
     if (dn && pn) {
       word(p, dn, LIB(K_TYPE), p->u_night); word(p, pn, LIB(K_UUID), p->id);
@@ -387,8 +477,8 @@ HERE u32 inside_reader(inside *p)
     }
     if (kind == OP_PICTURE) {
       u32 now_ms = FN(u32 (*)(void), p->does[DO_TICKS])();
-      /* First map frame on stream 111: ask for the configured cluster URL (p->url) and its view area, then at most two gentle
-       * re-asserts (1.2 s apart) so an initial AMap card or empty suggestUI cannot leave the cluster in an unwanted card state.
+      /* First map frame on stream 111: ask for the /map scene and its safe area, then at most two gentle
+       * re-asserts (1.2 s apart) so an initial AMap card or empty suggestUI cannot leave the cluster in card mode.
        * After 3 sends we stop completely so overview/zoom taps from the car or phone are never overridden. */
       if (!ui_sent_cnt || (ui_sent_cnt < 3 && now_ms - last_ui_ms >= 1200)) {
         show(p); update_area(p); last_ui_ms = now_ms; ui_sent_cnt++;
