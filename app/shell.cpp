@@ -7,9 +7,7 @@
  * meta-object written out by hand below (what moc would generate for a class with a signal and seven slots). */
 #include "view.h"
 
-/* Group edition (VoCao Carplay): boot opens on the VoCao logo stage (cpActive=0). Only tapping the logo sets cpActive=1
- * to bring up full CarPlay picture; re-tapping the app icon from background brings the App window forward (cpActive=0).
- * Physical Home latches homeLeft and cancels retries so CarPlay never pulls the user back. */
+/* Group edition (VoCao Carplay, XL/V90): logo stage on boot, tap logo for CarPlay; includes the V89 Play/Pause media-key filter. */
 
 /* ---- meta-object of ViewShell ------------------------------------------------ */
 
@@ -61,6 +59,8 @@ class ViewShell;
 static void shell_static_metacall(QObject *o, QMetaObject::Call c, int id, void **a);
 static QMetaObject shell_meta = { { 0 /* QObject's, set at start */, &shell_strings, shell_data, shell_static_metacall, 0, 0 } };
 
+extern "C" void carplay_pp_tap(void);          /* Play/Pause: queue one native Play/Pause toggle in DiPO (into.c) */
+
 /* ---- the collapsed tile ----------------------------------------------------------- */
 
 /* What the home screen shows while the app's tile is collapsed, or another app is in it, is what the app itself
@@ -111,8 +111,27 @@ public:
   ViewShell(QQuickView *v, QIVIBuiltInSystemUI *ui)
     : QObject(0), view(v), sysui(ui), timer(0), ticks(0), changing(false), allowed(false), loaded(false), frames(0), blank(0), beat(0),
       described(0), beats(0), seen(0), shown(0), last(),
-      prevPlace(0), homeLeft(false), fullTries(0), cpActive(0), lastWantShow(-1), fullNextAt(0) {}
+      prevPlace(0), homeLeft(false), fullTries(0), cpActive(0), lastWantShow(-1), fullNextAt(0), mediaPressed(0) {}
 
+  /* Play/Pause: after HMI hands sound to our window, Sensus sends Play/Pause as Qt keys 0x01000080 (Play), 0x01000085 (Pause),
+   * 0x01000086 (TogglePlayPause) to the Qt window that has sound (aaayd shell.cpp / klusek main.cpp). Only Play/Pause is
+   * handled; Next (0x01000083), Prev (0x01000082), Home and all other keys return false untouched. Same press completion
+   * rule as aaayd: KeyPress acts once, matching KeyRelease only resets, lone KeyRelease also acts once, autoRepeat ignored. */
+  bool eventFilter(QObject *watched, QEvent *e) override
+  {
+    (void)watched;
+    if (!e) return false;
+    QEvent::Type type = e->type();
+    if (type != QEvent::KeyPress && type != QEvent::KeyRelease) return false;
+    QKeyEvent *k = reinterpret_cast<QKeyEvent *>(e);
+    int code = k->key();
+    if (code != 0x01000080 && code != 0x01000085 && code != 0x01000086) return false;
+    if (k->isAutoRepeat()) return true;
+    int key = 1;
+    if (type == QEvent::KeyPress) { mediaPressed = key; carplay_pp_tap(); }
+    else { if (mediaPressed != key) carplay_pp_tap(); mediaPressed = 0; }
+    return true;
+  }
   const QMetaObject *metaObject() const override { return &shell_meta; }
   void *qt_metacast(const char *name) override { return name && same(name, "ViewShell") ? this : QObject::qt_metacast(name); }
   int qt_metacall(QMetaObject::Call c, int id, void **a) override
@@ -370,6 +389,7 @@ private:
   int fullTries;                                         /* remaining requestFullScreenView retries */
   int cpActive, lastWantShow;                            /* cpActive: user tapped logo for CarPlay */
   unsigned fullNextAt;                                   /* next tick a retry is allowed */
+  int mediaPressed;
 };
 
 static void shell_static_metacall(QObject *o, QMetaObject::Call c, int id, void **a)
@@ -432,6 +452,7 @@ ViewShell *shell_start(QQuickView *view)
   shell_meta.d.superdata = qobject_meta_import;
   ViewShell *shell = new (ihu_alloc(sizeof(ViewShell) + 64)) ViewShell(view, sysui);
   the_shell = shell;
+  view->object()->installEventFilter(shell);       /* Play/Pause: receive Qt media-key events on our window */
   carplay_slide_by_car(!home_view);
   if (link_signal(shell, "2came()", shell, "1onPicture()", "a new picture", Qt::QueuedConnection)) video_came = picture_came;      /* queued: from the decoder's thread to the window's */
   link_signal(view->object(), "2frameSwapped()", shell, "1onFrame()", "frameSwapped");

@@ -14,6 +14,7 @@
  * DiPO.exe is compared with those by a checksum; with one that is not in BUILDS, this does nothing. */
 #include "car.h"
 #include "h264.h"
+#include "inside.h"
 
 volatile unsigned carplay_sum;
 volatile int carplay_plane, carplay_lent, carplay_route, carplay_link, carplay_size, carplay_live, carplay_x, carplay_y, carplay_w, carplay_h;
@@ -24,11 +25,6 @@ volatile int ending;
 enum { CODE = 0x1E000, CODE_BYTES = 0x1A000 };         /* the functions that were read */
 static const car car_32;
 enum { PLACES = 9 };                                   /* from status to stream: looked for in its code */
-/* DiPO.exe code checksums: FNV-1a over 32-bit words of VA 0x1E000..0x37FFF (ImageBase 0x10000), read via ReadProcessMemory.
- * 0x4971FD1F: IHU 3.2 of the V90CC test car; places.ui (import table slot of dipo_command_request_ui) is 0xBF124 -> cluster map supported.
- * 0x0F5D5C05: offsets found by zengchao0215 (Lysview PR #2); in THIS branch places.ui is deliberately 0, so cluster map refuses cleanly (DIM_OTHER)
- *             rather than writing an unverified import slot. Main-screen full-view size still applies if checksum matches.
- * 0xD9E75D0D: IHU 3.0 (kaamo5); kind car_30 uses the video plane, cluster map not enabled here (LIBRARY[].map=0 for CODE_30). */
 static const places BUILDS[] = {
   { 0x4971FD1F, 0xC2ADC, 0xD038C, 0xD0390, 0xD0398, 0xD03A8, 0xD03AC, 0xD03B9, 0xD03BC, 0xD03ED, 0xBF124, 0x3C, 0x2C, 6, 3, 45, &car_32 },
   { 0x0F5D5C05, 0xC2ACC, 0xD037C, 0xD0380, 0xD0388, 0xD0398, 0xD039C, 0xD03A9, 0xD03AC, 0xD03DD, 0, 0x3C, 0x2C, 6, 3, 45, &car_32 },      /* found by zengchao0215 (Lysview, pull request 2) */
@@ -41,9 +37,7 @@ enum { END_ROUNDS = 250 };                             /* 5 s. More than call() 
 static const picture_way video_way = { 0, 15, 3000, 0, END_ROUNDS, video_start, video_push, video_room, video_stop, video_closed, drawn, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static const picture_way *its_way = &video_way;        /* the one of the unit that runs */
 static const u32 unit_size[6] = { 748, 480, 134, 86, 8, 60 };
-/* 748x856 px at 134x153 mm, 45 fps main screen in this branch (upstream main later raised it to 60; WH keeps 45 alongside the 30 fps 111 map).
- * Both first-connect settings and the library's next-connection list are written so touch scaling and stream dimensions stay consistent. */
-static u32 our_size[6] = { FULL_W, FULL_H, 134, 153, 8, 45 };
+static u32 our_size[6] = { FULL_W, FULL_H, 134, 153, 8, 45 };      /* 748 pixels are 134 mm. The last one becomes places.fps */
 static HANDLE dipo;
 static u32 dipo_id;
 u32 dipo_number(void) { return dipo_id; }
@@ -922,6 +916,7 @@ IN_RUN int run(const picture_way *way, u32 looked)
       if (again) once_more = again->due() == DUE_NOW;             /* the connected iPhone has the small size, and can connect once more */
     }
     map_beat(now, (int)is.session);
+    into_ready(now);                              /* keeps inside.c attached (also when cluster map is off); Play/Pause runs inside DiPO */
     if (pinch_wakes) pinch_beat(now, (int)is.session);
     static int opened;
     if (!opened && carplay_link == LINK_PHONE) { opened = 1; open_ring(); }

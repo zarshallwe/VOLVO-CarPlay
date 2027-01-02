@@ -2,9 +2,10 @@
 
 > 这是本项目**最曲折、也最容易“抄一半反而改坏”**的一条线。本文把每条路线抄了哪一层、漏了哪一层、离线结果和实车结果全部摊开写清楚。
 >
-> **先给结论：**
-> - 当前开源稳定主线 **`main`（`WH/V75`）** 没有方向盘按键拦截钩子，保留了 DiPO 原生按键路径。实车表现是：**播放/暂停时好时坏、偶发短按无反应、长按有时能触发**；除这一点外，仪表高德导航、缩放、原生黑转向卡、物理 Home 逻辑用户均已实车确认满意。
-> - **本文不推荐把未经装车验证的 WL/V79 实验直接刷上车当稳定版用。** 如果你想要最稳的体验，请先按 `main`（WH/V75）跑通核心链路；方向盘按键的彻底修复至今**没有一条在实车上完全验证通过的“复制即用”方案**。
+> **先给结论（2027-01-02 更新，`main` 已升级为 V89）：**
+> - 开源主线 **`main` 当前 = 自用版 `V89`（`WV/V89`）核心 + 群友 App（默认打包 `XL/V90`）**。上一版群友 Release `v1.0.4-WH-V75-group` 没有方向盘按键拦截钩子；V89 起采用**双路径方案**（第 6 节）：FDB 原生通道（`0x37828`）**100% 透传原厂**，App 窗口 Qt `eventFilter` 只接 Play/Pause 媒体键 → DiPO 进程内常驻 worker 线程用原生 `dipo_notify_ui_button_state` 发 `button=4` 的 40ms 间隔成对按下/松开，带 300ms/120ms 去重与会话门禁。
+> - 验证状态如实标注：V89 通过 **25 项离线机器码 / Unicorn 闭环 / VBF 校验**（`verify_wv.log`），**`real_car_verified=false`（待实车长时 soak）**；群友包 `XL/V90` 与 V89 核心逐文件同哈希，离线校验全部通过。仓库不把该修复写成“实车验收通过”。
+> - **不要照搬未经装车验证的 `WL/V79` 或更早失败实验（WI–WK、WO 的 UI_FUNCDB 单槽注入）。** 了解它们为什么失败有助于避免重走弯路。
 
 ---
 
@@ -12,7 +13,7 @@
 
 必须先把两条完全不同的实现路线分开：
 
-| 对比项 | 群友 `U10`（klusekP 系） | 本项目 `WH/V75`（`nis057489` 系 + DiPO） |
+| 对比项 | 群友 `U10`（klusekP 系） | 本项目 `WH/V75`（`nis057489` 系 + DiPO；V89 沿用同一 DiPO 架构） |
 |---|---|---|
 | CarPlay 协议握手谁做 | **自己的进程**完整实现 CarPlay 协议栈（`session.h` 里的 `info()`、`SETUP`、Events socket、CSeq 全部自己维护） | **车机原厂 DiPO.exe** 做协议栈；App 通过 `DipoClient.dll` 的 API 与 DiPO 交互 |
 | 按键从哪来 | **Qt 窗口 `eventFilter`** 接收系统送来的 Qt `KeyPress=6` / `KeyRelease=7` 媒体键事件 | DiPO 内部 C 函数 `UserInput`（VA `0x37828`）收到 `button_id == 2` 等按键回调 |
@@ -159,13 +160,13 @@ enum : unsigned { PlayPause=3, Next=4, Previous=5 };
 
 ---
 
-## 4. 我们为修按键做过的 5 个后续实验版本与真实结局
+## 4. 第一轮实验版本（WI/V76 → WL/V79）与真实结局
 
-按用户要求“只改按钮，其他原封不动”做过的尝试（均基于 WH/V75 分支演进，视觉与 Home 未动）：
+按用户要求“只改按钮，其他原封不动”做过的尝试（均基于 WH/V75 分支演进，视觉与 Home 未动；都只在 `archive/versions` 归档，不进 `main`）：
 
 | 版本 | 做了什么（只动按键相关代码） | 离线验证 | 实车结果 | 处置结论 |
 |---|---|---|---|---|
-| **WH/V75** | 无 hook，保留 DiPO 原生按键路径（**当前开源 `main` 基线**） | VBF 解包逐字节通过 | **除播放/暂停间歇失灵外，其它全部完美** | 作为开源稳定基线 |
+| **WH/V75** | 无 hook，保留 DiPO 原生按键路径（**上一代开源基线 `v1.0.4-WH-V75-group`**） | VBF 解包逐字节通过 | **除播放/暂停间歇失灵外，其它全部完美** | 已被 `XL/V90`（V89 核心）取代，Release 保留作回滚对照 |
 | **WI/V76** | 内联 hook `UserInput`（VA `0x37828`）+ 仿 U10 `Presses` 去抖，调 DiPO `dipo_notify_ui_button_state`（RVA `0x72F44`），发 UI button `4` 的 `1/0` 状态（对应报告语义 `02`/`00`） | Unicorn 仿真与编译通过 | 实车**依然间歇失灵** | **废弃**。只加了去抖，没换掉底层发送通道，DiPO 原生通知仍丢事件 |
 | **WJ/V77** | 在 WI 基础上增加“新会话建立时清零 `key_held` 卡死状态位” | 编译/静态检查通过 | 实车**依然间歇失灵** | **废弃**。证明根因不是“跨会话残留 `held=1` 把下一次按下误判为 repeat 吃掉” |
 | **WK/V78** | 绕过按钮状态通知，遍历 DiPO 客户端 HID 列表（`client + 0x54`）找名为 `"Virtual Consumer Buttons"`（字符串 RVA `0x9F4CC`）的设备，调 `dipo_send_hid_report`（RVA `0x73D68`）发原生报告 `02`/`00` | 编译通过 | 实车**完全按不动（0% 响应）** | **废弃**。证明往该 HID 发送接口发 `02`/`00` 没有被 iPhone 接受（可能设备句柄不对、描述符不匹配或调用上下文错误） |
@@ -194,13 +195,80 @@ enum : unsigned { PlayPause=3, Next=4, Previous=5 };
 
 ---
 
-## 5. 如果后来者想继续修这条线：推荐的“最小风险”验证路径（不要像历史那样乱试）
+## 5. 第一轮留下的“最小风险”验证建议（历史记录，其中第 3 条在第二轮被验证）
 
 1. **先证伪 `/info` 假设（不用开车，成本最低）**：用 Windows 开发机旁路抓包（或车机内部本机环回抓包/内存读取）看 DiPO 发出的 `/info` `hidDevices` 列表里到底有没有 `2a2a2a2c`。如果没有，任何发往 `2a2a2a2c` 的 HID 报告都是无用功。
 2. **核对 `SEND_COMMAND`（`0xE470`）与 `dipo_send_hid_report`（`0x73D68`）的真实反汇编**：确认它们内部怎么组包、往哪个 socket 写、如何处理 CSeq，别再把 DiPO 内部字典函数名猜成 RTSP 透传器。
-3. **处理 release-only 事件的源头修复思路**：若证实 DiPO 只是丢 `down`（U10 注释指出的 Sensus 现象），则最小干预应当是在 **DiPO `UserInput` 入队前/回调处把只有 release 的孤立事件合成一个完整短脉冲**，走**已经实车证明能通的**原生 `02` 通道补发，而不是另起炉灶换 HID UUID 或换字节 `03`。注意：**这是给后续开发者的思路假设，尚未实车验证，绝不能写进代码就说“已修复”。**
+3. **处理 release-only 事件的源头修复思路**：若证实 DiPO 只是丢 `down`（U10 注释指出的 Sensus 现象），最小干预应是走**已经实车证明能通的原生通道**补发，而不是另起炉灶换 HID UUID 或换字节 `03`。→ 第二轮 WS/V86–WV/V89 最终选的是：**FDB 通道原样透传，Qt 媒体键事件（Sensus 交声音给 App 后确实会送给 Qt 窗口）由 DiPO 内 worker 调原生 `dipo_notify_ui_button_state(client,4,1/0)` 成对补发**，见第 6 节。
 4. **红线**：
    - 绝对不动 `app/shell.cpp` 的 `homeLeft`/`fullTries` 物理 Home 锁存逻辑；
    - 绝对不动 `map.c`/`display.c` 已实车验证的 960×720 V62 缩放、safeArea 和原生黑卡位置参数；
    - 每个候选包必须改新的两位字母后缀，避免车上跳过安装；
    - 未实车连续验证至少 **50 次短按（混合播放中/暂停中/高德 TTS 播报中/倒车退出后/半屏切回全屏后）无一次失灵**之前，文档和提交说明里只能写 `real_car_verified=false`。
+
+---
+
+## 6. 最终方案：WV/V89 双路径（当前 `main` 实现）
+
+> 实现在 `core/inside.c`、`core/inside.h`、`core/into.c`、`app/shell.cpp`。V89 的核心机器码与群友包 `XL/V90` 逐字节一致（见本节末的验证清单）。
+
+### 6.1 为什么要两条路
+
+Sensus 把方向盘 Play/Pause 送往两个地方，取决于当时的声音归属与路由：
+
+1. **FDB（DIPC → DiPO `UserInput::notifyKeyEvent`，VA `0x37828`）**：原厂 DiPO 自己处理并转发给 iPhone。WH/V75 的问题就出在这里的“丢 down / 只来 release / 短按没反应”。
+2. **Qt 窗口媒体键**：当 HMI 把声音交给我们的 App 窗口后，Sensus（`qwindows.dll` `QVICIFUserInterfaceEventCallback` → `ViewShell::eventFilter`）会把 Play/Pause 作为 Qt 键 `0x01000080`（MediaPlay）/ `0x01000085`（MediaPause）/ `0x01000086`（MediaTogglePlayPause）发给我们的窗口。U10 用自己的 `/info` + 自定义 Media HID 处理的就是这一类；而本机 DiPO 的 `DipoClient.dll` 上仪表用例 `D0` 已确认原生 Media HID 描述符 `LogicalMin=1 Max=4`（index 2 = `0xCD` Play/Pause），因此 DiPO 的 `button=4` 状态通知就是原厂“Play/Pause”。
+
+两条路都可能来键：只补 FDB 会漏掉 Qt 路，只拦 Qt 会漏掉 FDB 路（WS/V86 已暴露：路由切到收音机时按键由 DIPC 直接交 DiPO，不到 Qt）。所以 V89 让 **FDB 原样透传原厂**，**只把 Qt 路用原生 button 4 补发**，并做跨路径去重。
+
+### 6.2 各部件职责与关键常量
+
+| 部件 | 位置 | 行为 |
+|---|---|---|
+| FDB 观察钩子 | `into.c`（`KEY_UI_AT 0x37828`，WT 起的 `HOOK` 保留）+ `inside.c: inside_on_key` | 对**所有** FDB 按键 100% 返回原厂 `key_orig`（T7：type 0/1/2/5/99、press 0/1/2/3、NULL 事件，0 吞键、0 次发送）；只在 `type==2 (Play/Pause)` 且 `press==0` 时记录 `key_fdb_ms` 时间戳供去重，并顺带缓存 `key_ui_this`（`UserInput*`，当 `MEM(0xD03AC)` 为空时兜底） |
+| Qt `eventFilter` | `app/shell.cpp: ViewShell::eventFilter`（`shell_start` 里 `installEventFilter`） | 只处理 `QEvent::KeyPress(6)` / `KeyRelease(7)` 且键码 ∈ `{0x01000080, 0x01000085, 0x01000086}`；`isAutoRepeat()` 时直接 `return true`（0 次 tap）；`KeyPress` → 置 `mediaPressed=1` 并 `carplay_pp_tap()`；`KeyRelease` → 仅当 `mediaPressed != 1`（孤立 release，Sensus 只送松开）才 `carplay_pp_tap()`，然后清零。其余按键与非按键事件一律 `return false` 原样放行（Next/Prev/Home/字母键 T10：0 误发） |
+| 非阻塞邮箱 | `core/into.c: carplay_pp_tap()` + `inside.h` | App 只做 4 字节 `dipo_peek`/`dipo_poke` 把 DiPO 内存中的 `key_qt_seq` 加 1（`AT(key_qt_seq)`），**不跨进程阻塞、不在 GUI 线程做发送**；`inside.h` 里 `key_qt_seq` 偏移 2268，`INSIDE_MAGIC = 0x50414D41`，`sizeof(inside)=2292` |
+| DiPO 常驻 worker | `inside.c: inside_key_worker`（`ensure_key_worker` 在 `inside_on_info` 与 `inside_on_key` 中按需 `CreateThread(0, 16384, ...)`，Thread 句柄记 `key_worker_thread`） | 每 5ms 轮询 `key_qt_seq`（`DO_SLEEP` = `Sleep`），与 111 地图流生命周期无关；发现变化后先 `key_qt_done = req`，再调 `send_qt_play_pause(p)` |
+| 原生成对发送 | `inside.c: send_qt_play_pause` / `key_send_once` / `key_can_send` | 取 `client = MEM(MEM(0xD03AC)+4)`（`UserInput+4`，DiPO 原生 `0x379c8..0x379d0` 同款取值）；门禁 `client && MEM(client+0x68)==2 && MEM(client+4) && MEM(client+0x34)` 不满足则丢弃计数 `key_qt_dropped++`；去重：`now - key_fdb_ms < 300` 丢弃（同一次按压已走 FDB）；`now - key_qt_last_ms < 120` 丢弃（连按防抖）；随后 `dipo_notify_ui_button_state`（RVA `0x72F44`）发 `(client, 4, 1)`，`Sleep(40)`，发 `(client, 4, 0)`；发送失败重试：down 5 次 / up 20 次，每次间隔 10ms；任一步失败记 `key_last_ret=0xEE` 并 `key_qt_dropped++` |
+| 计数器 | `inside.h`：`key_seen/key_fires/key_passed/key_last_ret/key_dropped`（WU 遗留）与 `key_qt_seq/key_qt_done/key_fdb_ms/key_qt_last_ms/key_qt_fires/key_qt_dropped`（WV） | 只在 DiPO 内存，不写磁盘、不导出 |
+
+**为什么是“成对 down/up 间隔 40ms”而不是跟随真实按下时长**：Qt 路线来自 App 窗口的 `KeyPress/KeyRelease`，Sensus 在按键路由到 App 时可能只送 release 或把 down/up 合并；`dipo_notify_ui_button_state` 在 DiPO 里又是异步入队的（`0x72F44` 入队后立即返回），所以由 worker 串行地 `Sleep(40)` 保证 iPhone 收到干净的 `(4,1) → 40ms → (4,0)` 一次切换，不依赖真实手指时长。
+
+### 6.3 生命周期
+
+- worker 在 `/info` 处理（`inside_on_info` → `ensure_key_worker`）就已建立，因此**不依赖 111 仪表流是否已开始**；`inside_key_worker` 只等 `key_qt_seq` 变化，空闲时 5ms 一次 `Sleep`，CPU 占用可忽略。
+- `key_qt_seq` 是单调递增计数器，不需要清零；worker 初始 `seen = key_qt_seq`，迟到的旧请求不会重复发。
+- 相比 WT/V87：没有 600ms Tap 窗口、没有 `key_held` 状态机、不吞任何 FDB 按键（WU 遗留的 `key_held` 字段仅定义，不再参与 V89 逻辑）。
+
+### 6.4 离线验证清单（`verify_wv.log`，25 项全过）
+
+| 编号 | 验证内容 | 结果 |
+|---|---|---|
+| R1–R2 | `inside.o` `.text$in_m` 自包含（所有重定位为段内 Thumb BL）；`INSIDE_MAGIC=0x50414D41` 与 `inside` 偏移由真实工具链探针确认 | PASS |
+| C1–C5 | `shell_start` 调用 `QObject::installEventFilter` thunk；`ViewShell` vtable 恰有一处 `eventFilter` 且槽位符合 Qt5 布局（slot4=QObject::event、slot5=ours、slot6=timerEvent）；`into.o` 对外部 `inside_key_worker` 有重定位（`key_worker_addr` 取自真实 worker 入口） | PASS |
+| D0 | 实车 `DipoClient.dll` Media HID 描述符 `LogicalMin=1 Max=4`（index 2 = `0xCD` Play/Pause），证明 `button=4` 语义 | PASS |
+| T1 | Qt 邮箱 `9→10` → worker 恰发一对原生 `button=4`（state 1 然后 state 0），间隔**精确 40ms** | PASS |
+| T2 | 启动后模拟 5 小时+ 内 **300 次 Qt 按压**：每次都是干净的 `(1) → 40ms → (0)`，无衰减/无卡滞 | PASS |
+| T3 | FDB 按下 100ms 后又来 Qt tap → 作为重复丢弃（0 次发往 iPhone） | PASS |
+| T4 | FDB 按下 350ms 后的 Qt tap → 正常发送（真实的下一次按压永不被吞） | PASS |
+| T5 | DipoClient 会话门禁不满足（`!= RUNS`）时干净丢弃不崩溃，门禁恢复后下一次按压正常 | PASS |
+| T6 | down 入队瞬时失败（先返 5 后返 0）→ 10ms 后重试成功并发出 40ms 间隔的一对 | PASS |
+| T7 | FDB `0x37828` 钩子把全部按键原样透传给原厂 `key_orig`（type 0/1/2/5/99、press 0/1/2/3、NULL），0 吞键、0 次发送 | PASS |
+| T8 | 闭环普通按压：`KeyPress(0x80) → KeyRelease(0x86)` 返回 `(true,true)`，`key_qt_seq` 恰增 1，worker 发 1 对 | PASS |
+| T9 | 孤立 `KeyRelease` 产生 1 次 tap（iPhone 收到 1 对）；`autoRepeat` 的 `KeyPress` 返回 true 且 0 次 tap | PASS |
+| T10 | Next/Prev/Home/字母键（按下与松开）与非按键事件全部返回 false，排队 0 次 Play/Pause | PASS |
+| T11 | 200 次 App+DiPO 闭环按压（模拟 5 小时+）：每次 = 1 次 eventFilter tap + 1 对干净 `(4,1)/(4,0)` | PASS |
+| T12 | `CarPlayWV.exe` 只引用 `COREDLL.dll` 与 `Qt5*.dll`（无蓝牙/iPod/其它 DLL） | PASS |
+| T13–T14 | 去掉 WV 新增后 `shell.cpp` 与 WU 逐字节一致（Home/全屏/卡片/布局 100% 未动）；`main.cpp`/`qt_min.h`/`view.h`/`qt.imports`/图标与 QML 图与 WU 逐字节一致 | PASS |
+| VBF1–VBF4 | 包内恰一个 EXE（`CarPlayWV.exe`，SHA256 与构建产物一致）；17 个包文件解包 SHA256 与 pkg 一致；Manifest `PackageID=0xB9 / AppVer=89 / BuildVersion=v1.0.4-WV-V89`；QML 版本 `WV-V89` 且沃尔沃/Logo/签名图与 WU 逐字节一致 | PASS |
+
+> 状态标注：`ALL 25 WV MACHINE-CODE, CLOSED-LOOP & VBF CHECKS PASSED (real_car_verified=false, pending on-car soak test).`
+> 群友版 `XL/V90` 由同一份核心源码构建，`tools/build_group.py --release` 另做了 VBF 头、解包逐字节、品牌/PE 导入审计、Manifest、QML 免责声明与 JL 图标校验（见 `CHANGELOG.md`）；两个 EXE 的 `.text` 段 733,184 字节中仅 131 字节不同（均为字符串地址偏移），`inside_key_worker`、`inside_on_key`、`ViewShell::eventFilter`、`carplay_pp_tap` 在相同 VA 逐字节一致。
+
+### 6.5 给实车验证者的建议
+
+1. 刷入后至少做 **50 次短按**（播放中 / 暂停中 / 高德语音播报中 / 倒车退出后 / 半屏切回全屏后交替），记录是否全部一次生效；
+2. 同时确认 **Next/Prev/Siri/音量键** 行为与原厂完全一致（V89 对 FDB 100% 透传）；
+3. 若出现“按一次跳两次”，先查是否为 FDB 与 Qt 同时到达且间隔 > 300ms（可把 `inside.c` 中 `key_fdb_ms` 窗口调大再试，但需重新跑离线验证）；
+4. 若出现“完全没反应”，检查 worker 是否建立（`/info` 是否触发 `ensure_key_worker`）、会话门禁 `MEM(client+0x68)==2` 是否满足。
+5. 实车长时验证通过前，任何发布说明请保留 `real_car_verified=false` 字样。

@@ -27,7 +27,7 @@
   - `开源免费软件 · 仅供交流 · 严禁转卖`（关于该声明与 GPLv2 法律边界的关系，见 [license-and-boundaries.md](license-and-boundaries.md)）；
   - 非沃尔沃官方出品声明；
   - 风险自担提示。
-- **右上角版本号**：`id: verText`（`objectName: "verText"`），`text: "WH · V75"`，同时根属性 `property string appVersion: "WH-V75"`。后者供外部脚本/测试核对版本一致性，前者直接肉眼可见。**改版本必须同步改这两处和 `app.conf`**（脚本 `tools/build_group.py` 已自动完成）。
+- **右上角版本号**：`id: verText`（`objectName: "verText"`），`text: "XL · V90"`，同时根属性 `property string appVersion: "XL-V90"`（当前默认群友版；每次发布用 `tools/build_group.py` 同步）。后者供外部脚本/测试核对版本一致性，前者直接肉眼可见。**改版本必须同步改这两处和 `app.conf`**（脚本 `tools/build_group.py` 已自动完成）。
 - **左下角仪表地图开关**：`56×56` 圆角/圆形触摸区，图标为 `qml/map_on.png` / `map_off.png`，在 `safeX` 内侧下方；`Component.onCompleted` 默认发 `command(4, 30)` 打开仪表 30fps 地图，点击切换发 `command(4, 0)` 关闭或 `command(4, 30)` 开启。这里的 `command(4, ...)` 对应 C 层暴露给 QML 的命令通道中的仪表地图开关类型。
 
 ## 3. C++ 窗口层：`shell.cpp` 为什么手写 meta-object

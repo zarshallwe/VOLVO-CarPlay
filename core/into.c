@@ -96,6 +96,58 @@ u32 into_room(u32 bytes)
   0x05, 0x01, 0x09, 0x30, 0x15, 0x00, 0x26, 0xFF, 0x7F, 0x75, 0x10, 0x95, 0x01, 0x81, 0x02,  0x09, 0x31, 0x81, 0x02,  0xC0
 static const u8 SCREEN[SCREEN_BYTES] = { 0x05, 0x0D, 0x09, 0x04, 0xA1, 0x01,  ONE_FINGER,  ONE_FINGER,  0xC0 };
 
+/* WT: Play/Pause hook on DiPO.exe's own UserInput::notifyKeyEvent (VA 0x37828; sole caller is DIPC key handler 0x1EF40).
+ * Same 8-byte trampoline and safety checks as WI (stock words or an earlier inside thunk of ours, VirtualProtectEx RWX
+ * window + restore, FlushInstructionCache, read-back). Only Play/Pause (type 2) is handled inside; all other keys pass
+ * straight to stock via key_orig. If an unexpected hook is found, left stock and never retried until DiPO restarts. */
+#define KEY_UI_AT 0x37828u
+#define KEY_UI_BACK 0x37830u
+#define KEY_W0 0xE1A0C00Du      /* mov ip, sp */
+#define KEY_W1 0xE92D0003u      /* push {r0, r1} */
+#define KEY_W2 0xE92D5010u      /* push {r4, ip, lr} */
+#define KEY_SUBSP 0xE24DD068u   /* sub sp, sp, #0x68 (checked only, never patched) */
+#define KEY_LDR_PC 0xE51FF004u  /* ldr pc, [pc, #-4]: at 0x37828 reads word at 0x3782C */
+static u32 key_checked, key_fails;
+static int key_stopped;
+
+static void key_hook(u32 now)
+{
+  if (key_stopped || which >= LIBRARIES || !LIBRARY[which].map || !into_at) return;       /* IHU 3.2 (SUM_32) only */
+  if (key_checked && now - key_checked < 500) return;
+  key_checked = now | 1;
+  u32 w[4] = { 0 }, mine[2] = { KEY_LDR_PC, AT(key_thunk) };
+  if (!dipo_peek(KEY_UI_AT, w, sizeof w)) return;
+  if (w[0] == mine[0] && w[1] == mine[1]) { key_fails = 0; return; }                     /* already hooked to this inside */
+  if (w[2] != KEY_W2 || w[3] != KEY_SUBSP) { LOGE("[keys] UserInput prologue %x %x not stock: Play/Pause left stock", w[2], w[3]); key_stopped = 1; return; }
+  if (w[0] != KEY_W0 || w[1] != KEY_W1) {
+    u32 kt[3] = { 0 }, head = 0;
+    int ours = w[0] == KEY_LDR_PC && w[1] && dipo_peek(w[1], kt, sizeof kt) && kt[0] == 0xE59FC000 && kt[1] == 0xE59FF000 &&
+      dipo_peek(kt[2], &head, 4) && head >= 0x50414D3Cu && head <= INSIDE_MAGIC;           /* only our own earlier inside (WI..WT) */
+    if (!ours) { LOGE("[keys] UserInput head is %x %x (not stock, not ours): Play/Pause left stock", w[0], w[1]); key_stopped = 1; return; }
+  }
+  u32 kt_mine[4] = { 0 }, orig_mine[4] = { 0 };
+  if (!dipo_peek(AT(key_thunk), kt_mine, sizeof kt_mine) || !dipo_peek(AT(key_orig), orig_mine, sizeof orig_mine)) return;
+  if (kt_mine[2] != into_at || orig_mine[0] != KEY_W0 || orig_mine[1] != KEY_W1 || orig_mine[2] != KEY_LDR_PC || orig_mine[3] != KEY_UI_BACK) return;
+  HANDLE proc = dipo_process(), core = dll_load("coredll.dll");
+  int (*protect)(HANDLE, void *, u32, u32, u32 *) = dll_function(core, "VirtualProtectEx");
+  void (*flush)(HANDLE, const void *, DWORD) = dll_function(core, "FlushInstructionCache");
+  u32 old = 0, back = 0;
+  if (protect && protect(proc, (void *)KEY_UI_AT, 8, 0x40, &old)) {          /* PAGE_EXECUTE_READWRITE */
+    dipo_poke(KEY_UI_AT, mine, 8);
+    protect(proc, (void *)KEY_UI_AT, 8, old, &back);
+  } else {
+    dipo_poke(KEY_UI_AT, mine, 8);
+  }
+  if (flush) flush(proc, (void *)KEY_UI_AT, 8);
+  u32 got[2] = { 0 };
+  if (dipo_peek(KEY_UI_AT, got, 8) && got[0] == mine[0] && got[1] == mine[1]) {
+    LOG("[keys] Play/Pause DiPO UserInput hook active at %x -> %x (klusek Tap 600ms; Next/Prev/Siri stock)", KEY_UI_AT, AT(key_thunk));
+    key_fails = 0;
+    return;
+  }
+  if (++key_fails >= 15) { LOGE("[keys] Play/Pause hook could not be written after %u tries; left stock", key_fails); key_stopped = 1; }
+}
+
 static int install(void)                               /* 1: it is there; 0: not yet; below 0: INTO_... */
 {
   u32 hook[3] = { 0 }, server = server_now(hook), client = word(build->client), theirs = 0;
@@ -121,7 +173,7 @@ static int install(void)                               /* 1: it is there; 0: not
   into_has_map = LIBRARY[which].map;
   HANDLE core = dll_load("coredll.dll"), ws = dll_load("ws2.dll");
   BOOL (*flush)(HANDLE, const void *, DWORD) = dll_function(core, "FlushInstructionCache");
-  static const struct { int net; const char *name; } DOES_NAME[DOES] = { { 0, "CreateThread" }, { 0, "WaitForSingleObject" }, { 0, "CloseHandle" }, { 1, "accept" }, { 1, "recv" }, { 1, "closesocket" }, { 1, "ioctlsocket" }, { 1, "select" }, { 0, "GetTickCount" } };
+  static const struct { int net; const char *name; } DOES_NAME[DOES] = { { 0, "CreateThread" }, { 0, "WaitForSingleObject" }, { 0, "CloseHandle" }, { 1, "accept" }, { 1, "recv" }, { 1, "closesocket" }, { 1, "ioctlsocket" }, { 1, "select" }, { 0, "GetTickCount" }, { 0, "Sleep" } };
   void (*const HOOK[HOOKS])(void) = { inside_info, inside_session, inside_setup, inside_report };
   u32 from = (u32)inside_begin & ~1u;                  /* a function's address has the lowest bit set: Thumb */
   u32 code = ((u32)inside_end & ~1u) - from, data = (sizeof(inside) + 15) & ~15u, front = (data + code + 4095) & ~4095u;
@@ -134,6 +186,11 @@ static int install(void)                               /* 1: it is there; 0: not
   if (!at) { LOGE("[inside] no memory in DiPO.exe, error %u", GetLastError()); goto end; }
   p->magic = INSIDE_MAGIC; p->bytes = front; p->lib = lib; p->at = LIBRARY[which].at; p->input = build->input;
   p->reader = at + data + ((u32)inside_reader - from);
+  p->key_worker_addr = at + data + ((u32)inside_key_worker - from);
+  /* Play/Pause hook thunks inside this inside block (address copied to DiPO together with the struct) */
+  p->key_thunk[0] = 0xE59FC000; p->key_thunk[1] = 0xE59FF000; p->key_thunk[2] = at;
+  p->key_thunk[3] = at + data + ((u32)inside_key - from);
+  p->key_orig[0] = KEY_W0; p->key_orig[1] = KEY_W1; p->key_orig[2] = KEY_LDR_PC; p->key_orig[3] = KEY_UI_BACK;
   for (int i = 0; i < HOOKS; i++) {
     p->thunk[i][0] = 0xE59FC000; p->thunk[i][1] = 0xE59FF000; p->thunk[i][2] = at;
     p->thunk[i][3] = at + data + ((u32)HOOK[i] - from);
@@ -159,9 +216,21 @@ int into_ready(u32 now)
   if (refused) return refused;
   if (tried && now - tried < (into_at ? 30u : 100u)) return into_at != 0;      /* the iPhone asks soon after there is a server */
   tried = now | 1;
-  if (into_at) { attach(); return 1; }
+  if (into_at) { attach(); key_hook(now); return 1; }
   int is = install();
   if (is < 0) refused = is;
+  if (is > 0) key_hook(now);
   return is;
 }
-void into_gone(void) { into_at = 0; refused = 0; }     /* DiPO.exe has ended, and with it all that was in it */
+void into_gone(void) { into_at = 0; refused = 0; key_checked = key_fails = 0; key_stopped = 0; }     /* DiPO.exe has ended, and with it all that was in it */
+
+/* WV: called by ViewShell::eventFilter in the app's Qt window on a Qt Play/Pause action. Only bumps the mailbox
+ * counter in DiPO's inside structure; our thread inside DiPO.exe sends the native (4,1)/(4,0) pair via 0x72F44. */
+void carplay_pp_tap(void)
+{
+  u32 seq;
+  if (!into_at) return;
+  if (!dipo_peek(AT(key_qt_seq), &seq, 4)) return;
+  seq++;
+  dipo_poke(AT(key_qt_seq), &seq, 4);
+}

@@ -79,6 +79,21 @@ def main():
         errs.append(f'app.conf PartNumber must be 31667039{suffix} (match current suffix), got {conf.get("PartNumber")}')
     if not os.path.isfile(os.path.join(ROOT, "app", "icon.png")) or not os.path.isfile(os.path.join(ROOT, "app", "qml", "vocao_logo.png")):
         errs.append("missing group icon.png or vocao_logo.png")
+    if os.path.isfile(os.path.join(ROOT, "app", "qml", "brand_logo.png")):
+        errs.append("self-use brand_logo.png must not exist in group app/qml/")
+    for dp, dn, fn in os.walk(os.path.join(ROOT, "app")):
+        dn[:] = [d for d in dn if d != "build"]
+        for f in fn:
+            if f.lower().endswith(".png"):
+                continue
+            p = os.path.join(dp, f)
+            try:
+                t = open(p, encoding="utf-8").read()
+            except UnicodeDecodeError:
+                continue
+            for bad in ("CarPlay Ultra", "CarPlayUltra", "CarPlayWV"):
+                if bad in t:
+                    errs.append(f"self-use brand string '{bad}' found in group app file: {os.path.relpath(p, ROOT)}")
 
     # 4) Required license/notice files
     for rel in ("LICENSE", "NOTICE.txt", "app/NOTICE.txt", "ihu/openihu/LICENSE", "third_party/ffmpeg/COPYING.LGPLv2.1", "AGENTS.md"):

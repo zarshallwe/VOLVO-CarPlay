@@ -2,9 +2,9 @@
 #pragma once
 #include "util.h"
 
-enum { INSIDE_MAGIC = 0x50414D3C, INSIDE_ROOM = 512 << 10, INSIDE_RING = 1 << 20, INSIDE_SETTINGS = 512 };      /* the magic is raised with every change of this file or of inside.c */
+enum { INSIDE_MAGIC = 0x50414D41, INSIDE_ROOM = 512 << 10, INSIDE_RING = 1 << 20, INSIDE_SETTINGS = 512 };      /* the magic is raised with every change of this file or of inside.c */
 enum { HOOK_INFO, HOOK_SESSION, HOOK_SETUP, HOOK_REPORT, HOOKS };
-enum { DO_THREAD, DO_WAIT, DO_CLOSE, DO_ACCEPT, DO_RECV, DO_CLOSESOCKET, DO_IOCTL, DO_SELECT, DO_TICKS, DOES };
+enum { DO_THREAD, DO_WAIT, DO_CLOSE, DO_ACCEPT, DO_RECV, DO_CLOSESOCKET, DO_IOCTL, DO_SELECT, DO_TICKS, DO_SLEEP, DOES };
 /* Two fingers. A report has for each its number, whether it is down, and x and y from 0 to 32767, the lower byte first. The unit's own has one finger, without a number */
 enum { ONE_BYTES = 5, FINGER_BYTES = 6, TWO_BYTES = 2 * FINGER_BYTES, SCREEN_BYTES = 119, OWN_MOST = 72 };
 enum { MISSED_NOTHING, MISSED_SESSION, MISSED_CALLER, MISSED_OTHER, MISSED_SCREEN, MISSED_TIE };      /* no session was seen; another caller; another session's; the library has no touch screen; that belongs to no or another session */
@@ -24,7 +24,7 @@ typedef struct {
 } lib_places;
 
 typedef struct {
-  /* written by into.c / map.c of this core before anything runs */
+  /* written by Lysview before anything runs */
   u32 magic, bytes;                                    /* bytes: of all, the buffers too */
   u32 lib;                                             /* where DipoClient.dll is */
   lib_places at;
@@ -32,7 +32,7 @@ typedef struct {
   u8 screen[SCREEN_BYTES + 1];                         /* the description with two fingers */
   u32 thunk[HOOKS][4];                                 /* ARM: ldr ip, [pc]; ldr pc, [pc]; this structure; the function */
   u32 does[DOES];                                      /* functions of coredll.dll and ws2.dll, which are at the same place in every program */
-  u32 reader;                                          /* address of inside_reader in DiPO.exe memory (the C function pointer itself has no external linkage there) */
+  u32 reader;                                          /* where inside_reader is there: a function's address in the code itself would be Lysview's */
   u32 width, height, wide_mm, high_mm, fps;
   u32 safe[4];                                         /* x, y, width, height of what can be seen between the gauges */
   u8 *room, *ring;
@@ -42,7 +42,7 @@ typedef struct {
   char k_props[12], k_adj[24], k_corner[12], k_limui[12], k_limels[20];  /* VN: properties, adjacentViewAreas, cornerMasks, limitedUI, limitedUIElements */
   char u_update[20], k_vidx[16], k_anim[28];                         /* VN: updateViewArea, viewAreaIndex, animationDurationMillis */
   char k_night[12], u_night[16], k_uiam[20], k_uias[24], k_mapam[20], k_mapas[24]; /* WH: UQ/VA proven native dark turn card appearance keys (all strings before on) */
-  /* written by map.c / pinch.c of this core at any time */
+  /* written by Lysview at any time */
   volatile u32 on, key_wanted;                         /* on: the map; not before it has room and ring */
   volatile u32 pinch, by_car;                          /* pinch: from the next connection on; by_car: a slide with two fingers does what the car's icon in CarPlay does */
   char url[96];
@@ -59,14 +59,26 @@ typedef struct {
   u8 settings[INSIDE_SETTINGS];                        /* the stream's last ones, for a Lysview that starts later */
   volatile u32 put;                                    /* counts all bytes ever put into the ring: { bytes, kind }, then the data, filled up to 4 */
   volatile u32 start;                                  /* what it was when this stream came */
+  /* Play/Pause in DiPO: inline hook on UserInput::notifyKeyEvent (VA 0x37828), U10 Presses down/up completion policy (WU) */
+  u32 key_thunk[4];                                    /* ARM: ldr ip, [pc]; ldr pc, [pc]; this inside*; inside_key (Thumb) */
+  u32 key_orig[4];                                     /* ARM: stock UserInput's first 2 words + ldr pc to stock KEY_UI_AT+8 (0x37830) */
+  volatile u32 key_held, key_held_at;                  /* native down sent, release not yet sent; and GetTickCount tick of that down (10 s stale guard only) */
+  volatile u32 key_seen, key_fires, key_passed, key_last_ret, key_dropped;   /* counters in DiPO memory only */
+  /* WV: Play/Pause dual-path delivery. FDB route (0x37828) stays 100% stock; Qt media-key route (0x01000080/85/86)
+   * is caught in ViewShell::eventFilter in the app and signals this mailbox to a thread running inside DiPO.exe. */
+  u32 key_worker_addr, key_worker_thread;              /* worker entry in DiPO memory (Thumb addr), its thread handle (0 until started) */
+  u32 key_ui_this;                                    /* UserInput* seen on 0x37828, fallback for MEM(0xD03AC) */
+  volatile u32 key_qt_seq, key_qt_done;                /* written by carplay_pp_tap() in app / consumed by worker in DiPO */
+  volatile u32 key_fdb_ms, key_qt_last_ms, key_qt_fires, key_qt_dropped;  /* cross-path de-dup ticks and counters in DiPO memory */
 } inside;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void inside_begin(void), inside_end(void);
-void inside_info(void), inside_session(void), inside_setup(void), inside_report(void);
+void inside_info(void), inside_session(void), inside_setup(void), inside_report(void), inside_key(void);
 u32 inside_reader(inside *p);
+u32 inside_key_worker(inside *p);
 #ifdef __cplusplus
 }
 #endif

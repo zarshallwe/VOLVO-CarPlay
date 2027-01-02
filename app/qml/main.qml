@@ -25,7 +25,7 @@ Item {
     property int route: 0
     property int lent: 0
     property int pinch: 0
-    property string appVersion: "WH-V75"
+    property string appVersion: "XL-V90"
 
     // Upstream CarPlay-Core example interaction model (IHU 3.2 never stops/rejoins the session)
     property bool shown: layoutState === 3 || layoutState === 4
@@ -112,7 +112,7 @@ Item {
         Text {
             id: verText
             objectName: "verText"
-            text: "WH · V75"
+            text: "XL · V90"
             color: "#8A8F98"
             font.pixelSize: stage.height < 500 ? 15 : 18
             x: stage.width - width - 20

@@ -1,6 +1,6 @@
 # 架构总览与模块边界
 
-本文面向想读懂、修改或排障这套 CarPlay 核心的开发者。所有描述均以 `main`（群友 `WH/V75` 核心）源码为准。
+本文面向想读懂、修改或排障这套 CarPlay 核心的开发者。所有描述均以 `main`（群友版 `XL/V90`，核心基线 = 自用版 V89/WV 源码）为准；WH/V75→V89 的核心差异只涉及仪表 111 注入（`initialURL`）、`map.c` 的 safeArea/物理尺寸与播放/暂停键双路径（见 `steering-media-keys.md` 第 6 节），主屏/注入/缩放架构未变。
 
 ## 1. 车机上到底有几个进程、代码在哪里跑？
 
@@ -45,19 +45,19 @@
 
 ## 2. 各源文件分工
 
-| 文件 | 运行进程 | 职责 | 是否 WH 改动 |
+| 文件 | 运行进程 | 职责 | 相对上游是否改动（V89 基线） |
 |---|---|---|---|
 | `core/carplay.c` | App | 顶层状态机、查找 `DiPO.exe` 与 `DipoClient.dll`、校验 `DiPO.exe` BuildID（FNV-1a）、主屏 `displayPanels`/`initialVideoStreams` 尺寸注入、会话建立/结束/重连、`dim_map(rate)` 开关状态 | 是（`places.ui`、45fps、`our_size`） |
 | `core/carplay_core.h` / `internal.h` | 共享 | 常量（`MAP_ID`、流类型、状态枚举）、模块接口 | 是 |
 | `core/into.c` | App | 校验 `DipoClient.dll` 的 `CODE_32`（58 段代码字累加 FNV-1a = `0xFFAB90C8`）；分配远程内存、搬运 `[inside_begin, inside_end)` 代码与 `inside` 数据、设置 ARM thunk、挂 `server` 两个回调与 `attach()` 恢复钩子 | 是 |
-| `core/inside.h` | 两边共享布局 | `struct inside` 内存布局（偏移两端一致：`map.c` 用 `offsetof` 直接 poke `inside` 字段）、`MAP_STREAM = 111`、环形缓冲常量 | 是（`INSIDE_MAGIC=0x50414D3C`） |
+| `core/inside.h` | 两边共享布局 | `struct inside` 内存布局（偏移两端一致：`map.c` 用 `offsetof` 直接 poke `inside` 字段）、`MAP_STREAM = 111`、环形缓冲常量 | 是（V89：`INSIDE_MAGIC=0x50414D41`） |
 | `core/inside.c` | **注入后在 `DiPO.exe` 内执行** | 自包含 Thumb C 代码：改 `/info`、钩 session SETUP 回调、拦截 111 SETUP 并开端口监听、接收/解密 111 包写 ring、发 `forceKeyFrame`、`showUI`、`updateViewArea`、`setNightMode` | 是（核心创新所在） |
 | `core/map.c` | App | 管理仪表地图开关（`on`）、URL、宽高/safeArea/fps、从 ring 取解密包（区分 `OP_PICTURE` 与 `OP_SETTINGS`）、`carplay_keys()` 保护性关键帧限流、与中控状态联动 | 是（V62 960×720、URL） |
 | `core/map_video.c` / `map_decode.c` / `h264/` | App | 用内置的 FFmpeg H.264 精简解码器解码 111 NALU 流为 NV12 帧 | 上游沿用 |
 | `core/display.c` / `plane.c` | App | 图层窗口管理、`row_of_960` 把 `960×720` NV12 缩到 `640×480` ARGB（或普通 `640×480` 1:1 路径）、写平面显存 | 是（`top_of=0`、`row_of_960`） |
 | `core/pinch.c` | App | 双指捏合/缩放触摸合成（把仪表层上的两指手势转换为发给 iPhone 的触摸报告）；双指同向滑动映射车机返回图标（受 `inside.c` 支持） | 是 |
 | `core/video.c` | App | 中控主屏 `110` 视频流接收与解码缓冲 | 是（沿用较早上游分支实现） |
-| `app/shell.cpp` | App | 窗口层状态：Logo 点击进全屏、物理 Home 锁存 `homeLeft`、取消重试 `fullTries`、响应 `command(4, fps)` 开关仪表地图 | 群友版 |
+| `app/shell.cpp` | App | 窗口层状态：Logo 点击进全屏、物理 Home 锁存 `homeLeft`、取消重试 `fullTries`、响应 `command(4, fps)` 开关仪表地图；V89 起含 Qt 媒体键 `eventFilter`（只接 Play/Pause） | 群友版 |
 | `app/qml/main.qml` | App UI | Logo 呼吸动效、左下地图开关图标、版本号文本、安全区布局与免责声明 | 群友版 |
 
 ## 3. 中控主屏 `110` 与仪表 `111` 的关系
@@ -81,7 +81,7 @@
    - 所有库函数/系统 API 都通过 `LIB(offset)`（即 `p->lib + RVA`）或 `p->does[i]` 间接调用。`p->lib` 是运行时探测出的 `DipoClient.dll` 基址，`p->does[]` 是注入前从 `coredll.dll`/`ws2.dll` 查好填进去的函数地址表（见 `into.c:124` 的 `DOES_NAME`）。
 3. **不能用依赖编译器运行时除法库的表达式**：例如 32 位硬件除法指令或 64 位除法如果触发 libgcc/zig 编译器 `__aeabi_uidivmod` 外部调用，链接符号在复制到 `DiPO.exe` 后不存在。因此 `scale_of()` 之类的地方用移位/减法手写缩放换算，并且 `test_a9.py` 专门检查 IHU 3.0 不支持的指令（如某些硬件除法/VFP 指令变体）。对 32 位整数常量除法，编译器通常优化成乘法移位，但**任何改动都要在 ARM 模拟器或反汇编确认没有生成外部 bl 调用**。
 4. **栈与对齐**：`HOOK` 裸函数宏（`inside.c:49-51`）在进入 C 函数前保存 `r0-r11, lr`，`mov r4, sp`、`bic r5, r4, #7` 强制 8 字节栈对齐（ARM AAPCS 调用约定要求），返回时恢复。修改 `HOOK` 汇编必须保持 64 位参数按偶数寄存器对齐等规则（`inside.c` 顶部注释专门提到了 `FN(f7, LIB(KEY_NEW))` 需要 `r0, r1, r2, r3` 对齐拆 64 位参数并扩展为 `u32`）。
-5. **`INSIDE_MAGIC` 必须随 `inside.h` 布局或 `inside.c` 改变而递增**：`inside.h:5` 注释写明了这一点。WH 使用 `0x50414D3C`（WL 用 `0x50414D40`）。App 与 `DiPO.exe` 若混用旧进程内残留代码（未重启 `DiPO.exe` 时升级测试）或结构体布局对不上，靠 magic 和大小校验识别；magic 不匹配时 `into.c` 走替换路径，且保留旧内存不释放（注释：`the iPhone may be using it`），防止 iPhone 正在读旧缓冲区时崩溃。
+5. **`INSIDE_MAGIC` 必须随 `inside.h` 布局或 `inside.c` 改变而递增**：`inside.h:5` 注释写明了这一点。WH 使用 `0x50414D3C`（WL 用 `0x50414D40`），**V89 起为 `0x50414D41`**（`sizeof(inside)=2292`，尾部新增 `key_worker_addr/key_worker_thread/key_ui_this/key_qt_seq/key_qt_done/key_fdb_ms/key_qt_last_ms/key_qt_fires/key_qt_dropped`）。App 与 `DiPO.exe` 若混用旧进程内残留代码（未重启 `DiPO.exe` 时升级测试）或结构体布局对不上，靠 magic 和大小校验识别；magic 不匹配时 `into.c` 走替换路径，且保留旧内存不释放（注释：`the iPhone may be using it`），防止 iPhone 正在读旧缓冲区时崩溃。
 
 ## 5. 状态与数据流细节
 
@@ -107,7 +107,7 @@
 
 ## 6. 与上游 main 的关系和刻意保留的差异
 
-`WH` 核心并不是从 GitHub 最新 `nis057489/Sensus-CarPlay-Core` main 简单改几行得来的，而是从**较早的上游分叉**一路在实车上迭代（UQ/V32 → V40 → V62 → WH/V75）到稳定。相对当前上游 main：
+`main`（V89）核心并不是从 GitHub 最新 `nis057489/Sensus-CarPlay-Core` main 简单改几行得来的，而是从**较早的上游分叉**一路迭代（UQ/V32 → V40 → V62 → WH/V75 → V89/WV）到当前基线。相对当前上游 main：
 
 - 去掉了 `08B3C81F` BuildID 和 `display30.c` 的部分新重构（IHU 3.0 部分表仍保留但 `CODE_30.map=0`，不代表支持 IHU 3.0 仪表地图）。
 - 主屏 fps 声明为 **45** 而非上游 main 的 **60**（与 30fps 仪表地图并发实测稳定）。

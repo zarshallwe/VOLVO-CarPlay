@@ -135,14 +135,14 @@ static u32 *ready;
 static u32 ready_dots, ready_number;
 static int ready_plane = -1;
 
-static int top_of(const plane *p) { (void)p; return 0; }      /* full 480-row plane (Top=0, Lines=480): no reserved text strip, no top/bottom black band */
+static int top_of(const plane *p) { (void)p; return 0; }      /* VG: UQ/V32 fills all 480 plane rows (Top=0, Lines=480); the 640x480 map starts at row 0 with no black bands */
 
-/* WH/V75 (carried over from V62; first tried on VT/V61): map.c asks the phone for a 960x720 stream — 1.5x the 640x480 layer on both axes at the same physical
+/* VT/V61: map.c now asks the phone for a 960x720 stream — 1.5x the 640x480 layer on both axes at the same physical
  * DPI (165x124 mm against 110x83) — so the phone itself draws the map, road names, arrows and the turn/ETA cards
  * smaller. Copied 1:1 that stream would be cropped, so it is reduced back to 640x480 here: every 3x3 block of input
  * dots becomes 2x2 output dots, area-averaged. Everything shrinks together by ~65% while the picture still fills the
  * whole layer — no black frame, no cropping, no picture-in-picture. A phone that answers with a plain 640x480 stream
- * takes the old 1:1 path below and looks exactly as before. No phone frame is cropped and no border is padded. */
+ * takes the old 1:1 path below and looks exactly as before. */
 static void row_of_960(u32 *row, int k, const u8 *y, const u8 *uv)
 {
   int odd = k & 1, r0 = (k / 2) * 3 + odd, wy0 = odd ? 1 : 2, wy1 = odd ? 2 : 1;
