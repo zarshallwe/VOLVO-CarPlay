@@ -5,7 +5,7 @@ Item {
     width: 768
     height: 1024
 
-    // Properties written by the unmodified upstream shell.cpp
+    // Properties written by the shell.cpp
     property int safeX: 10
     property int safeY: 56
     property int safeWidth: 748
@@ -25,30 +25,20 @@ Item {
     property int route: 0
     property int lent: 0
     property int pinch: 0
-    property string appVersion: "XL-V90"
+    property string appVersion: "XM-V91"
 
-    // Upstream CarPlay-Core example interaction model (IHU 3.2 never stops/rejoins the session)
+    // The shell owns both automatic entry and explicit requests.
     property bool shown: layoutState === 3 || layoutState === 4
     property bool full: layoutState === 4
     property bool showing: full && cpActive === 1 && live === 2
-    property bool wantPicture: full && cpActive === 1   /* CarPlay picture only after logo tap */
 
     property bool mapOffByUser: false
 
     signal fullScreenAsked()
     signal command(int what, int value)
 
-    onWantPictureChanged: command(2, root.wantPicture ? 1 : 0)
-    onCarChanged: if (car === 2 && root.wantPicture) root.command(2, 1)
-
     function tapLogo() {
-        // User tap: ask shell.cpp for full view (it retries until state 4, never stuck in half-screen);
-        // once in full view, wantPicture pulls the stream; if already in full view without picture, retry stream here.
         root.fullScreenAsked();
-        if (root.car === 2 && root.live < 2) {
-            if (root.size === 0) root.command(1, 1);
-            root.command(2, 1);
-        }
     }
 
     function toggleMap() {
@@ -67,7 +57,7 @@ Item {
     }
 
     // Signals to shell.cpp are connected AFTER QML Component.onCompleted (in shell_qml_loaded after setSource).
-    // Run boot sync 200 ms later so command/fullScreenAsked reliably reach shell.cpp.
+    // Run boot sync 200 ms later so the map command reliably reaches shell.cpp.
     Timer {
         id: bootSync
         objectName: "bootSync"
@@ -75,7 +65,6 @@ Item {
         repeat: false
         running: true
         onTriggered: {
-            root.command(2, root.wantPicture ? 1 : 0);
             root.command(4, root.mapOffByUser ? 0 : 30);
         }
     }
@@ -213,7 +202,7 @@ Item {
             Text {
                 id: verText
                 objectName: "verText"
-                text: "XL · V90"
+                text: "XM · V91"
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: Math.round(48 * stage.factor)
                 font.pixelSize: Math.round(19 * stage.factor)

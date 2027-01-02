@@ -25,6 +25,10 @@ STORIES += [s + "_30" for s in ("plane", "small", "menu", "jam", "playerless", "
                                 "rejoin", "rejoinpause", "rejoinsilent", "rejoinmutekept", "rejoinagain", "rejoinagain2", "rejoinagain3", "rejoinagain4", "rejoinagain5", "rejoinagain6", "rejoinagain7", "rejoincall", "rejoinlost", "rejoinself", "rejoinpulled", "rejoinend", "rejoinyank", "rejoinlate", "rejoinjam", "rejointired", "rejoinmark", "rejoinmend", "rejoinmend2", "stillfull", "notfull", "beginjam", "beginlost", "crossed", "rejoincamera", "rejoinpending", "rejoincovered", "rejoinring", "rejoinonce", "rejoinoff", "rejoinother", "otherphone", "rejoinendjam",
                                 "drawnwell", "drawncut", "drawnturn", "drawnpile", "drawnfails", "drawnslower",
                                 "takes", "takescamera", "takescall", "takesmenu", "takesend", "takesnew", "takeslate", "noyes", "noyessoon", "noyeslate", "noyesnever", "noyesafter", "noyescamera", "noyescall", "noyesmenu", "noyesend", "noyescovered", "noyesnew")] + ["race", "race2"]
+# Opt-in because the example's page has a different window contract.
+if len(sys.argv) > 1 and sys.argv[1] in ("volvo", "volvo_new", "volvo_boot", "volvo_busy", "volvo_wait"):
+    os.environ.setdefault("APP_PKG", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "build", "pkg"))
+    STORIES.append(sys.argv[1])
 if "--shard" in sys.argv:                                                     # 2/6: only the second sixth of them, for several PCs at once
     i = sys.argv.index("--shard"); at, of = map(int, sys.argv[i + 1].split("/")); del sys.argv[i:i + 2]
     if not 1 <= at <= of: sys.exit("--shard is like 2/6")
@@ -202,6 +206,7 @@ files, events, next_handle, locks, last_error, held, soon_done = {}, {}, 100, {}
 abandoned = set()                       # locks that a program of the car's had when it ended
 props, links, timers, drawn, updates, tiles = {}, {}, {}, {}, 0, []
 came, out_at, late, rows = 0, None, [], []                                   # signals on their way to the window's thread; when a picture was decoded; how long each took to be drawn
+full_requests = []
 layout = (0, 0, 0, 0, 0, 0, 0)
 running, free_mb = ["nk.exe", "QtArbiter.exe", "DiPO.exe", EXE], 2000
 owned = []                                                                   # names that other programs have
@@ -479,6 +484,7 @@ def on_call(_uc, at, _size, _):
     elif n.startswith("?activate@"): assert links["came()"][2] == 2, "not queued: it would run on the decoder's thread"; came += 1
     elif n.startswith("?exec@"): return pause("exec", NEVER)
     elif n == "?getWidgetAttribute@QIVIBuiltInSystemUI@@QBA?AUSystemUI_LayoutInfo@@XZ": w32(arg(1), *layout); r = arg(1)
+    elif n.startswith("?requestFullScreenView"): full_requests.append(now)
     elif n.startswith("?requestGetStartUp"): w32(arg(1), 0, 0, 0, 0); r = arg(1)
     elif n.startswith("?registerApp"): tiles.append(wstr(u32(arg(1))))
     elif n.startswith("??0"): r = arg(0)
@@ -2739,6 +2745,93 @@ def early4():
     until(lambda: 3 in Car.says, 4000); check("an iPhone that has just connected is asked a second later: at once, the unit's own CarPlay page came", 950 <= now - then <= 1200, now - then)
     check("the choice of the video chip from 0.3.0 does not count any more", until(lambda: props["dim"] == 5, 5000) and "decoding on the processor" in the_log(), props)
     end_it(); check("an orderly end is not taken for one that the map has caused", not [f for f in os.listdir(real(HOME + "data")) if f.startswith(("map-try", "key-try"))], os.listdir(real(HOME + "data")))
+
+
+# Use APP_PKG=app/build/pkg. HMI transitions and Qt signals are supplied by the test.
+def volvo_picture():
+    return until(lambda: now_is("layoutState", "cpActive", "live") == (4, 1, 2) and "at" in drawn, 5000)
+
+
+def volvo():
+    start()
+    full_requests.clear()
+    Car.connect()
+    check("phone requests full view without a tap", until(lambda: bool(full_requests), 2500), props)
+    place(3); place(4)
+    check("3 -> 3 -> 4 starts projection", volvo_picture(), props)
+    place(3); emit("notifyDidSetWidgetState()")
+    full_requests.clear()
+    advance(10500)
+    check("Home stays home after duplicate did", not full_requests and now_is("cpActive", "live") == (0, 0), props)
+    Car.put(Car.SESSION, 2); advance(350); Car.put(Car.SESSION, 4); advance(1800)
+    check("brief renegotiation does not undo Home", not full_requests, full_requests)
+    emit("fullScreenAsked()"); place(3); place(4)
+    check("one tap survives intermediate tile", len(full_requests) == 1 and volvo_picture(), props)
+    place(3); advance(900); full_requests.clear(); place(4)
+    check("HMI expands the tile without a QML tap", volvo_picture() and not full_requests, props)
+    place(3); advance(600); Car.unplug(); advance(1300); Car.connect()
+    check("new connection re-arms automatic entry", until(lambda: bool(full_requests), 3000), props)
+    advance(4500)
+    check("refused request expires, at most one retry", 1 <= len(full_requests) <= 2 and props["cpActive"] == 0, full_requests)
+    emit("fullScreenAsked()"); place(4)
+    check("tap can still recover", volvo_picture(), props)
+    Car.unplug(); advance(1800)
+    check("disconnect returns to logo", now_is("cpActive", "live") == (0, 0), props)
+
+
+def volvo_boot():
+    def already_connected():
+        Car.connect()
+        Car.put(Car.SESSION, 4)
+        Car.first_word()
+    start(before=already_connected)
+    check("already connected when opened", 1 <= len(full_requests) <= 2, full_requests)
+    place(4)
+    check("HMI grants full view after app startup", volvo_picture(), props)
+    Car.menu(0); advance(1500)
+    check("reverse takes priority", props["lent"] == 1 and not Car.stream, props)
+    Car.menu(Car.OTHER); advance(4000)
+    check("picture returns after reverse", volvo_picture() and not Car.asked_menu, props)
+    place(3); advance(600); full_requests.clear()
+    emit("fullScreenAsked()"); place(2); advance(2500)
+    check("background cancels outstanding request", len(full_requests) == 1 and props["cpActive"] == 0, props)
+    place(3); advance(2000)
+    check("background to tile does not force fullscreen", len(full_requests) == 1, full_requests)
+
+
+def volvo_wait():
+    start()
+    place(4); advance(500)
+    check("without a phone the logo stays", not full_requests and props["cpActive"] == 0, props)
+    Car.connect()
+    check("plugging into an already full window", volvo_picture() and not full_requests, props)
+    place(3); advance(1200)
+    Car.put(Car.SESSION, 3); advance(600)
+    emit("fullScreenAsked()"); place(4); advance(500)
+    check("handshake still pending", not Car.stream, props)
+    Car.put(Car.SESSION, 4); Car.first_word()
+    check("one tap while connecting is enough", volvo_picture(), props)
+    place(3); advance(1500)
+    emit("fullScreenAsked()"); Car.menu(0); advance(500); place(4); advance(1000)
+    check("camera interrupts pending entry", not Car.stream, props)
+    Car.menu(Car.OTHER)
+    check("grant during reverse is remembered", volvo_picture(), props)
+
+
+def volvo_busy():
+    start()
+    full_requests.clear()
+    Car.menu(0); advance(500); Car.connect(); advance(2400)
+    check("connecting while reversing does not request fullscreen", not full_requests and not Car.stream, props)
+    Car.menu(Car.OTHER)
+    check("entry after camera release", until(lambda: bool(full_requests), 3000), props)
+    place(4)
+    check("picture after camera release", volvo_picture(), props)
+    place(2); Car.unplug(); advance(1500); full_requests.clear()
+    Car.connect(); advance(2500)
+    check("no grabbing from the background", not full_requests and props["cpActive"] == 0, props)
+    place(4)
+    check("foreground with connected phone", volvo_picture(), props)
 
 
 def speed():

@@ -7,7 +7,8 @@
  * meta-object written out by hand below (what moc would generate for a class with a signal and seven slots). */
 #include "view.h"
 
-/* Group edition (VoCao Carplay, XL/V90): logo stage on boot, tap logo for CarPlay; includes the V89 Play/Pause media-key filter. */
+/* One automatic entry per connection. Home cancels pending work. A new tap or
+ * an HMI tile expansion can always open the picture again without replugging. */
 
 /* ---- meta-object of ViewShell ------------------------------------------------ */
 
@@ -111,7 +112,7 @@ public:
   ViewShell(QQuickView *v, QIVIBuiltInSystemUI *ui)
     : QObject(0), view(v), sysui(ui), timer(0), ticks(0), changing(false), allowed(false), loaded(false), frames(0), blank(0), beat(0),
       described(0), beats(0), seen(0), shown(0), last(),
-      prevPlace(0), homeLeft(false), fullTries(0), cpActive(0), lastWantShow(-1), fullNextAt(0), mediaPressed(0) {}
+      cpActive(0), lastWantShow(-1) {}
 
   /* Play/Pause: after HMI hands sound to our window, Sensus sends Play/Pause as Qt keys 0x01000080 (Play), 0x01000085 (Pause),
    * 0x01000086 (TogglePlayPause) to the Qt window that has sound (aaayd shell.cpp / klusek main.cpp). Only Play/Pause is
@@ -164,19 +165,9 @@ public:
     LOG("[view] notifyDidSetWidgetState");
     changing = false;
     applyLayout();
-    /* VK: never unlatch Home here. HMI can emit notifyDidSetWidgetState twice for one Home press; the old code saw 3->3
-     * and re-armed 15 full-screen requests, which is why physical Home jumped back into full-screen CarPlay App. */
-    if (sysui && fullTries > 0) {
-      int st = (int)sysui->getWidgetAttribute().layoutState;
-      if (st != 4) {
-        /* Settled by HMI and still not in full view (Home pressed or request rejected, even on an unchanged 3->3 state):
-         * cancel every pending retry immediately and never pull the user back. */
-        fullTries = 0; homeLeft = true; cpActive = 0;
-        set("cpActive", 0);
-        LOG("[view] settled at state %d while not full: pending full-screen retries cancelled, Home latched", st);
-        show();
-      }
-    }
+    // Stop retrying after a tile acknowledgement. A later 3 -> 4 grant
+    // still activates projection, and a second 3 -> 3 cannot re-arm entry.
+    if (last.layoutState == 3) pendingEnter = false;
     sysui->reportDidSetWidgetStateCompleted(QIVIBuiltInSystemUI::DrawingResultFirstDrawCompleted);
     watch();
   }
@@ -194,24 +185,47 @@ public:
 
   void onFrame() { screen_swapped(); if (!frames++) { LOG("[view] first frame drawn"); if (plain) DeleteFileW(plain_mark); } }
 
-  void beginFull(int count, unsigned delayMs)
+  bool ready() const
   {
-    unsigned nowMs = GetTickCount();
-    fullTries = count > fullTries ? count : fullTries;
-    fullNextAt = nowMs + delayMs;
+    return carplay_link == LINK_PHONE && carplay_entry == ENTRY_READY && !carplay_lent;
   }
 
-  void onFull()
+  void enterCarPlay(bool automatic)
   {
-    LOG("[view] logo tapped: enter full CarPlay immediately");
+    if (!open() || changing || pendingEnter || carplay_lent || carplay_entry == ENTRY_BUSY) return;
+    LOG("[view] %s entry from state %d", automatic ? "automatic" : "tap", last.layoutState);
     homeLeft = false;
-    cpActive = 1;
-    set("cpActive", 1);
-    if (last.layoutState != 4) {
-      if (sysui) sysui->requestFullScreenView();          /* VK: ask at once, plus at most ONE retry after 350 ms (not 18 over 9 s) */
-      beginFull(1, 350u);
+    if (carplay_link == LINK_PHONE && !automatic && !carplay_size && carplay_live < LIVE_YES) carplay_resize();
+    if (last.layoutState == 3) {
+      if (carplay_link == LINK_PHONE) entryUsed = true;
+      // Arm before calling the HMI: it may deliver the new layout synchronously.
+      pendingEnter = true;
+      fullTries = 1;
+      requestedAt = GetTickCount();
+      sysui->requestFullScreenView();
+    } else if (ready()) {
+      entryUsed = true;
+      cpActive = 1;
+      if (carplay_live < 0) lastWantShow = -1;  // explicit retry after a failed stream
+      show();
     }
-    show();
+  }
+
+  void onFull() { enterCarPlay(false); }
+
+  void checkPhone()
+  {
+    // Three consecutive disconnected samples, about 400 ms from first to last.
+    // A renegotiation (sessions 2/3) or a camera taking the display is not a new phone.
+    if (carplay_link == LINK_READY && carplay_entry == ENTRY_DETACHED) {
+      if (detached < 3 && ++detached == 3) {
+        homeLeft = entryUsed = pendingEnter = false;
+        if (cpActive) { cpActive = 0; show(); }
+      }
+      return;
+    }
+    detached = 0;
+    if (!homeLeft && !entryUsed && open() && ready()) enterCarPlay(true);
   }
 
   void onCommand(void **a)
@@ -241,8 +255,6 @@ public:
     }
     applyLayout();
     watch();
-    cpActive = 0; lastWantShow = -1; set("cpActive", 0);
-    /* VK: applyLayout() above already issued 1 immediate request + at most one 350 ms retry when entering from tile/background. Do not double-request here. */
   }
 
   /* The window covers the whole screen and stays there; the app moves inside it (qml/main.qml). */
@@ -254,20 +266,18 @@ public:
     if (described != now) { described = now; describe(sysui, now == 1); }
     if (changing && l.layoutState != 3 && l.layoutState != 4) return;      /* on its way out: as it is until onDid */
     if (l.x != last.x || l.y != last.y || l.width != last.width || l.height != last.height || l.secondaryY != last.secondaryY || l.layoutState != last.layoutState) {
-      {
-        int newS = (int)l.layoutState;
-        int prevVis = (prevPlace == 3 || prevPlace == 4), nowVis = (newS == 3 || newS == 4);
-        if ((prevPlace == 4 && newS != 4) || newS == 1 || newS == 2) {
-          /* Physical Home (4->non-4) or leaving to background/closed: latch Home at once, stop all retries, close CarPlay picture. */
-          fullTries = 0; homeLeft = true; cpActive = 0;
-          LOG("[view] left full view/background (%d -> %d): Home latched, retries stopped, CarPlay picture closed", prevPlace, newS);
-        } else if (!prevVis && nowVis) {
-          /* Re-tapped App icon from background/hidden: gentle 1 immediate + at most 1 retry (no long force loop) */
-          homeLeft = false; cpActive = 0;
-          sysui->requestFullScreenView();
-          beginFull(1, 350u);
-        }
-        prevPlace = newS;
+      int was = (int)last.layoutState, state = (int)l.layoutState;
+      if (state != 4 && (was == 4 || state != 3)) {
+        if (was == 4) homeLeft = carplay_link == LINK_PHONE || entryUsed;
+        pendingEnter = false;
+        cpActive = 0;
+        LOG("[view] left full view or hidden: pending entry cancelled");
+      } else if (was != 4 && state == 4) {
+        // Sensus may expand the tile without a QML tap. If the phone or camera
+        // is still busy, checkPhone completes this grant without another request.
+        pendingEnter = homeLeft = false;
+        entryUsed = !changing && ready();
+        cpActive = entryUsed;
       }
       last = l;
       LOG("[view] layout x=%d y=%d w=%d h=%d free from %d,%d state=%u", l.x, l.y, l.width, l.height, l.secondaryX, l.secondaryY, l.layoutState);
@@ -323,21 +333,22 @@ private:
    * pictures do not wait for this: see onPicture */
   void onBeat()
   {
-    unsigned nowMs = GetTickCount();
-    if (last.layoutState == 4) {
-      fullTries = 0;                                        /* already full: nothing to retry */
-    } else if (fullTries > 0 && (last.layoutState != 3 || homeLeft)) {
-      fullTries = 0;                                      /* VK: never retry from background or once Home was pressed */
-    } else if (fullTries > 0 && (int)(nowMs - fullNextAt) >= 0) {
-      if (sysui) { LOG("[view] full screen retry (%d left)", fullTries - 1); sysui->requestFullScreenView(); }
-      --fullTries;
-      fullNextAt = nowMs + 350u;
+    if (pendingEnter) {
+      unsigned elapsed = GetTickCount() - requestedAt;
+      if (elapsed >= 1500 || last.layoutState != 3 || homeLeft || carplay_lent ||
+          carplay_entry == ENTRY_BUSY || carplay_link != LINK_PHONE) {
+        pendingEnter = false;
+      } else if (fullTries && !changing && elapsed >= 350) {
+        --fullTries;
+        sysui->requestFullScreenView();
+      }
     }
     if (shown != ((last.layoutState == 4 && cpActive) && carplay_live == LIVE_YES ? carplay_w * 4096 + carplay_h : 0)) show();
     if (!video_came) onPicture();                      /* only where its signal could not be connected */
     if (under != carplay_plane) { under = carplay_plane; set("under", under); }
     if (slides != carplay_slides) { slides = carplay_slides; onSlide(); }
     if (beats++ % 20) return;
+    checkPhone();
     if (carplay_link == LINK_OTHER) set("sum", (int)carplay_sum);
     set("car", carplay_link); set("size", carplay_size); set("live", carplay_live);
     set("dim", dim_state); set("dimRate", dim_rate); set("dimChip", dim_chip); set("route", carplay_route); set("lent", carplay_lent);
@@ -384,12 +395,13 @@ private:
   int pinch = 99;                                      /* pinch_state, as the page has it. 99: it has not been told yet */
   int slides = 0;                                      /* carplay_slides, as far as they have been answered */
   SystemUI_LayoutInfo last;
-  int prevPlace;                                         /* last layoutState applied */
-  bool homeLeft;                                         /* latched when full view left without our request (Home); never pull back */
-  int fullTries;                                         /* remaining requestFullScreenView retries */
-  int cpActive, lastWantShow;                            /* cpActive: user tapped logo for CarPlay */
-  unsigned fullNextAt;                                   /* next tick a retry is allowed */
-  int mediaPressed;
+  int cpActive, lastWantShow;
+  bool homeLeft = false;       // user left full view while connected
+  bool entryUsed = false;      // no second automatic attempt, even if the HMI refused
+  bool pendingEnter = false;   // only while waiting for a tile expansion
+  int fullTries = 0, detached = 0;
+  unsigned requestedAt = 0;
+  int mediaPressed = 0;
 };
 
 static void shell_static_metacall(QObject *o, QMetaObject::Call c, int id, void **a)

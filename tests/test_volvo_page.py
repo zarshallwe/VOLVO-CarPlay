@@ -104,4 +104,16 @@ wait(60)
 assert not item("stage").isVisible()
 QTest.mouseClick(view, left, no, point())
 assert calls[-1] == (3, 1) and len(full) == 3
-print("PASS animation, tap, holds, cancellation, map feedback, layouts, CarPlay handover")
+# Simulate an early frame from the shell, before the startup animation completes.
+view.setSource(QUrl.fromLocalFile(str(base / "build/pkg/qml/main.qml")))
+root = view.rootObject()
+wait(100)
+assert item("stage").isVisible() and item("caption").opacity() < 1
+root.setProperty("cpActive", 1)
+root.setProperty("live", 2)
+assert not item("stage").isVisible()
+wait(1350)
+assert not item("stage").isVisible()
+root.setProperty("live", 0)
+assert item("stage").isVisible() and item("caption").opacity() == 1
+print("PASS animation, tap, holds, cancellation, map feedback, layouts, early CarPlay handover")

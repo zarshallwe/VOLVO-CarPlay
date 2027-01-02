@@ -39,6 +39,9 @@ enum {
   LINK_NONE, LINK_READY, LINK_PHONE                    /* not found yet; there; there, with an iPhone */
 };
 extern volatile int carplay_link;
+/* Window eligibility sampled by the worker. LINK_PHONE also includes session 3 (connecting). */
+enum { ENTRY_WAIT, ENTRY_DETACHED, ENTRY_BUSY, ENTRY_READY };
+extern volatile int carplay_entry;
 extern volatile unsigned carplay_sum;                  /* the checksum of the unit's DiPO.exe once it has been read, also of one that is not known: show it with LINK_OTHER, as it is what has to be reported */
 extern volatile int carplay_size;                      /* the iPhone's picture. 0: the unit's own size; 1: large from the next connection on; 2: large; 3: the unit's own from the next connection on */
 enum { LIVE_NOT_BACK = -5, LIVE_NO_DECODER, LIVE_NO_PICTURE, LIVE_NO_ANSWER, LIVE_NO_RING, LIVE_NO, LIVE_ASKED, LIVE_YES, LIVE_REJOIN };

@@ -1,13 +1,13 @@
 # VOLVO CarPlay
 
-沃尔沃 Sensus IHU 3.2 的个人有线 CarPlay 定制版。基于 [VoCao Carplay XL · V90](https://github.com/317241647/VoCao-Carplay/tree/v1.0.4-XL-V90-group)，上游提交 `57c2f0f`。当前构建为 **XL · V90 测试版**。保留 `183d9d4` 的 VOLVO CarPlay 界面、S60 轮廓、车灯动画及长按地图开关。
+沃尔沃 Sensus IHU 3.2 的个人有线 CarPlay 定制版。基于 [VoCao Carplay XL · V90](https://github.com/317241647/VoCao-Carplay/tree/v1.0.4-XL-V90-group)，上游提交 `57c2f0f`。当前构建为 **XM · V91 测试版**。保留 `183d9d4` 的 VOLVO CarPlay 界面、S60 轮廓、车灯动画及长按地图开关。
 
 这是非官方软件，实车验证状态以 main 的验证记录为准。安装可能造成显示异常、重启或车机损坏。其他 IHU、固件和应用组合的兼容性未知。上游的实车结果仅适用于上游。请保留许可证和原作者署名，详见 [NOTICE](app/NOTICE.txt)、[上游项目说明](README.upstream.md) 和 [许可证](LICENSE)。
 
 ## 使用
 
 - 应用列表显示 VOLVO CarPlay。打开后 S60 轮廓、前后灯、标题和版本号依次渐亮，约 1.2 秒后静止。动画期间即可点击。
-- 手机连接后保留 Logo，轻点车身或空白处请求进入全屏。长按车身 1.5 秒切换仪表地图，松手不会请求全屏。白色提示显示 1.5 秒，然后恢复下方的白色版本号。
+- 窗口可见时，手机连接就绪后自动请求全屏，不等待动画结束。按 Home 后同一次连接不再主动拉回。轻点半屏或由车机展开磁贴即可重新进入。长按车身 1.5 秒切换仪表地图，松手不会请求全屏。白色提示显示 1.5 秒，然后恢复下方的白色版本号。
 - 开关提示仅反映所选状态。手机、车机版本和仪表配置仍决定能否显示导航。重新启动应用会请求开启仪表地图。
 - 应用 ID 保持 `0x000000B9`，会覆盖相同 ID 的应用。已合入上游方向盘播放/暂停及仪表地图布局更新。此前偶发的仪表退回问题没有专项修复，仍需实车验证。上游改动见[更新记录](CHANGELOG.md)。
 
@@ -36,6 +36,9 @@ python tools/verify_repo.py
 python tools/build_group.py --release
 python tests/test_volvo_page.py
 python ihu/vbf.py info app/build/usb/*.vbf
+for story in volvo volvo_new volvo_boot volvo_wait volvo_busy; do
+    python tests/test_unit.py "$story" || exit 1
+done
 ```
 
 `--release` 在本地生成安装包和校验文件，不会发布到 GitHub。版本同步用 `--suffix XX --num N`。编译器写入 PE 时间戳，重编文件摘要可能变化。修改编号不会自动改变功能，恢复包必须从对应的源码构建。

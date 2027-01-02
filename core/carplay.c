@@ -17,6 +17,7 @@
 #include "inside.h"
 
 volatile unsigned carplay_sum;
+volatile int carplay_entry;
 volatile int carplay_plane, carplay_lent, carplay_route, carplay_link, carplay_size, carplay_live, carplay_x, carplay_y, carplay_w, carplay_h;
 static volatile int wanted, full, new_size, presses, may_under;      /* from the page */
 volatile int ending;
@@ -376,13 +377,15 @@ static void who_has(void)                              /* what the menu said las
   if (build->kind->left_over && phase != OURS) build->kind->left_over();      /* the screen is not left over from a loan while it is ours: that is the camera, whose word comes in a moment */
 }
 
+static int lent_to_car(u32 owner) { return owner >= OWNER_LENT && owner < build->phone; }
+
 int look(void)                                         /* 0: DiPO.exe is not there any more */
 {
   static u32 told[4] = { 99, 99, 99, 99 };
   static int refused;                                  /* this DiPO.exe cannot be written: the page says that it is out of reach */
   u32 client;
   u8 stream = 0;
-  if (!peek(build->client, &client, 4)) { refused = 0; memset(&listed, 0, sizeof listed); return 0; }      /* the next one may be written, and has a list of its own */
+  if (!peek(build->client, &client, 4)) { refused = 0; told[0] = 99; memset(&listed, 0, sizeof listed); return 0; }      /* the next one may be written, and has a list of its own */
   is.client = client; is.settings = client ? word(client + build->settings) : 0; is.told = build->kind->told(client);
   if (is.settings) is.settings += 0x60;
   is.screen = word(build->screen); is.input = word(build->input);
@@ -392,8 +395,14 @@ int look(void)                                         /* 0: DiPO.exe is not the
   if (route <= 2 && (int)route != carplay_route) LOG("[car] a route is guided by %s", !route ? "nobody" : route == 1 ? "the iPhone" : "the car's own navigation, which ends one of the iPhone's");
   if (route <= 2) carplay_route = (int)route;
   if (guarded && !is.stream && (player_gets == ALL || !*guarded)) player_gets = FIRST;
-  if (told[0] != is.session || told[1] != is.status || told[2] != is.owner || told[3] != is.stream)
+  if (told[0] != is.session || told[1] != is.status || told[2] != is.owner || told[3] != is.stream) {
+    /* Publish only on changes. carplay_lent alone misses the camera before projection starts.
+     * The worker still waits for the first word before requesting video. */
+    carplay_entry = is.session <= 1 ? ENTRY_DETACHED :
+                    is.status <= SAID_CALL || lent_to_car(is.owner) ? ENTRY_BUSY :
+                    is.session == 4 ? ENTRY_READY : ENTRY_WAIT;
     LOG("[car] iPhone %u, on the screen %u, owner %u, stream %u", told[0] = is.session, told[1] = is.status, told[2] = is.owner, told[3] = is.stream);
+  }
   await_word();
   int phone = is.session == 3 || is.session == 4;
   int size = refused ? 0 : sizes();
@@ -438,7 +447,6 @@ void turn_to(int next)
 }
 static const u8 no = 0;
 u32 said;
-static int lent_to_car(u32 owner) { return owner >= OWNER_LENT && owner < build->phone; }
 
 u32 wait_status(u32 v, u32 from)                       /* a call is only noted down; its one thread for all of this comes to it later. Gives v or NOT_TAKEN_IN, or what the menu said meanwhile, if that is not `from` and nothing else would tell of it */
 {
@@ -909,7 +917,7 @@ IN_RUN int run(const picture_way *way, u32 looked)
       if (!look()) {
         LOGE("[car] DiPO.exe has ended");
         map_gone(); pinch_gone(); into_gone();
-        calls = 0; area_was[2] = 0; player_gets = ALL; carplay_link = LINK_NONE; carplay_size = 0;      /* its handle stays open: the other thread may be using it */
+        calls = 0; area_was[2] = 0; player_gets = ALL; carplay_entry = ENTRY_WAIT; carplay_link = LINK_NONE; carplay_size = 0;      /* its handle stays open: the other thread may be using it */
         if (phase >= WAITING) { turn_to(WAITING); end_live(LIVE_NO); }      /* there is nobody to give it back to */
         return 0;
       }

@@ -39,5 +39,6 @@ No vehicle software, CarPlay implementation or Qt libraries are included.
 VOLVO CarPlay | Unofficial personal customization of VoCao Carplay WH-V75
 Based on https://github.com/317241647/VoCao-Carplay/tree/v1.0.4-WH-V75-group
 Changed 2027-01-01: application name, launcher artwork, S60 startup page and map gesture.
+Changed 2027-01-02: automatic projection on connection, single-tap tile entry and window state handling.
 Updated to VoCao Carplay XL-V90 (upstream 57c2f0f) with the custom VOLVO CarPlay interface.
 Not affiliated with Volvo Cars or Apple. Distributed with source under the upstream license terms.
